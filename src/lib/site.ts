@@ -25,6 +25,9 @@ export const sunucuAdresi = (yol: string): string => (MOBIL ? `${SITE}${yol}` : 
 /** Bir listenin sıralama ekranı (iki derlemede aynı). */
 export const listeAdresi = (slug: string): string => `/liste?s=${encodeURIComponent(slug)}`;
 
+/** Listenin düzenleme ekranı (Kasım 2026'ya kadarki liste ekranı): sürükleme, Tier, seçim ve toplu işlemler. */
+export const duzenleAdresi = (slug: string): string => `/liste/duzenle?s=${encodeURIComponent(slug)}`;
+
 /** "Ben de sıralayayım" / karşılaştırma ekranı (iki derlemede aynı). */
 export const kiyasAdresi = (kod: string): string => `/kiyasla?k=${encodeURIComponent(kod)}`;
 

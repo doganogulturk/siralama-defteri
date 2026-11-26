@@ -6,7 +6,8 @@ Canlı: <https://siralama-defteri.vercel.app>
 
 ## Neler var
 
-- **Sıralama** — sürükle-bırak, kart ve satır görünümü, sıralamanın altında "Bir daha asla" bölümü, "Bekleyenler" sekmesi (sonra sıralanacaklar; ilk bekleyen maddeyle beliriyor).
+- **Liste görünümü ve ekle/düello** — ilk üç podyumda, gerisi numaralı; "+ Ekle" tam ekran akış: fotoğraf ve ad, sonra "Hangisi daha iyi?" sorularıyla yerini bulma. Bekleyenler ve "Bir daha asla" altta.
+- **Düzenleme** — sürükle-bırak, kart ve satır görünümü, Tier, seçim ve toplu işlemler (`/liste/duzenle`).
 - **Listeye özel yapı** — kategoriler ve ek alanlar (Evet/Hayır, Metin) veriden üretiliyor; kodda listeye özel alan adı yok.
 - **Toplu ekleme ve toplu işlemler** — satır satır yazarak madde ve kategori açma; seçim modunda kategori atama, taşıma, silme.
 - **Paylaşım** — giriş istemeyen salt okunur bağlantı (`/p/[kod]`), WhatsApp önizleme görseli, Instagram story görseli.

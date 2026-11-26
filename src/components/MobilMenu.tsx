@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 import { listeleriTazele } from '@/hooks/useListeler';
 import ListeEkleModal from './ListeEkleModal';
+import ListeSecici from './defter/ListeSecici';
 import { useMesajlar } from '@/lib/i18n/DilBaglami';
 
 export const ListelerIkon = (
@@ -32,8 +33,9 @@ export const ArtiIkon = (
 );
 
 /**
- * Telefonda üst düzey ekranların alt menüsü (ana ekran ve Kör Sıralama'nın liste
- * seçimi): Listelerim · Yeni liste · Kör Sıralama — üç eşit öğe. Profil sağ üstte
+ * Telefonda üst düzey ekranların alt menüsü (ana ekran ve Oyna): Listelerim · Ekle · Oyna.
+ * Ortadaki "Ekle" (Kasım 2026; eskiden "Yeni liste") uygulamanın ana eylemi: "Hangi listeye?"
+ * (`ListeSecici`) sorup listenin ekle akışını açıyor; en alttaki "Yeni liste" eski formu. Profil sağ üstte
  * (`Hesap`). Masaüstünde gizli (CSS); orada aynı işler üst çubukta ve rayda. Bir
  * listenin içinde ve oyun sırasında yok: alt kısım oralarda "Kayıt ekle"ye ve on
  * yuvaya ait.
@@ -44,6 +46,7 @@ export const ArtiIkon = (
 export default function MobilMenu({ aktif }: { aktif: 'listeler' | 'kor' }) {
   const { user } = useAuth();
   const [formAcik, setFormAcik] = useState(false);
+  const [seciciAcik, setSeciciAcik] = useState(false);
   const m = useMesajlar().menu;
   if (!user) return null;
 
@@ -58,9 +61,9 @@ export default function MobilMenu({ aktif }: { aktif: 'listeler' | 'kor' }) {
           {ListelerIkon}
           <span>{m.listelerim}</span>
         </Link>
-        <button type="button" className="mobil-menu-oge" onClick={() => setFormAcik(true)}>
-          {ArtiIkon}
-          <span>{m.yeniListe}</span>
+        <button type="button" className="mobil-menu-oge mobil-menu-ekle" onClick={() => setSeciciAcik(true)}>
+          <i>{ArtiIkon}</i>
+          <span>{m.ekle}</span>
         </button>
         <Link
           href="/oyna"
@@ -72,6 +75,12 @@ export default function MobilMenu({ aktif }: { aktif: 'listeler' | 'kor' }) {
         </Link>
       </nav>
 
+      {seciciAcik && (
+        <ListeSecici
+          onKapat={() => setSeciciAcik(false)}
+          onYeniListe={() => { setSeciciAcik(false); setFormAcik(true); }}
+        />
+      )}
       <ListeEkleModal isOpen={formAcik} onClose={() => setFormAcik(false)} onCreated={listeleriTazele} />
     </>
   );

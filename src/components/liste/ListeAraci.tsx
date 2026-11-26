@@ -8,30 +8,27 @@ import { messages } from '@/lib/i18n';
 export type Sekme = 'siralama' | 'sirada';
 
 /**
- * Sekmelerin satırı. Masaüstünde tek satır: sekmeler solda, filtre ve arama ortada, görünüm ve
- * "Seç" sağda. Mobilde satır sarıyor: sekmeler kendi satırında ortalı, altında filtreler.
- * Görünüm seçici ve "Seç" yalnızca açık sekmede kayıt varken.
+ * Sekmelerin satırı. Masaüstünde tek satır: sekmeler solda, arama ortada, görünüm ve "Seç" sağda.
+ * Telefonda yalnızca sekmeler (sabit başlığın parçası); kategori şeridi, arama ve "Seç" sayfanın
+ * `.mobil-arac` satırlarında, sayfayla birlikte kayıyor. Görünüm seçici ve "Seç" yalnızca açık
+ * sekmede kayıt varken.
  */
 export default function ListeAraci({
-  sekme, onSekme, siralamaAdet, bekleyenAdet, filtreSeridi, arama,
-  gorunum, onGorunum, kademeGorunumu, onKademeGorunumu, siraAdet, secimAcik, onSecim,
+  sekme, onSekme, siralamaAdet, bekleyenAdet, arama,
+  gorunum, onGorunum, kademeGorunumu, onKademeGorunumu, secimAcik, onSecim,
 }: {
   sekme: Sekme;
   onSekme: (s: Sekme) => void;
   siralamaAdet: number;
   bekleyenAdet: number;
-  /** Telefondaki kategori şeridi. */
-  filtreSeridi: React.ReactNode;
   /** Masaüstündeki arama kutusu (kategoriler orada rayın ağacında). */
   arama: React.ReactNode;
   /** Yalnızca masaüstünde verilir; telefonda görünüm seçici yok. */
   gorunum?: Gorunum;
   onGorunum: (g: Gorunum) => void;
-  /** Sıralama sekmesinde 1→n / Tier seçimi (kademeler kapalıysa false); verilmezse seçici yok. */
+  /** Sıralama sekmesinde Sıra / Tier seçimi (kademeler kapalıysa false); verilmezse seçici yok. */
   kademeGorunumu?: boolean;
   onKademeGorunumu: (acik: boolean) => void;
-  /** "1→n"in n'i: sıralamadaki kayıt sayısı. */
-  siraAdet: number;
   secimAcik: boolean;
   onSecim: () => void;
 }) {
@@ -73,11 +70,10 @@ export default function ListeAraci({
         </nav>
       )}
       <div className="liste-arac-filtre">
-        <div className="mobile-filters">{filtreSeridi}</div>
         <div className="desk-arama">{arama}</div>
       </div>
       {kademeGorunumu !== undefined && acikAdet > 0 && !secimAcik && (
-        <SiraTierSecici acik={kademeGorunumu} adet={siraAdet} onSec={onKademeGorunumu} />
+        <SiraTierSecici acik={kademeGorunumu} onSec={onKademeGorunumu} />
       )}
       {gorunum && acikAdet > 0 && !kademeGorunumu && (
         <div className="gorunum-secici" role="group" aria-label={t.gorunum}>
@@ -100,21 +96,19 @@ export default function ListeAraci({
 }
 
 /**
- * Sıralamanın iki görünümü: "1→n" (numaralı sıralama; kademeler açıksa başlıklarıyla) ve
+ * Sıralamanın iki görünümü: "Sıra" (numaralı sıralama; kademeler açıksa başlıklarıyla) ve
  * "Tier" (her kademe bir satır). Kademeleri kapalı listede de görünüyor: "Tier" onları açıyor
  * (sayfa, `kademeleriAc`). Masaüstünde araç satırında, telefonda arama satırında.
  */
-export function SiraTierSecici({ acik, adet, onSec }: {
+export function SiraTierSecici({ acik, onSec }: {
   acik: boolean;
-  /** Sıralamadaki kayıt sayısı ("Bir daha asla" hariç): "1→11". */
-  adet: number;
   onSec: (tier: boolean) => void;
 }) {
   const k = messages().kademe;
   return (
     <div className="gorunum-secici sira-tier" role="group" aria-label={messages().liste.gorunum}>
       <button type="button" className={acik ? '' : 'is-on'} aria-pressed={!acik} title={k.listeGorunumu} onClick={() => onSec(false)}>
-        {k.siraEtiketi(adet)}
+        {k.siraEtiketi}
       </button>
       <button type="button" className={acik ? 'is-on' : ''} aria-pressed={acik} title={k.tierGorunumu} onClick={() => onSec(true)}>
         {k.tierEtiketi}

@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { Liste } from '@/types/item';
 import { AyarlarIkon, PaylasIkon } from './Ikonlar';
 import { messages } from '@/lib/i18n';
-import { kiyasAdresi } from '@/lib/site';
+import { kiyasAdresi, listeAdresi } from '@/lib/site';
 
 /**
- * Liste sayfasının başlığı: geri, listenin adı, kopyalanmış listede "Karşılaştır", Paylaş ve
+ * Düzenleme ekranının (`/liste/duzenle`) başlığı. Görünümün dilinde (Kasım 2026): solda serif ad ve kısa
+ * ipucu, sağda "Bitti" (görünüme döner). Ayrıca: listenin adı, kopyalanmış listede "Karşılaştır", Paylaş ve
  * Liste ayarları. Masaüstünde Paylaş ve ayarlar burada; telefonda Paylaş arama kutusunun yanında,
  * ayarlar alt menüde (CSS).
  */
@@ -22,7 +23,7 @@ export default function ListeBasligi({ liste, ad, yukleniyor, onPaylas, onAyarla
   const t = m.liste;
   return (
     <div className="mobile-brand">
-      <Link href="/" className="mobile-brand-back" aria-label={m.menu.listelerim}>
+      <Link href={liste ? listeAdresi(liste.slug) : '/'} className="mobile-brand-back" aria-label={m.defter.duzenlemeBitti}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M15 5l-7 7 7 7" />
@@ -32,6 +33,7 @@ export default function ListeBasligi({ liste, ad, yukleniyor, onPaylas, onAyarla
       <span className="mobile-brand-text">
         {/* Yüklenirken boş: yedek ad ("Sıralama") bir an görünüp listenin adına sıçramasın. */}
         <strong>{yukleniyor && !liste ? ' ' : ad}</strong>
+        <em className="duzen-ipucu">{m.defter.duzenIpucu}</em>
         {/* "Ben de sıralayayım" ile kopyalanan listede kaynağıyla karşılaştırmaya kısa yol. */}
         {liste?.kaynak_kod && (
           <Link href={kiyasAdresi(liste.kaynak_kod)} className="mobile-brand-kiyas">{t.karsilastir}</Link>
@@ -60,6 +62,7 @@ export default function ListeBasligi({ liste, ad, yukleniyor, onPaylas, onAyarla
           <span className="mobile-brand-settings-ad">{t.ayarlarEtiket}</span>
         </button>
       </div>
+      <Link href={liste ? listeAdresi(liste.slug) : '/'} className="duzen-bitti">{m.defter.bitti}</Link>
     </div>
   );
 }

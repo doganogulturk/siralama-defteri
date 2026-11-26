@@ -20,7 +20,7 @@ Claude Code bu dosyayı her oturumun başında okuyor. Projenin bilgi birikimi `
 - **Masaüstü iskeleti** — ana ekran, Oyna (giriş yapmışsa) ve listeler aynı sol rayı taşıyor (`ListeRayi`, üstünde "Listelerim · Oyna").
 - **Zevk listelerinde havuz** — `lib/kor.ts`'te otuz madde, her oyunda tohumdan on; ilk on eski liste (tohumsuz eski bağlantılar onu açıyor). Havuzun sırası da uzunluğu da yayımlandıktan sonra değişmemeli.
 - **Katalog ve modlar** — `lib/katalog.ts`: mod (Kör Sıralama, Tier, Kör Tier, Doğru Sıra) ile liste ayrı; her liste her modda (Doğru Sıra yalnızca doğru cevabı olanlarla). Tier ve Kör Tier `components/TierOyun.tsx`, `lib/tier-oyun.ts`; Kör Tier'in kameralı hâli KorKamera'nın gruplu tahtasıyla. Sonuç ekranlarında "başka modda oyna" (`components/oyna/ModGecisi.tsx`).
-- **Liste ekranı** — "1→n / Tier" seçicisi (n sıralamadaki kayıt sayısı; kademeleri kapalı listede "Tier" onları açıyor), arama kapalıyken büyüteç düğmesi, masaüstünde tam genişlik.
+- **Liste: görünüm ve düzenleme** (Kasım 2026) — `/liste` görünüm (`components/defter/ListeGorunumu.tsx`: podyum, numaralı satırlar, "+ Ekle" ile tam ekran ekle/düello akışı `EkleAkisi.tsx`); `/liste/duzenle` eski liste ekranı, düzenleme modu (sürükleme, "Sıra / Tier", seçim, toplu işlemler). Ana ekran Defterim rafı (kısa satırlar, son açılan üstte, `lib/son-acilan.ts`).
 - **Defter görünümü** — ekranın tamamı kareli kâğıt (sabit), en üstte sarmal teller kendi şeridinde (`--tel`; tam ekran yükseklikler bunu düşüyor), yapışkan başlık düz zemin (bulanık cam yok); selamlamada yalnızca ad italik; marka iki satır.
 - **Ertelendi:** Oyunlar planı 3 (katalog veritabanına, liste önerme, yönetici onayı) — sahibinin kararıyla beklemede; önerilen kararlar yol haritasında.
 

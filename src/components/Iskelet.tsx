@@ -24,13 +24,14 @@ export function IskeletSatirlar({ adet = 6 }: { adet?: number }) {
 
 export function IskeletKartlar({ adet = 4 }: { adet?: number }) {
   return (
-    <div className="liste-grid iskelet" role="status" aria-label={messages().genel.yukleniyor}>
+    <div className="raf iskelet" role="status" aria-label={messages().genel.yukleniyor}>
       {Array.from({ length: adet }, (_, i) => (
-        <div className="liste-card iskelet-kart" key={i} style={{ '--i': i } as React.CSSProperties}>
-          <span className="iskelet-blok iskelet-baslik" />
-          <span className="iskelet-blok iskelet-sahne" />
-          <span className="iskelet-blok" />
-          <span className="iskelet-blok is-kisa" />
+        <div className="raf-satir iskelet-raf" key={i} style={{ '--i': i } as React.CSSProperties}>
+          <span className="iskelet-blok iskelet-podyum" />
+          <span className="iskelet-metin">
+            <span className="iskelet-blok" />
+            <span className="iskelet-blok is-kisa" />
+          </span>
         </div>
       ))}
     </div>

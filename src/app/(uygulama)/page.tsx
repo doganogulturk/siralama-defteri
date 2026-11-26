@@ -1,7 +1,7 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
 
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Hesap from '@/components/Hesap';
 import Marka from '@/components/Marka';
 import { BosSahne } from '@/components/Sahne';
@@ -18,28 +18,20 @@ import { BugunKartlari, OyunSeridi } from '@/components/oyna/OyunKartlari';
 import { KendiListelerin } from '@/components/oyna/OynaMerkezi';
 import ListeRayi from '@/components/ListeRayi';
 import { listeAdresi } from '@/lib/site';
+import { sonAcilanaGore, ziyaretleriOku, type Ziyaretler } from '@/lib/son-acilan';
 
 /**
- * Liste kartının vitrini: ilk üçün fotoğrafları kartın bütün yüksekliğinde, soldan
- * sağa 1-2-3; şampiyonunki biraz daha geniş. Her panonun sol altında sıra ve ad.
- * Sıralar renk tonuyla da ayrışıyor (CSS `data-sira`): birincinin alt gölgesi vurgu
- * renginde, ikinci ve üçüncü giderek nötr. Fotoğrafsız kayıt baş harfleriyle, boş
- * yer (üçten az kayıt) silik bir panoyla.
+ * Rafın küçük podyumu: ilk üçün fotoğrafları yan yana, birinci biraz daha büyük. Fotoğraflar kırpılmadan
+ * (ürün fotoğrafları); fotoğrafsız madde baş harfleriyle, boş yer silik.
  */
-function Vitrin({ ilkUc }: { ilkUc: OzetKayit[] }) {
+function MiniPodyum({ ilkUc }: { ilkUc: OzetKayit[] }) {
   return (
-    <span className="vitrin">
+    <span className="raf-podyum" aria-hidden="true">
       {[0, 1, 2].map(n => {
         const k = ilkUc[n];
         return (
-          <span key={n} className={`vitrin-pano${k ? '' : ' is-bos'}`} data-sira={n + 1}>
-            {k?.fotograf_url
-              ? <img src={k.fotograf_url} alt="" loading="lazy" />
-              : k && <b aria-hidden="true">{brandInitials(k.ad)}</b>}
-            <span className="vitrin-ad">
-              <i>{n + 1}</i>
-              {k && <em>{k.ad}{k.alt_ad && <small> {k.alt_ad}</small>}</em>}
-            </span>
+          <span key={n} className={`raf-pano${k ? '' : ' is-bos'}`} data-sira={n + 1}>
+            {k?.fotograf_url ? <img src={k.fotograf_url} alt="" loading="lazy" /> : k && brandInitials(k.ad)}
           </span>
         );
       })}
@@ -52,6 +44,12 @@ export default function ListelerPage() {
   const { user } = useAuth();
 
   const [formAcik, setFormAcik] = useState(false);
+  /** Son açılan listeler üstte (`lib/son-acilan.ts`). Depo yalnızca tarayıcıda: ilk çizimde boş,
+   *  efektte okunuyor ki sunucu ve istemci aynı şeyi çizsin. */
+  const [ziyaretler, setZiyaretler] = useState<Ziyaretler>({});
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- tarayıcı deposu yalnızca istemcide okunabiliyor
+  useEffect(() => { setZiyaretler(ziyaretleriOku()); }, []);
+  const siraliListeler = useMemo(() => sonAcilanaGore(listeler, ziyaretler), [listeler, ziyaretler]);
 
   // Özet sayılar tüm listelerin toplamı.
   const toplamKayit = Object.values(sayilar).reduce((a, s) => a + s.toplam, 0);
@@ -90,41 +88,9 @@ export default function ListelerPage() {
         {/* Yalnızca ad italik: "Merhaba *Doğan*,". */}
         {ilkAd && <p className="home-hello">{a.merhaba[0]}<em>{ilkAd}</em>{a.merhaba[1]}</p>}
 
-        {/* Oyunlar: günün iki oyunu ve modların şeridi. Kişisel listeler aşağıda. */}
-        <section className="home-oyun" aria-label={m.oyna.oyunlar}>
-          <div className="home-oyun-grup">
-            <div className="home-oyun-bas">
-              <h2>{m.oyna.bugun}</h2>
-            </div>
-            <BugunKartlari />
-          </div>
-          <div className="home-oyun-grup">
-            <div className="home-oyun-bas">
-              <h2>{m.oyna.oyunlar}</h2>
-              <Link href="/oyna">{m.oyna.tumu}</Link>
-            </div>
-            <OyunSeridi />
-          </div>
-        </section>
-
-        {/* Listeler oyuna dönüşüyor: on kayıtlı listeyi arkadaşına kör sıralat. */}
-        <KendiListelerin bosGizle />
-
         <header className="home-head">
           <h1 className="home-title">{a.baslik}</h1>
-          {listeler.length > 0 && (
-            // İki gösterge kutusu: üstte etiket, altta iri serif sayı; sıralanan vurgu renginde.
-            <dl className="home-stats" aria-label={a.ozetEtiket}>
-              <div className="home-stat">
-                <dt>{a.liste}</dt>
-                <dd>{listeler.length}</dd>
-              </div>
-              <div className="home-stat is-vurgu">
-                <dt>{a.siralanan}</dt>
-                <dd>{siralananToplam}</dd>
-              </div>
-            </dl>
-          )}
+          {listeler.length > 0 && <p className="home-ozet">{a.ozet(listeler.length, siralananToplam)}</p>}
         </header>
 
         {error && (
@@ -146,34 +112,50 @@ export default function ListelerPage() {
             </button>
           </div>
         ) : (
-          <div className="liste-grid">
-            {listeler.map((l) => {
+          // Defterim rafı (Kasım 2026): her liste kısa bir satır; solda küçük podyum, son açılan üstte.
+          <ul className="raf">
+            {siraliListeler.map((l) => {
               const adet = siralanan(sayilar[l.id]);
               const bekleyenAdet = sayilar[l.id]?.bekleyen ?? 0;
               const ilkUc = sayilar[l.id]?.ilkUc ?? [];
-              const sampiyon = ilkUc[0];
               return (
-                <Link
-                  key={l.id}
-                  href={listeAdresi(l.slug)}
-                  className={`liste-card${sampiyon ? ' has-vitrin' : ' is-bos'}`}
-                >
-                  {sampiyon && <Vitrin ilkUc={ilkUc} />}
-
-                  <span className="liste-card-bas">
-                    <span className="liste-card-baslik">
-                      <strong className="liste-card-ad">{l.ad}</strong>
-                      {bekleyenAdet > 0 && <em className="liste-card-bekleyen">{a.adetDenenmemis(bekleyenAdet)}</em>}
+                <li key={l.id}>
+                  <Link href={listeAdresi(l.slug)} className="raf-satir">
+                    <MiniPodyum ilkUc={ilkUc} />
+                    <span className="raf-metin">
+                      <strong>{l.ad}</strong>
+                      <em>{ilkUc.length ? m.defter.altBaslik(adet, bekleyenAdet) : a.siralamaYok}</em>
                     </span>
-                    <b className="liste-card-sayi" aria-label={a.adetSiralandi(adet)}>{adet}</b>
-                  </span>
-
-                  {!sampiyon && <span className="liste-card-bos">{a.siralamaYok}</span>}
-                </Link>
+                    <svg className="raf-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M9 5l7 7-7 7" />
+                    </svg>
+                  </Link>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
+
+        {/* Defter önde (Kasım 2026 kararı): oyunlar listelerin altında; günün oyunları ve modların şeridi. */}
+        <section className="home-oyun" aria-label={m.oyna.oyunlar}>
+          <div className="home-oyun-grup">
+            <div className="home-oyun-bas">
+              <h2>{m.oyna.bugun}</h2>
+            </div>
+            <BugunKartlari />
+          </div>
+          <div className="home-oyun-grup">
+            <div className="home-oyun-bas">
+              <h2>{m.oyna.oyunlar}</h2>
+              <Link href="/oyna">{m.oyna.tumu}</Link>
+            </div>
+            <OyunSeridi />
+          </div>
+        </section>
+
+        {/* Listeler oyuna dönüşüyor: on kayıtlı listeyi arkadaşına kör sıralat. */}
+        <KendiListelerin bosGizle />
       </main>
 
       {/* Telefonda yeni liste, Kör Sıralama ve profil alt menüde; masaüstünde üst çubukta. */}

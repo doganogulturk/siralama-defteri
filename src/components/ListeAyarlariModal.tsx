@@ -12,6 +12,7 @@ import { SINIR } from '@/lib/sinirlar';
 import Sheet from './Sheet';
 import PaylasimBolumu from './PaylasimBolumu';
 import KademeBolumu from './kademe/KademeBolumu';
+import { kademeliMi } from '@/lib/kademe';
 import { uyar, onayla } from '@/lib/pencere';
 import { messages } from '@/lib/i18n';
 
@@ -63,6 +64,9 @@ export default function ListeAyarlariModal({
   const [yeniAlanKategori, setYeniAlanKategori] = useState('');
 
   const alanlar = liste.alanlar ?? [];
+  /** Ek alanlar ve kademeler "Gelişmiş"in arkasında; listede biri kuruluysa açık doğuyor
+   *  (kişinin kendi kurduğu şey görünür kalsın). */
+  const [gelismisAcik, setGelismisAcik] = useState(alanlar.length > 0 || kademeliMi(liste.kademeler));
   const toplam = items.length;
   const kategorisiz = items.filter(i => !i.category_id).length;
 
@@ -211,8 +215,6 @@ export default function ListeAyarlariModal({
           kodKaydet={(kod) => calistir(() => updateListe(liste.id, { paylasim_kodu: kod }))}
         />
 
-        <KademeBolumu liste={liste} items={items} busy={busy} calistir={calistir} />
-
         <section className="ayar-bolum">
           <h2 className="ayar-bolum-baslik">{t.kategoriler}</h2>
 
@@ -267,96 +269,107 @@ export default function ListeAyarlariModal({
           </div>
         </section>
 
-        <section className="ayar-bolum">
-          <h2 className="ayar-bolum-baslik">{t.ekAlanlar}</h2>
+        {gelismisAcik ? (
+          <>
+            <h2 className="ayar-gelismis-baslik">{t.gelismis}</h2>
+            <section className="ayar-bolum">
+              <h2 className="ayar-bolum-baslik">{t.ekAlanlar}</h2>
 
-          <div className="alan-satirlar">
-            {alanlar.map(alan => (
-              <div className="alan-satir" key={alan.anahtar}>
+              <div className="alan-satirlar">
+                {alanlar.map(alan => (
+                  <div className="alan-satir" key={alan.anahtar}>
+                    <select
+                      className="alan-tip"
+                      value={alan.tip}
+                      onChange={(e) => alanTipiKaydet(alan, e.target.value as AlanTipi)}
+                      disabled={busy}
+                      aria-label={t.alanTipiEtiketi(alan.etiket)}
+                    >
+                      <option value="bool">{t.evetHayir}</option>
+                      <option value="metin">{t.metin}</option>
+                    </select>
+                    <input
+                      className="alan-ad"
+                      defaultValue={alan.etiket}
+                      onBlur={(e) => alanAdiKaydet(alan, e.target.value)}
+                      maxLength={SINIR.alanAdi}
+                      disabled={busy}
+                      aria-label={t.alanAdiEtiketi(alan.etiket)}
+                    />
+                    <button
+                      type="button"
+                      className="ayar-sil"
+                      onClick={() => alanSil(alan)}
+                      disabled={busy}
+                      aria-label={t.alaniKaldir(alan.etiket)}
+                    >
+                      {KaldirIkon}
+                    </button>
+                    <select
+                      className="alan-kat"
+                      value={alan.kategori_id ?? ''}
+                      onChange={(e) => alanKategoriKaydet(alan, e.target.value)}
+                      disabled={busy}
+                      aria-label={t.alanKapsamiEtiketi(alan.etiket)}
+                    >
+                      <option value="">{t.tumKategoriler}</option>
+                      {kategoriler.map(k => (
+                        <option key={k.id} value={k.id}>{t.yalnizca(k.ad)}</option>
+                      ))}
+                    </select>
+                  </div>
+                ))}
+                {alanlar.length === 0 && <p className="ayar-bos">{t.alanYok}</p>}
+              </div>
+
+              <div className="alan-ekle">
+                <input
+                  className="field-input"
+                  placeholder={t.alanAdi}
+                  value={yeniAlanEtiket}
+                  onChange={(e) => setYeniAlanEtiket(e.target.value)}
+                  maxLength={SINIR.alanAdi}
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void alanEkle(); } }}
+                  aria-label={t.yeniAlanAdi}
+                />
                 <select
                   className="alan-tip"
-                  value={alan.tip}
-                  onChange={(e) => alanTipiKaydet(alan, e.target.value as AlanTipi)}
-                  disabled={busy}
-                  aria-label={t.alanTipiEtiketi(alan.etiket)}
+                  value={yeniAlanTip}
+                  onChange={(e) => setYeniAlanTip(e.target.value as AlanTipi)}
+                  aria-label={t.yeniAlanTipi}
                 >
                   <option value="bool">{t.evetHayir}</option>
                   <option value="metin">{t.metin}</option>
                 </select>
-                <input
-                  className="alan-ad"
-                  defaultValue={alan.etiket}
-                  onBlur={(e) => alanAdiKaydet(alan, e.target.value)}
-                  maxLength={SINIR.alanAdi}
-                  disabled={busy}
-                  aria-label={t.alanAdiEtiketi(alan.etiket)}
-                />
-                <button
-                  type="button"
-                  className="ayar-sil"
-                  onClick={() => alanSil(alan)}
-                  disabled={busy}
-                  aria-label={t.alaniKaldir(alan.etiket)}
-                >
-                  {KaldirIkon}
-                </button>
                 <select
                   className="alan-kat"
-                  value={alan.kategori_id ?? ''}
-                  onChange={(e) => alanKategoriKaydet(alan, e.target.value)}
-                  disabled={busy}
-                  aria-label={t.alanKapsamiEtiketi(alan.etiket)}
+                  value={yeniAlanKategori}
+                  onChange={(e) => setYeniAlanKategori(e.target.value)}
+                  aria-label={t.yeniAlanKapsami}
                 >
                   <option value="">{t.tumKategoriler}</option>
                   {kategoriler.map(k => (
                     <option key={k.id} value={k.id}>{t.yalnizca(k.ad)}</option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={alanEkle}
+                  disabled={busy || !yeniAlanEtiket.trim()}
+                >
+                  {t.alanEkle}
+                </button>
               </div>
-            ))}
-            {alanlar.length === 0 && <p className="ayar-bos">{t.alanYok}</p>}
-          </div>
+            </section>
 
-          <div className="alan-ekle">
-            <input
-              className="field-input"
-              placeholder={t.alanAdi}
-              value={yeniAlanEtiket}
-              onChange={(e) => setYeniAlanEtiket(e.target.value)}
-              maxLength={SINIR.alanAdi}
-              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void alanEkle(); } }}
-              aria-label={t.yeniAlanAdi}
-            />
-            <select
-              className="alan-tip"
-              value={yeniAlanTip}
-              onChange={(e) => setYeniAlanTip(e.target.value as AlanTipi)}
-              aria-label={t.yeniAlanTipi}
-            >
-              <option value="bool">{t.evetHayir}</option>
-              <option value="metin">{t.metin}</option>
-            </select>
-            <select
-              className="alan-kat"
-              value={yeniAlanKategori}
-              onChange={(e) => setYeniAlanKategori(e.target.value)}
-              aria-label={t.yeniAlanKapsami}
-            >
-              <option value="">{t.tumKategoriler}</option>
-              {kategoriler.map(k => (
-                <option key={k.id} value={k.id}>{t.yalnizca(k.ad)}</option>
-              ))}
-            </select>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={alanEkle}
-              disabled={busy || !yeniAlanEtiket.trim()}
-            >
-              {t.alanEkle}
-            </button>
-          </div>
-        </section>
+            <KademeBolumu liste={liste} items={items} busy={busy} calistir={calistir} />
+          </>
+        ) : (
+          <button type="button" className="acilir ayar-gelismis-ac" onClick={() => setGelismisAcik(true)}>
+            + {t.gelismisAc}
+          </button>
+        )}
 
         {/* Yalnızca düğme: neyin silineceğini onay penceresi söylüyor. */}
         <button type="button" className="btn-danger ayar-liste-sil" onClick={listeSil} disabled={busy}>

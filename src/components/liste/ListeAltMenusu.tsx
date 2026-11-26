@@ -2,19 +2,19 @@
 
 import Link from 'next/link';
 import { ArtiIkon, ListelerIkon } from '@/components/MobilMenu';
-import { AyarlarIkon, TopluIkon } from './Ikonlar';
+import { AyarlarIkon } from './Ikonlar';
 import { messages } from '@/lib/i18n';
 
 /**
- * Telefonda liste sayfasının alt menüsü: Listelerim, Kayıt ekle, Toplu ekle, Ayarlar. Açık sekme
- * "Denenmemiş"se eklemeler oraya. Masaüstünde CSS gizliyor, yerine yüzen düğme var.
+ * Telefonda liste sayfasının alt menüsü: Listelerim, Kayıt ekle, Ayarlar. Açık sekme "Denenmemiş"se
+ * ekleme oraya. Toplu ekleme ayrı bir düğme değil: kayıt formundaki "Birden çok mu?" bağlantısı
+ * (Kasım 2026'ya kadar burada dördüncü düğmeydi). Masaüstünde CSS gizliyor, yerine yüzen düğme var.
  */
-export default function ListeAltMenusu({ bekleyenSekmesi, hazir, onEkle, onTopluEkle, onAyarlar }: {
+export default function ListeAltMenusu({ bekleyenSekmesi, hazir, onEkle, onAyarlar }: {
   bekleyenSekmesi: boolean;
   /** Liste yüklenmeden düğmeler kapalı. */
   hazir: boolean;
   onEkle: () => void;
-  onTopluEkle: () => void;
   onAyarlar: () => void;
 }) {
   const m = messages();
@@ -28,10 +28,6 @@ export default function ListeAltMenusu({ bekleyenSekmesi, hazir, onEkle, onToplu
       <button type="button" className="mobil-menu-oge" onClick={onEkle} disabled={!hazir}>
         {ArtiIkon}
         <span>{bekleyenSekmesi ? t.denenmemisEkle : t.kayitEkle}</span>
-      </button>
-      <button type="button" className="mobil-menu-oge" onClick={onTopluEkle} disabled={!hazir}>
-        {TopluIkon}
-        <span>{t.topluEkle}</span>
       </button>
       <button type="button" className="mobil-menu-oge" onClick={onAyarlar} disabled={!hazir}>
         {AyarlarIkon}

@@ -14,7 +14,7 @@ import { kademeGruplari } from '@/lib/kademe';
 import { KademeSecici, KademeTablosu } from '@/components/kademe/KademeParcalari';
 import { useBildirim } from '@/hooks/useBildirim';
 import { useSecim } from '@/hooks/useSecim';
-import { TopluBlok, topluKaydet } from '@/lib/toplu';
+import { TopluBlok, topluKaydet, topluKayitSayisi } from '@/lib/toplu';
 import { hataMetni } from '@/lib/hata';
 import { uploadFotograf, deleteFotograf, kademeleriAc } from '@/lib/items';
 import { useIsDesktop } from '@/hooks/useIsDesktop';
@@ -222,6 +222,20 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
     try {
       const saved = await saveEntry(entry, editingItem, targetIndex);
       if (saved.denendi && !editingItem?.denendi) setSelectedId(saved.id);
+      // Formda "Denedim / Henüz denemedim" seçildiği için yeni kayıt açık olmayan sekmeye de
+      // düşebiliyor: nereye gittiği söylensin, kayıt kaybolmuş gibi görünmesin.
+      if (!editingItem) {
+        if (!saved.denendi && sekme === 'siralama') setBildirim(t.denenmemiseEklendi(saved.ad));
+        else if (saved.denendi && sekme === 'sirada') setBildirim(t.siralamayaEklendi(saved.ad));
+      } else if (!editingItem.denendi && saved.denendi) {
+        // "Denedim": kayıt sıralamaya geçti. Bekleyen kalmadıysa boş sekmede bırakmak yerine
+        // sıralamaya dön (sekme de kayboluyor); kalanlar varsa yerinde kal, bildirim söylesin.
+        setBildirim(t.siralamayaEklendi(saved.ad));
+        if (!istekListesi.some(i => i.id !== saved.id)) {
+          sekmeSec('siralama');
+          setSelectedId(saved.id); // sekmeSec seçimi temizliyor; masaüstünde yeni yeri açık kalsın
+        }
+      }
       // Kayıt eklendi ya da bekleyenlerden sıralamaya geçti: raydaki sayı da değişti.
       listeleriTazele();
       closeForm();
@@ -237,6 +251,9 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
     await topluKaydet({ liste, kategoriler, bloklar, baslangicSira: sonSira + 1, denendi });
     await load();
     listeleriTazele();
+    const adet = topluKayitSayisi(bloklar);
+    if (!denendi && sekme === 'siralama') setBildirim(t.topluDenenmemiseEklendi(adet));
+    else if (denendi && sekme === 'sirada') setBildirim(t.topluSiralamayaEklendi(adet));
   };
 
   /**
@@ -354,6 +371,7 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
           <p className="state-empty-title">{t.bosBaslik}</p>
           <p>{t.bosMetin}</p>
           <button type="button" className="btn-primary" onClick={openAdd}>{t.ilkKayit}</button>
+          <button type="button" className="acilir" onClick={() => openForm('siralama', null, 'toplu')}>{t.cokluYaz}</button>
         </div>
       );
     }
@@ -440,6 +458,17 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
             <div className="mobile-arama">
               <AramaKutusu metin={filtre.metin} onChange={aramaDegistir} />
               {siraTierDegeri !== undefined && !secim && <SiraTierSecici acik={siraTierDegeri} adet={ranked.length} onSec={siraTierSec} />}
+              {/* "Seç" telefonda burada: araç satırında sekmeler gizliyken tek başına bir satır kaplıyordu. */}
+              {(sekme === 'sirada' ? istekListesi.length : total) > 0 && (
+                <button
+                  type="button"
+                  className={`secim-ac${secim ? ' is-on' : ''}`}
+                  aria-pressed={!!secim}
+                  onClick={() => (secim ? secimModu.kapat() : secimAc())}
+                >
+                  {secim ? t.bitti : t.sec}
+                </button>
+              )}
               <button type="button" className="mobile-paylas" onClick={paylas} aria-label={t.paylasEtiket}>
                 {PaylasIkon}
                 <span>{t.paylas}</span>
@@ -481,7 +510,6 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
               bekleyenSekmesi={sekme === 'sirada'}
               hazir={!!liste}
               onEkle={() => openForm(sekme === 'sirada' ? 'istek' : 'siralama')}
-              onTopluEkle={() => openForm(sekme === 'sirada' ? 'istek' : 'siralama', null, 'toplu')}
               onAyarlar={() => setAyarlarAcik(true)}
             />
           </>

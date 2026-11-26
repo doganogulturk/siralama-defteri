@@ -6,14 +6,14 @@ Canlı: <https://siralama-defteri.vercel.app>
 
 ## Neler var
 
-- **Sıralama** — sürükle-bırak, kart ve satır görünümü, sıralamanın altında "Bir daha asla" bölümü, ayrı "Denenmemiş" sekmesi.
+- **Sıralama** — sürükle-bırak, kart ve satır görünümü, sıralamanın altında "Bir daha asla" bölümü, "Bekleyenler" sekmesi (sonra sıralanacaklar; ilk bekleyen maddeyle beliriyor).
 - **Listeye özel yapı** — kategoriler ve ek alanlar (Evet/Hayır, Metin) veriden üretiliyor; kodda listeye özel alan adı yok.
-- **Toplu ekleme ve toplu işlemler** — satır satır yazarak kayıt ve kategori açma; seçim modunda kategori atama, taşıma, silme.
+- **Toplu ekleme ve toplu işlemler** — satır satır yazarak madde ve kategori açma; seçim modunda kategori atama, taşıma, silme.
 - **Paylaşım** — giriş istemeyen salt okunur bağlantı (`/p/[kod]`), WhatsApp önizleme görseli, Instagram story görseli.
 - **Ben de sıralayayım ve karşılaştırma** — paylaşılan listeyi kendi sıranla kopyala, uyum yüzdesini gör (Kendall).
-- **Oyna** — girişsiz oyunlar tek katalogda, mod seçiciyle (`/oyna?mod=…`): **Kör Sıralama** (on kayıt birer birer gelir, yeri bir daha değişmez), Tier, Kör Tier ve Doğru Sıra. Zevk listelerinde otuz maddelik havuz, her oyunda başka on madde. **Sayılar** aynı oyunun doğru cevabı olanı: 1–100 arası on sayıyı küçükten büyüğe dizmek, günün sayıları herkese aynı (`/oyna/sayilar`). **İşlemler** dört işlemi (7 × 8, 96 ÷ 8…) sonucuna göre dizmek; Bugün'de Günün İşlemleri. Paylaşılan 10+ kayıtlı kendi listeni de arkadaşına kör sıralatabilirsin (`/p/[kod]/kor`); sonunda sahibiyle uyum.
+- **Oyna** — girişsiz oyunlar tek katalogda, mod seçiciyle (`/oyna?mod=…`): **Kör Sıralama** (on madde birer birer gelir, yeri bir daha değişmez), Tier, Kör Tier ve Doğru Sıra. Zevk listelerinde otuz maddelik havuz, her oyunda başka on madde. **Sayılar** aynı oyunun doğru cevabı olanı: 1–100 arası on sayıyı küçükten büyüğe dizmek, günün sayıları herkese aynı (`/oyna/sayilar`). **İşlemler** dört işlemi (7 × 8, 96 ÷ 8…) sonucuna göre dizmek; Bugün'de Günün İşlemleri. Paylaşılan 10+ kayıtlı kendi listeni de arkadaşına kör sıralatabilirsin (`/p/[kod]/kor`); sonunda sahibiyle uyum.
 - **Kademeler (tier list)** — sıralamayı S, A, B… kademelerine böl: listede kademe başlıkları, "Tier" görünümünde her kademe bir satır, dokunup kademe seçme; paylaşım sayfası kademeli, story görseli tier tablosu.
-- **Kameralı Kör Sıralama** — "Kamerayla oyna": ön kamerayla kendini çek, kayıtlar başının üstünde belirsin; sesli dikey video, paylaşım menüsüyle Instagram / TikTok / WhatsApp'a. Video cihazdan çıkmıyor.
+- **Kameralı Kör Sıralama** — "Kamerayla oyna": ön kamerayla kendini çek, maddeler başının üstünde belirsin; sesli dikey video, paylaşım menüsüyle Instagram / TikTok / WhatsApp'a. Video cihazdan çıkmıyor.
 - **Tier ve Kör Tier** — hazır listelerin on maddesini S–D kademelerine koy (Kör Tier'de birer birer, her kademede iki yer); tier tablosunu paylaş, arkadaşınla ya da gerçek sırayla karşılaştır (`/oyna/tier/[liste]`, `/oyna/kor-tier/[liste]`). Her hazır liste her modda oynanıyor (`lib/katalog.ts`).
 - **Doğru Sıra** — doğru cevabı olan sıralamalar: ülkelerin nüfusu, iller, dağlar, padişahlar, tarihî olaylar… On madde karışık gelir, sürükleyerek dizilir, sonunda gerçek değerler açılır; puan gerçek sırayla uyum. Günün Doğru Sırası herkese aynı (`/oyna/dogru-sira/[liste]`).
 - **Türkçe / English** — arayüz cihaz diliyle açılır, seçilip hatırlanır; paylaşımlar paylaşanın dilinde (`?l=en`).

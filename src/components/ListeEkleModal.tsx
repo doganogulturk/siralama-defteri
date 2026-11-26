@@ -49,8 +49,9 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
   const isDesktop = useIsDesktop();
   const [ad, setAd] = useState('');
   const [kaydediliyor, setKaydediliyor] = useState(false);
-  /** Toplu giriş kutusu bilerek kapalı doğuyor: liste açmanın kısa yolu kısa kalsın. */
-  const [topluAcik, setTopluAcik] = useState(false);
+  /** Kategoriler ve toplu giriş bilerek kapalı doğuyor: liste açmak yalnızca bir ad istesin.
+   *  Şablon seçilince açılıyor; şablonun kategorileri ve kayıtları orada görünüp düzeltilebiliyor. */
+  const [gelismisAcik, setGelismisAcik] = useState(false);
   const [toplu, setToplu] = useState('');
   const bloklar = useMemo(() => topluAyristir(toplu), [toplu]);
   /** Liste oluşurken açılacak kategoriler — sırası kategori sırası ve renk sırası. */
@@ -68,7 +69,7 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
     setKategoriAdlari(s.kategoriler);
     setKategoriGiris('');
     setToplu(s.metin);
-    setTopluAcik(true);
+    setGelismisAcik(true);
     setSablon(s.ad);
   };
 
@@ -110,13 +111,10 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
         });
       }
       onCreated?.();
-      // Hiçbir şey kurulmadan doğan listede ilk iş ayarlar; kategori ya da kayıt
-      // girildiyse kullanıcı doğrudan sıralamasına düşsün.
-      const kuruldu = topluAdet > 0 || adlar.length > 0;
+      // Kişi her durumda listesine düşüyor: boş listede "İlk Kaydı Ekle" bekliyor. Eskiden boş liste
+      // ayarları açıyordu; yeni kullanıcının ilk gördüğü şey ek alanlar ve kademeler olmasın.
       router.push(
-        !kuruldu ? `${listeAdresi(olusan.slug)}&ayarlar=1`
-          : sablon && topluAdet > 0 ? `${listeAdresi(olusan.slug)}&sekme=denenmemis`
-          : listeAdresi(olusan.slug),
+        sablon && topluAdet > 0 ? `${listeAdresi(olusan.slug)}&sekme=denenmemis` : listeAdresi(olusan.slug),
       );
     } catch (err: unknown) {
       void uyar(t.olusturulamadi(hataMetni(err)));
@@ -169,71 +167,65 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
           />
         </label>
 
-        <div className="field">
-          <span className="field-label">{t.kategoriler}</span>
-          {/* Haplar ve giriş aynı kutuda: Enter ya da virgül adı hapa çeviriyor. */}
-          <div className="yeni-kat">
-            {kategoriAdlari.map((kategoriAdi, i) => (
-              <span className="yeni-kat-hap" key={kategoriAdi}>
-                <i style={{ background: KATEGORI_PALET[i % KATEGORI_PALET.length] }} aria-hidden="true" />
-                {kategoriAdi}
-                <button
-                  type="button"
-                  onClick={() => kategoriCikar(kategoriAdi)}
-                  aria-label={t.kategoriyiCikar(kategoriAdi)}
-                >
-                  ×
-                </button>
-              </span>
-            ))}
-            <input
-              type="text"
-              className="yeni-kat-giris"
-              placeholder={kategoriAdlari.length > 0 ? t.birDaha : t.kategoriIpucu}
-              value={kategoriGiris}
-              maxLength={SINIR.kategoriAdi}
-              onChange={(e) => {
-                // Virgül yazıldığı an ad hapa dönüşüyor; yapıştırılan "a, b, c" de böyle bölünüyor.
-                if (e.target.value.includes(',')) {
-                  setKategoriAdlari(prev => kategoriListesi(prev, e.target.value));
-                  setKategoriGiris('');
-                } else {
-                  setKategoriGiris(e.target.value);
-                }
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  // Formu göndermesin: Enter burada "kategoriyi ekle" demek.
-                  e.preventDefault();
-                  kategoriEkle();
-                } else if (e.key === 'Backspace' && !kategoriGiris && kategoriAdlari.length > 0) {
-                  setKategoriAdlari(prev => prev.slice(0, -1));
-                }
-              }}
-              onBlur={() => { if (kategoriGiris.trim()) kategoriEkle(); }}
-              aria-label={t.yeniKategoriAdi}
-            />
-          </div>
-          <p className="field-hint">{t.kategoriAciklama}</p>
-        </div>
+        {gelismisAcik ? (
+          <>
+            <div className="field">
+              <span className="field-label">{t.kategoriler}</span>
+              {/* Haplar ve giriş aynı kutuda: Enter ya da virgül adı hapa çeviriyor. */}
+              <div className="yeni-kat">
+                {kategoriAdlari.map((kategoriAdi, i) => (
+                  <span className="yeni-kat-hap" key={kategoriAdi}>
+                    <i style={{ background: KATEGORI_PALET[i % KATEGORI_PALET.length] }} aria-hidden="true" />
+                    {kategoriAdi}
+                    <button
+                      type="button"
+                      onClick={() => kategoriCikar(kategoriAdi)}
+                      aria-label={t.kategoriyiCikar(kategoriAdi)}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+                <input
+                  type="text"
+                  className="yeni-kat-giris"
+                  placeholder={kategoriAdlari.length > 0 ? t.birDaha : t.kategoriIpucu}
+                  value={kategoriGiris}
+                  maxLength={SINIR.kategoriAdi}
+                  onChange={(e) => {
+                    // Virgül yazıldığı an ad hapa dönüşüyor; yapıştırılan "a, b, c" de böyle bölünüyor.
+                    if (e.target.value.includes(',')) {
+                      setKategoriAdlari(prev => kategoriListesi(prev, e.target.value));
+                      setKategoriGiris('');
+                    } else {
+                      setKategoriGiris(e.target.value);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      // Formu göndermesin: Enter burada "kategoriyi ekle" demek.
+                      e.preventDefault();
+                      kategoriEkle();
+                    } else if (e.key === 'Backspace' && !kategoriGiris && kategoriAdlari.length > 0) {
+                      setKategoriAdlari(prev => prev.slice(0, -1));
+                    }
+                  }}
+                  onBlur={() => { if (kategoriGiris.trim()) kategoriEkle(); }}
+                  aria-label={t.yeniKategoriAdi}
+                />
+              </div>
+              <p className="field-hint">{t.kategoriAciklama}</p>
+            </div>
 
-        {topluAcik ? (
-          <TopluAlan deger={toplu} onChange={setToplu} bloklar={bloklar} autoFocus={isDesktop} sorun={topluEngel} />
+            <TopluAlan deger={toplu} onChange={setToplu} bloklar={bloklar} autoFocus={isDesktop} sorun={topluEngel} />
+
+            {topluAdet > 0 && <p className="field-hint">{sablon ? t.sablonIpucu : t.topluIpucu}</p>}
+          </>
         ) : (
-          <button type="button" className="btn-quiet" onClick={() => setTopluAcik(true)}>
-            {t.kayitlariYaz}
+          <button type="button" className="acilir" onClick={() => setGelismisAcik(true)}>
+            + {t.dahaFazla}
           </button>
         )}
-
-        <p className="field-hint">
-          {topluAdet > 0 && sablon
-            ? t.sablonIpucu
-            : topluAdet > 0
-            ? t.topluIpucu
-            : kategoriAdlari.length > 0
-              ? t.alanIpucu
-              : t.sonrakiAdimIpucu}
-        </p>
 
         <div className="form-screen-actions">
           <button type="button" className="btn-quiet" onClick={onClose}>{m.genel.vazgec}</button>

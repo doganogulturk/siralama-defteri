@@ -45,7 +45,7 @@ describe('topluSorun', () => {
   });
 
   it('kalan yer yetmiyorsa ya da liste doluysa söylüyor', () => {
-    expect(topluSorun(bloklar, SINIR.listeKayit - 2)).toContain('en fazla 2 kayıt daha');
+    expect(topluSorun(bloklar, SINIR.listeKayit - 2)).toContain('en fazla 2 madde daha');
     expect(topluSorun(bloklar, SINIR.listeKayit)).toContain('Bu liste dolu');
   });
 

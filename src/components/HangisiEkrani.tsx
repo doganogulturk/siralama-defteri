@@ -14,17 +14,24 @@ type Kart = Pick<Item, 'ad' | 'alt_ad' | 'fotograf_url'>;
  * "Hangisi?" ile yerleştirme (`lib/hangisi.ts`): yeni kayıt solda, sıralamadan biri sağda; kişi daha
  * çok sevdiğine dokunuyor. Her cevap aralığı yarıya indiriyor, yer bulununca `onBitti` konumla
  * çağrılıyor ve form kaydı oraya yazıyor. Masaüstünde ← / → da cevap, Backspace önceki soru.
+ * Sorulara girmek istemeyen için altta "Kendim yerleştireyim": en üst, en alt ya da bir kaydın altı
+ * (eskiden formun içinde dört seçenekli bir bölümdü; yeni kullanıcıya fazla geliyordu).
  */
-export default function HangisiEkrani({ yeni, siralama, kaydediliyor, onBitti, onForma }: {
+export default function HangisiEkrani({ yeni, siralama, kaydediliyor, onBitti, onElle, onForma }: {
   yeni: Kart;
   /** Sıralamanın şu anki hâli, birinciden sona. */
   siralama: Item[];
   kaydediliyor: boolean;
   onBitti: (konum: number) => void;
+  /** Elle seçilen konum (0 = en üst, `siralama.length` = en alt). */
+  onElle: (konum: number) => void;
   onForma: () => void;
 }) {
   const f = useMesajlar().form;
   const [durum, setDurum] = useState(() => hangisiBaslat(siralama.length));
+  const [elle, setElle] = useState(false);
+  /** Elle yerleştirmede "şunun altına" seçimi; sıralamadaki indeks. */
+  const [altina, setAltina] = useState(0);
   const orta = hangisiSiradaki(durum);
   // Yer bulunup kaydedilirken son sorulan kayıt ekranda kalıyor; kayıt başarısız olursa "Önceki soru" var.
   const sonOrta = orta ?? (durum.gecmis.length ? hangisiSiradaki({ ...durum.gecmis.at(-1)!, gecmis: [] }) : null);
@@ -82,6 +89,37 @@ export default function HangisiEkrani({ yeni, siralama, kaydediliyor, onBitti, o
         <span className="hangisi-ya" aria-hidden="true">/</span>
         {rakip && kart(rakip, false, sonOrta ?? 0)}
       </div>
+
+      {elle ? (
+        <div className="hangisi-elle field-fade-in">
+          <div className="position-toggle">
+            <button type="button" onClick={() => onElle(0)} disabled={kaydediliyor}>{f.enUste}</button>
+            <button type="button" onClick={() => onElle(siralama.length)} disabled={kaydediliyor}>{f.enAlta}</button>
+          </div>
+          <span className="field-label">{f.hangiKaydinAltina}</span>
+          <div className="hangisi-altina">
+            <select
+              className="field-select"
+              value={altina}
+              onChange={(e) => setAltina(Number(e.target.value))}
+              aria-label={f.hangiKaydinAltina}
+            >
+              {siralama.map((item, idx) => (
+                <option key={item.id} value={idx}>
+                  {idx + 1}. {item.ad}{item.alt_ad ? ` — ${item.alt_ad}` : ''}
+                </option>
+              ))}
+            </select>
+            <button type="button" className="btn-quiet" onClick={() => onElle(altina + 1)} disabled={kaydediliyor}>
+              {f.buraya}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button type="button" className="acilir hangisi-elle-ac" onClick={() => setElle(true)} disabled={kaydediliyor}>
+          {f.kendimYerlestir}
+        </button>
+      )}
 
       <div className="form-screen-actions">
         {durum.gecmis.length > 0

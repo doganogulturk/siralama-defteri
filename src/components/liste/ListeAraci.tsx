@@ -64,10 +64,14 @@ export default function ListeAraci({
 
   return (
     <div className="liste-arac">
-      <nav className="tabs" aria-label={t.gorunumMenu}>
-        {sekmeDugmesi('siralama', t.sekmeSiralama(siralamaAdet))}
-        {sekmeDugmesi('sirada', t.sekmeDenenmemis(bekleyenAdet))}
-      </nav>
+      {/* "Bekleyenler" ilk bekleyen maddeyle beliriyor: hiç kullanmayan için tek sekmelik bir
+          seçici gürültü. Madde formundaki "Sonraya bırak" seçimi oraya giden kapı. */}
+      {(bekleyenAdet > 0 || sekme === 'sirada') && (
+        <nav className="tabs" aria-label={t.gorunumMenu}>
+          {sekmeDugmesi('siralama', t.sekmeSiralama(siralamaAdet))}
+          {sekmeDugmesi('sirada', t.sekmeDenenmemis(bekleyenAdet))}
+        </nav>
+      )}
       <div className="liste-arac-filtre">
         <div className="mobile-filters">{filtreSeridi}</div>
         <div className="desk-arama">{arama}</div>

@@ -105,24 +105,26 @@ export default function ItemForm({
   const [sekme, setSekme] = useState<'tek' | 'toplu'>(ilkSekme);
   const [toplu, setToplu] = useState('');
   const [topluKaydediliyor, setTopluKaydediliyor] = useState(false);
-  // İki ve daha çok kayıtlı sıralamada varsayılan "Hangisi?": yer birkaç soruyla bulunuyor (`lib/hangisi.ts`).
-  const [positionMode, setPositionMode] = useState<'hangisi' | 'top' | 'bottom' | 'after'>(
-    existingItems.length >= 2 ? 'hangisi' : 'top',
-  );
   /** "Hangisi?" soruları sürerken kaydedilecek kayıt; doluysa form yerine soru ekranı çiziliyor. */
   const [hangisiKaydi, setHangisiKaydi] = useState<Item | null>(null);
-  const [afterItemId, setAfterItemId] = useState<string>(existingItems[0]?.id ?? '');
+  /** Not alanı katlı doğuyor; düzenlenen kayıtta not varsa açık. */
+  const [notAcik, setNotAcik] = useState(!!editingItem?.notlar);
 
   const originalFotografUrl = useRef(editingItem?.fotograf_url ?? '');
 
-  const isIstek = mode === 'istek';
   const isDonusum = mode === 'denedim';
+  // Yeni kayıtta "Denedim / Henüz denemedim" formun içinde seçiliyor; açıldığı sekme yalnızca
+  // varsayılanı belirliyor. Böylece "Denenmemiş" kavramı ayrı bir sekmeye gitmeden öğreniliyor.
+  const denemeSecimi = !editingItem && !isDonusum;
+  const [denenmedi, setDenenmedi] = useState(mode === 'istek');
+  const isIstek = denemeSecimi ? denenmedi : mode === 'istek';
   // Toplu giriş yalnızca yeni kayıt açarken anlamlı: düzenleme ve "denedim"
   // dönüşümü tek bir kaydın üstünde çalışıyor.
   const topluVar = !!onTopluSave && !editingItem && !isDonusum;
   const topluSekmede = topluVar && sekme === 'toplu';
-  // Sıra yalnızca sıralamaya giren kayıtlar için sorulur (yeni kayıt ya da
-  // "denedim" dönüşümü) — istek listesinde henüz bir sıralama yeri yok.
+  // Sıralamaya giren kayıt (yeni kayıt ya da "denedim" dönüşümü) yerini formdan sonra "Hangisi?"
+  // sorularıyla buluyor; elle yerleştirme o ekranda bir bağlantı. Sıralama boşsa soru yok, en üste.
+  // İstek listesinde henüz bir sıralama yeri yok.
   const showPosition = !isIstek && (!editingItem || isDonusum) && existingItems.length > 0;
 
   const gorunurAlanlar = alanlar.filter(a => alanGorunur(a, categoryId));
@@ -140,6 +142,30 @@ export default function ItemForm({
     const v = ozellikler[anahtar];
     return typeof v === 'string' ? v : '';
   };
+
+  const denemeSecici = denemeSecimi && (
+    <div className="field">
+      <div className="position-toggle deneme-secim" role="group" aria-label={f.denemeDurumu}>
+        <button
+          type="button"
+          className={denenmedi ? '' : 'selected'}
+          aria-pressed={!denenmedi}
+          onClick={() => setDenenmedi(false)}
+        >
+          {f.denedimSecenek}
+        </button>
+        <button
+          type="button"
+          className={denenmedi ? 'selected' : ''}
+          aria-pressed={denenmedi}
+          onClick={() => setDenenmedi(true)}
+        >
+          {f.henuzDenemedim}
+        </button>
+      </div>
+      {denenmedi && <p className="field-hint">{f.henuzDenemedimIpucu}</p>}
+    </div>
+  );
 
   const handleClose = () => {
     if (fotografUrl && fotografUrl !== originalFotografUrl.current) {
@@ -159,20 +185,6 @@ export default function ItemForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!ad.trim() || kaydediliyor) return;
-
-    let targetIndex: number | undefined;
-    if (showPosition) {
-      if (positionMode === 'hangisi') {
-        // Konum soru ekranında bulunuyor; kayıt orada yazılıyor (`kaydet`).
-      } else if (positionMode === 'top') {
-        targetIndex = 0;
-      } else if (positionMode === 'bottom') {
-        targetIndex = existingItems.length;
-      } else {
-        const idx = existingItems.findIndex(i => i.id === afterItemId);
-        targetIndex = idx !== -1 ? idx + 1 : 0;
-      }
-    }
 
     // Yalnızca seçili kategoride görünen alanlar kaydediliyor; kategori
     // değiştiğinde eskisine ait değerler kayda taşınmıyor.
@@ -198,11 +210,12 @@ export default function ItemForm({
       ozellikler: temizOzellikler,
       denendi: !isIstek,
     };
-    if (showPosition && positionMode === 'hangisi') {
+    if (showPosition) {
+      // Konum soru ekranında bulunuyor; kayıt orada yazılıyor (`kaydet`).
       setHangisiKaydi(kayit);
       return;
     }
-    await kaydet(kayit, targetIndex);
+    await kaydet(kayit);
   };
 
   const kaydet = async (kayit: Item, targetIndex?: number) => {
@@ -262,36 +275,17 @@ export default function ItemForm({
           {KapatIkon}
         </button>
         <h2 className="form-screen-title">
-          {isDonusum ? f.denedim : editingItem ? f.duzenle : isIstek ? f.listeyeEkle : f.kayitEkle(listeAdi)}
+          {isDonusum ? f.denedim : editingItem ? f.duzenle : f.kayitEkle(listeAdi)}
         </h2>
         {editingItem && onDelete ? (
           <button type="button" className="form-screen-delete" onClick={onDelete} aria-label={m.genel.sil}>{SilIkon}</button>
         ) : <span className="form-screen-header-spacer" />}
       </header>
 
-      {topluVar && !hangisiKaydi && (
-        <nav className="tabs" aria-label={f.eklemeBicimi}>
-          <button
-            type="button"
-            className={`tab${sekme === 'tek' ? ' is-on' : ''}`}
-            aria-current={sekme === 'tek' ? 'true' : undefined}
-            onClick={() => setSekme('tek')}
-          >
-            {f.tekKayit}
-          </button>
-          <button
-            type="button"
-            className={`tab${sekme === 'toplu' ? ' is-on' : ''}`}
-            aria-current={sekme === 'toplu' ? 'true' : undefined}
-            onClick={() => setSekme('toplu')}
-          >
-            {f.toplu}
-          </button>
-        </nav>
-      )}
-
       {topluSekmede && (
         <form onSubmit={handleTopluSubmit} className="form-screen-body">
+          {denemeSecici}
+
           <TopluAlan
             deger={toplu}
             onChange={setToplu}
@@ -305,6 +299,8 @@ export default function ItemForm({
               ? f.topluIstekIpucu
               : f.topluIpucu}
           </p>
+
+          <button type="button" className="acilir" onClick={() => setSekme('tek')}>{f.tekeDon}</button>
 
           <div className="form-screen-actions">
             <button type="button" className="btn-quiet" onClick={handleClose}>{m.genel.vazgec}</button>
@@ -327,14 +323,15 @@ export default function ItemForm({
           siralama={existingItems}
           kaydediliyor={kaydediliyor}
           onBitti={(konum) => void kaydet(hangisiKaydi, konum)}
+          onElle={(konum) => void kaydet(hangisiKaydi, konum)}
           onForma={() => setHangisiKaydi(null)}
         />
       )}
 
       {!topluSekmede && !hangisiKaydi && (
         <form onSubmit={handleSubmit} className="form-screen-body">
-          {/* Fotoğraf solda, ad ve çeşit sağında: formun tepesi tek bir bant
-              olunca "listeye ekleneceği yer" kaydırmadan görünüyor. */}
+          {/* Fotoğraf solda, ad ve çeşit sağında: formun tepesi tek bir bant; telefonda
+              klavye açıkken de Kaydet'e kadar az şey kalıyor. */}
           <div className="form-kimlik">
             <div
               className={`photo-drop ${fotografUrl ? 'has-image' : ''}`}
@@ -409,6 +406,8 @@ export default function ItemForm({
             onChange={(e) => e.target.files?.[0] && handleImageFile(e.target.files[0])}
           />
 
+          {denemeSecici}
+
           {kategoriler.length > 0 && (
             <div className="field">
               <span className="field-label">{f.kategori}</span>
@@ -443,17 +442,22 @@ export default function ItemForm({
             </label>
           ))}
 
-          <label className="field">
-            <span className="field-label">{f.not}</span>
-            <textarea
-              className="field-input field-textarea"
-              rows={2}
-              placeholder={isIstek ? f.notIstekIpucu : f.notIpucu}
-              value={notlar}
-              onChange={(e) => setNotlar(e.target.value)}
-              maxLength={SINIR.not}
-            />
-          </label>
+          {notAcik ? (
+            <label className="field field-fade-in">
+              <span className="field-label">{f.not}</span>
+              <textarea
+                className="field-input field-textarea"
+                rows={2}
+                placeholder={isIstek ? f.notIstekIpucu : f.notIpucu}
+                value={notlar}
+                onChange={(e) => setNotlar(e.target.value)}
+                maxLength={SINIR.not}
+                autoFocus={!editingItem}
+              />
+            </label>
+          ) : (
+            <button type="button" className="acilir" onClick={() => setNotAcik(true)}>+ {f.notEkle}</button>
+          )}
 
           {boolAlanlari.map(alan => {
             const acik = ozellikler[alan.anahtar] === true;
@@ -490,58 +494,8 @@ export default function ItemForm({
             );
           })}
 
-          {showPosition && (
-            <div className="field">
-              <span className="field-label">{f.yer}</span>
-              <p className="field-hint">{positionMode === 'hangisi' ? f.hangisiYerIpucu : f.yerIpucu}</p>
-              <div className="position-toggle">
-                {existingItems.length >= 2 && (
-                  <button
-                    type="button"
-                    className={positionMode === 'hangisi' ? 'selected' : ''}
-                    onClick={() => setPositionMode('hangisi')}
-                  >
-                    {f.hangisi}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className={positionMode === 'top' ? 'selected' : ''}
-                  onClick={() => setPositionMode('top')}
-                >
-                  {f.enUste}
-                </button>
-                <button
-                  type="button"
-                  className={positionMode === 'bottom' ? 'selected' : ''}
-                  onClick={() => setPositionMode('bottom')}
-                >
-                  {f.enAlta}
-                </button>
-                <button
-                  type="button"
-                  className={positionMode === 'after' ? 'selected' : ''}
-                  onClick={() => setPositionMode('after')}
-                >
-                  {f.sununAltina}
-                </button>
-              </div>
-
-              {positionMode === 'after' && (
-                <select
-                  className="field-select field-fade-in"
-                  value={afterItemId}
-                  onChange={(e) => setAfterItemId(e.target.value)}
-                  aria-label={f.hangiKaydinAltina}
-                >
-                  {existingItems.map((item, idx) => (
-                    <option key={item.id} value={item.id}>
-                      {idx + 1}. {item.ad}{item.alt_ad ? ` — ${item.alt_ad}` : ''}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </div>
+          {topluVar && (
+            <button type="button" className="acilir" onClick={() => setSekme('toplu')}>{f.cokluMu}</button>
           )}
 
           <div className="form-screen-actions">
@@ -550,10 +504,9 @@ export default function ItemForm({
               {uploading
                 ? m.genel.yukleniyor
                 : kaydediliyor ? m.genel.kaydediliyor
-                : showPosition && positionMode === 'hangisi' ? f.hangisiDevam
+                : showPosition ? f.hangisiDevam
                 : isDonusum ? f.siralamayaEkle
                 : editingItem ? f.guncelle
-                : isIstek ? f.listemeEkle
                 : m.genel.kaydet}
             </button>
           </div>

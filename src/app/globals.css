@@ -658,7 +658,11 @@ a { color: var(--accent-ink); }
    sarıyor: filtrenin taban genişliği sekmelerin yanına sığmadığı için alta iniyor,
    sekmeler üst satırda tek başına ortalı kalıyor. Masaüstü kuralı sarmayı kapatıyor. */
 .liste-arac { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; }
-.liste-arac-filtre { flex: 1 0 calc(100% - 96px); min-width: 0; }
+.liste-arac-filtre { flex: 1 0 100%; min-width: 0; }
+/* "Seç" telefonda arama satırında (`.mobile-arama`); araç satırındaki yalnızca masaüstünde. */
+.liste-arac .secim-ac { display: none; }
+.mobile-arama .secim-ac { min-height: 40px; padding: 0 14px; margin-left: auto; }
+.mobile-arama .sira-tier + .secim-ac { margin-left: 0; }
 .secim-ac {
   flex-shrink: 0;
   min-height: 36px;
@@ -1307,6 +1311,20 @@ a { color: var(--accent-ink); }
 .btn-danger { background: var(--accent-soft); color: var(--accent-ink); }
 .btn-danger:hover { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
 .btn-danger:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Formlarda ikincil yolu açan sessiz bağlantı ("+ Not ekle", "Birden çok mu? Alt alta yaz"):
+   kutusu yok, ana akışla yarışmıyor; dokunma alanı yine de parmak boyu. */
+.acilir {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0 2px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent-ink);
+  text-align: left;
+}
+.acilir:hover { text-decoration: underline; text-underline-offset: 3px; }
+.state-empty .acilir { align-self: center; }
 
 /* Yüzen ekleme düğmesi */
 .fab {
@@ -2137,6 +2155,17 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
   letter-spacing: -0.015em;
 }
 .ayar-liste-sil { align-self: center; flex-shrink: 0; margin-top: 6px; }
+/* "Gelişmiş" katı: ek alanlar ve kademeler. Kapalıyken tek bir bağlantı, açıkken küçük bir ara başlık. */
+.ayar-gelismis-ac { align-self: center; flex-shrink: 0; }
+.ayar-gelismis-baslik {
+  flex-shrink: 0;
+  margin: 8px 4px -4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
 
 .kat-satirlar,
 .alan-satirlar { display: flex; flex-direction: column; }
@@ -3996,7 +4025,6 @@ body:has(.mobil-menu) .kor-sayfa { padding-bottom: calc(110px + env(safe-area-in
   /* Listede yüzen ekleme düğmesinin ve başlıktaki ayarların yerini telefonda alt menü alıyor. */
   .list .fab,
   .mobile-brand-settings.is-ayarlar { display: none; }
-  .list .mobil-menu { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 1024px) {
   .mobil-menu { display: none; }
@@ -4075,6 +4103,11 @@ body:has(.mobil-menu) .kor-sayfa { padding-bottom: calc(110px + env(safe-area-in
   overflow-wrap: anywhere;
 }
 .hangisi-alt { max-width: 100%; font-size: 0.85rem; color: var(--mute); overflow-wrap: anywhere; }
+.hangisi-elle-ac { align-self: center; }
+.hangisi-elle { display: flex; flex-direction: column; gap: 10px; }
+.hangisi-elle .position-toggle { margin-top: 0; }
+.hangisi-altina { display: flex; gap: 8px; }
+.hangisi-altina .field-select { flex: 1; min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hangisi-kart:not(.is-yeni) { animation: hangisi-gelis 220ms var(--ease) both; }
   @keyframes hangisi-gelis {
@@ -4397,6 +4430,7 @@ body:has(.mobil-menu) .kor-sayfa { padding-bottom: calc(110px + env(safe-area-in
 }
 @media (min-width: 1024px) {
   .liste-arac .sira-tier { display: flex; }
+  .liste-arac .secim-ac { display: inline-block; }
 }
 
 /* ── Doğru Sıra (components/DogruSiraOyun.tsx) ─────────────────────

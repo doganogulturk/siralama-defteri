@@ -6,6 +6,7 @@ import { KOVA } from './kova';
 import { messages } from './i18n';
 import { VARSAYILAN_KADEMELER, siralamadanDagit } from './kademe';
 import { siraliSiralama } from './siralama';
+import { sonEklenenDurumu, type SonEklenenDurumu } from './son-eklenen';
 
 const T_LISTS = 'lists';
 const T_CATS = 'categories';
@@ -167,6 +168,49 @@ export async function deleteKategori(id: string): Promise<void> {
 }
 
 /* ── Öğeler ─────────────────────────────────────────── */
+
+/** Ana ekrandaki "Son eklenen" kartı: maddenin kendisi, listesi ve listedeki durumu. */
+export interface SonEklenen {
+  madde: Pick<Item, 'id' | 'ad' | 'alt_ad' | 'fotograf_url' | 'denendi' | 'asla'>;
+  liste: { ad: string; slug: string };
+  durum: SonEklenenDurumu;
+}
+
+/**
+ * Kişinin en son oluşturduğu madde (RLS yalnızca kendi listelerini gösteriyor) ve listedeki yeri.
+ * İki sorgu: madde listesiyle birlikte, sonra o listenin sıralaması (yalnızca kimlikler, ekrandaki
+ * sırayla: `sira`, eşitlikte yeni önce — `getItems` ile aynı). Madde yoksa null.
+ */
+export async function getSonEklenen(): Promise<SonEklenen | null> {
+  const { data, error } = await supabase
+    .from(T_ITEMS)
+    .select('id, ad, alt_ad, fotograf_url, denendi, asla, list_id, lists(ad, slug)')
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  const satir = data as unknown as SonEklenen['madde'] & { list_id: string; lists: { ad: string; slug: string } | null };
+  if (!satir.lists) return null;
+
+  let siralama: string[] = [];
+  if (satir.denendi && !satir.asla) {
+    const { data: idler, error: e } = await supabase
+      .from(T_ITEMS)
+      .select('id')
+      .eq('list_id', satir.list_id)
+      .eq('denendi', true)
+      .eq('asla', false)
+      .order('sira', { ascending: true })
+      .order('created_at', { ascending: false });
+    if (e) throw e;
+    siralama = (idler ?? []).map(r => (r as { id: string }).id);
+  }
+  const durum = sonEklenenDurumu(satir, siralama);
+  if (!durum) return null;
+  const { lists, ...madde } = satir;
+  return { madde, liste: lists, durum };
+}
 
 export async function getItems(listId: string): Promise<Item[]> {
   const { data, error } = await supabase

@@ -12,7 +12,7 @@ import ListeEkleModal from '@/components/ListeEkleModal';
 import MobilMenu from '@/components/MobilMenu';
 import { useAuth } from '@/hooks/useAuth';
 import { brandInitials } from '@/types/item';
-import type { OzetKayit } from '@/lib/items';
+import { getSonEklenen, type OzetKayit, type SonEklenen } from '@/lib/items';
 import { messages } from '@/lib/i18n';
 import { BugunKartlari, OyunSeridi } from '@/components/oyna/OyunKartlari';
 import { KendiListelerin } from '@/components/oyna/OynaMerkezi';
@@ -50,6 +50,14 @@ export default function ListelerPage() {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- tarayıcı deposu yalnızca istemcide okunabiliyor
   useEffect(() => { setZiyaretler(ziyaretleriOku()); }, []);
   const siraliListeler = useMemo(() => sonAcilanaGore(listeler, ziyaretler), [listeler, ziyaretler]);
+
+  /** "Son eklenen" kartı (`lib/son-eklenen.ts`): ikincil, hata verirse sessizce yok. */
+  const [sonEklenen, setSonEklenen] = useState<SonEklenen | null>(null);
+  useEffect(() => {
+    let iptal = false;
+    getSonEklenen().then(s => { if (!iptal) setSonEklenen(s); }).catch(() => {});
+    return () => { iptal = true; };
+  }, []);
 
   // Özet sayılar tüm listelerin toplamı.
   const toplamKayit = Object.values(sayilar).reduce((a, s) => a + s.toplam, 0);
@@ -98,6 +106,27 @@ export default function ListelerPage() {
             {error}
             <button type="button" onClick={load}>{a.tekrarDene}</button>
           </div>
+        )}
+
+        {/* Son eklenen: uygulamayı açınca son yaptığın şey; dokununca o liste. */}
+        {sonEklenen && listeler.length > 0 && (
+          <Link href={listeAdresi(sonEklenen.liste.slug)} className="son-eklenen">
+            {sonEklenen.madde.fotograf_url
+              ? <img src={sonEklenen.madde.fotograf_url} alt="" className="son-eklenen-foto" />
+              : <span className="son-eklenen-foto pt-bas-harf" aria-hidden="true">{brandInitials(sonEklenen.madde.ad)}</span>}
+            <span className="son-eklenen-metin">
+              <em>{a.sonEklenen}</em>
+              <strong>{sonEklenen.madde.ad}{sonEklenen.madde.alt_ad && <small> {sonEklenen.madde.alt_ad}</small>}</strong>
+              <span>
+                {sonEklenen.durum.tur === 'sirada'
+                  ? a.sonEklenenSira(sonEklenen.liste.ad, sonEklenen.durum.sira)
+                  : sonEklenen.durum.tur === 'bekliyor'
+                    ? a.sonEklenenBekliyor(sonEklenen.liste.ad)
+                    : a.sonEklenenAsla(sonEklenen.liste.ad)}
+              </span>
+            </span>
+            {sonEklenen.durum.tur === 'sirada' && <b className="son-eklenen-sira" aria-hidden="true">{sonEklenen.durum.sira}</b>}
+          </Link>
         )}
 
         {loading ? (

@@ -146,6 +146,10 @@ export const en: Mesajlar = {
     adetDenenmemis: (n: number) => `${n} for later`,
     adetSiralandi: (n: number) => `${n} ranked`,
     siralamaYok: 'Nothing ranked yet',
+    sonEklenen: 'Latest addition',
+    sonEklenenSira: (liste: string, sira: number) => `Number ${sira} in ${liste}`,
+    sonEklenenBekliyor: (liste: string) => `Saved for later in ${liste}`,
+    sonEklenenAsla: (liste: string) => `${liste}: Never again`,
   },
   ray: {
     listeler: 'Lists',

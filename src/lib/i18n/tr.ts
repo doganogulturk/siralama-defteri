@@ -147,6 +147,10 @@ export const tr = {
     adetDenenmemis: (n: number) => `${n} bekleyen`,
     adetSiralandi: (n: number) => `${n} sıralandı`,
     siralamaYok: 'Henüz sıralama yok',
+    sonEklenen: 'Son eklenen',
+    sonEklenenSira: (liste: string, sira: number) => `${liste} listende ${sira}.`,
+    sonEklenenBekliyor: (liste: string) => `${liste} listende bekliyor`,
+    sonEklenenAsla: (liste: string) => `${liste}: Bir daha asla`,
   },
   ray: {
     listeler: 'Listeler',

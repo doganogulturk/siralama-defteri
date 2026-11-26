@@ -997,6 +997,31 @@ a { color: var(--accent-ink); }
 /* Defterim rafı (Kasım 2026; eskiden fotoğraflı vitrin kartları): her liste kısa bir satır, solda
    ilk üçün küçük podyumu (birinci biraz büyük), ortada serif ad ve tek satır sayı, sağda ok.
    Kutusuz, ince ayraçlı; masaüstünde iki sütun. */
+/* "Son eklenen" kartı: rafın üstünde, düz kart; sağda serif sıra numarası vurgu renginde. */
+.son-eklenen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 12px 16px 12px 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--hair), var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  animation: rise 0.4s var(--ease) backwards;
+}
+.son-eklenen:active { transform: scale(0.99); }
+.son-eklenen-foto { width: 56px; height: 56px; flex-shrink: 0; border-radius: var(--r-sm); object-fit: contain; background: var(--bg); font-size: 1.2rem; }
+.son-eklenen-metin { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.son-eklenen-metin em { font-style: normal; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.son-eklenen-metin strong { overflow: hidden; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.son-eklenen-metin strong small { font-size: inherit; color: var(--mute); }
+.son-eklenen-metin span { font-size: 0.84rem; color: var(--soft); }
+.son-eklenen-sira { flex-shrink: 0; font-family: var(--serif); font-size: 2.4rem; font-weight: 400; line-height: 1; color: var(--accent-ink); }
+/* Masaüstünde `.app-ana .list > *` genişliği tam yapıyor; kart dar kalsın. */
+@media (min-width: 1024px) { .app-ana .list > .son-eklenen { max-width: 560px; } }
+
 .raf { list-style: none; }
 .raf-satir {
   display: flex;

@@ -14,6 +14,26 @@ export interface Surum {
  */
 export const SURUMLER: Surum[] = [
   {
+    surum: '1.2',
+    tarih: { tr: 'Aralık 2026', en: 'December 2026' },
+    maddeler: {
+      tr: [
+        'Yeni defter: liste podyumla açılıyor, ilk üç öne çıkıyor.',
+        'Yeni ekleme: fotoğraf ve ad, sonra "Hangisi daha iyi?" sorularıyla yerini bul.',
+        'Alt menüde "Ekle"; ana ekranda Defterim rafı ve son eklenen madde.',
+        'Bekleyenler: denemediklerini sonraya bırak, denediğinde sırala.',
+        "Anonim kullanım istatistikleri; Profil'den kapatılabilir.",
+      ],
+      en: [
+        'A new notebook: lists open with a podium, the top three up front.',
+        'A new way to add: photo and name, then find its place with "Which one is better?".',
+        '"Add" in the bottom menu; your notebook shelf and latest item on the home screen.',
+        "Later: save what you haven't tried, rank it once you do.",
+        'Anonymous usage statistics; can be turned off in Profile.',
+      ],
+    },
+  },
+  {
     surum: '1.1',
     tarih: { tr: 'Kasım 2026', en: 'November 2026' },
     maddeler: {

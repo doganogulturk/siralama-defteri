@@ -87,7 +87,7 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
-## 1.2 güncellemesi *(hazırlanıyor)*
+## 1.2 güncellemesi *(incelemede, 29 Kasım 2026)*
 
 Yeni defter tasarımı (liste görünümü, ekle/düello akışı, Defterim rafı, ortak "Ekle", "Son eklenen") ve anonim kullanım
 istatistikleri ([ölçüm](olcum.md)). Arkadaşlar bölümü bu sürümde yok (28 Kasım 2026 kararı). Ekran görüntüleri 1.1'inkiler kalıyor (sahibinin kararı, 29 Kasım 2026); eski liste ekranını gösteriyorlar, sonraki bir sürümde yenilenebilir.
@@ -188,6 +188,13 @@ Uygulamadaki gizlilik bildirimiyle (`ios/App/App/PrivacyInfo.xcprivacy`) aynı o
 
 "Bağlı değil" doğru, çünkü olaylara hesap kimliği yazılmaz ve cihaz kimliği hesapla eşlenmez; bunu değiştiren bir iş
 yapılırsa etiket de "bağlı" olur. Seçilmeyecekler: Konum, Tanılama (çökme raporlama yok), Reklam Verileri.
+
+**İnceleme notunda 1.2 için değişenler** *(29 Kasım 2026'da App Store Connect'e kaydedildi; notun gerisi 1.1'deki gibi, 3747 karakter)*:
+- İlk paragrafın sonuna: `1.2 redesigns the list screen and the add flow (see "Own lists" below) and adds anonymous usage statistics (see section 3); sign-in, sharing, Report/Block and account deletion work as before.`
+- "Own lists" adımları: `Then "Yeni liste" (New list) > "Ekle" (Add) in the bottom menu > photo and name > "Sırala" (Rank) > answer "Hangisi daha iyi?" (Which is better?) to place the item; "Sonraya bırak" (Later) saves it without ranking. The pencil icon opens edit mode: drag to reorder, "Tier" splits the list into S–D tiers.`
+- 3) External services, eski "no analytics or tracking in the app" cümlesinin yerine: `Usage statistics (new in 1.2): anonymous in-app events (e.g. app opened, item added, game finished) are stored in our own Supabase database with a random device ID; they are not linked to the account or identity, not shared with third parties and not used for tracking. Users can turn them off on the Profile page ("Kullanım istatistikleri"). The App Privacy label lists Product Interaction and Device ID as Analytics, not linked. No payments, no ads, no third-party analytics or tracking, no AI services.`
+
+**Gönderim durumu:** 1.2 (1) derlemesi bağlandı, **29 Kasım 2026'da incelemeye gönderildi** ("Add for Review" → Continue → "Submit for Review"; durum "Waiting for Review"). Yayın: onaylanınca kendiliğinden ("Automatically release this version"). Sahibi göndermeden önce iPhone'da TestFlight denemesi yapmadı.
 
 ## 1.1 güncellemesi
 

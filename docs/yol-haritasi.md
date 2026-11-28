@@ -4,7 +4,7 @@ Yeni bir çalışmaya buradan başla: önce **Durum**, sonra **Sıradaki adım**
 
 ## Durum (28 Kasım 2026)
 
-Web sürümü canlıda: <https://siralama-defteri.vercel.app> (Vercel, `main`). App Store'da **1.1 yayında** (16 Kasım 2026); Play'de yok.
+Web sürümü canlıda: <https://siralama-defteri.vercel.app> (Vercel, `main`). App Store'da **1.1 yayında** (16 Kasım 2026), **1.2 incelemede** (29 Kasım 2026'da gönderildi; onaylanınca kendiliğinden yayınlanacak); Play'de yok. 1.2 yayınlanınca `defter-sadelestirme` dalı `main`'e alınmalı ki web de yeni tasarıma ve ölçüme geçsin.
 
 Yeni tasarım ve defter sadeleştirmesi (26–27 Kasım 2026, aşağıda "dalda" diye işaretli satırlar) `defter-sadelestirme` dalında: üç commit, **push edilmedi, `main`'e alınmadı**. Canlı web ve App Store'daki 1.1 eski tasarımla çalışıyor; uygulamaya 1.2 ile girmesi düşünülüyor.
 

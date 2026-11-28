@@ -90,8 +90,92 @@ Games need no sign-in. To build your own notebook, sign in with Apple or Google.
 ## 1.2 güncellemesi *(hazırlanıyor)*
 
 Yeni defter tasarımı (liste görünümü, ekle/düello akışı, Defterim rafı, ortak "Ekle", "Son eklenen") ve anonim kullanım
-istatistikleri ([ölçüm](olcum.md)). Arkadaşlar bölümü bu sürümde yok (28 Kasım 2026 kararı). Yenilikler metni ve inceleme
-notu henüz yazılmadı; mağaza metinlerindeki eski terimler ("kayıt", "Denenmemiş") bu sürümde güncellenecek.
+istatistikleri ([ölçüm](olcum.md)). Arkadaşlar bölümü bu sürümde yok (28 Kasım 2026 kararı).
+
+**Metinler defter önde** *(29 Kasım 2026'da App Store Connect'e girildi: 1.2 sürümü açıldı, Türkçe, İngilizce U.S. ve U.K. tanıtım metni, açıklama, yenilikler ve anahtar kelimeler sürüm sayfasında; alt başlıklar App Information'da, ikisi de kaydedildi; incelemeye gönderilmedi)*. Ürün kararıyla aynı
+([kararlar](kararlar.md): defter ana odak): açıklama defterle açılıyor, arkadaş ikinci, oyunlar üçüncü; terimler
+uygulamadakiyle aynı (madde, Bekleyenler / Later, "Hangisi daha iyi?" / "Which is better?"). Alt başlık ve anahtar
+kelimeler yalnızca yeni sürümle değişebilir; tanıtım metni her an. İngilizce (U.K.) metinler U.S. ile aynı.
+Girilince yukarıdaki Türkçe ve English bölümleri bunlarla değiştirilir.
+
+| Alan | Türkçe | English |
+|---|---|---|
+| Alt başlık | Sırala, karşılaştır, oyna | Rank it, compare it, play it |
+| Anahtar kelimeler | `tier list,sıralama,liste,defter,favori,yemek,karşılaştır,kademe,kör sıralama,oyun,günlük,puan` | `tier list,ranking,rank,list,notebook,favorites,food,compare,tiers,blind ranking,game,daily,trivia` |
+
+**Tanıtım metni:** Sevdiğin her şeyin defteri: ekle, "Hangisi daha iyi?" sorularıyla yerini bul, arkadaşınla karşılaştır. Her gün de yeni bir sıralama oyunu.
+
+**Promotional text:** A notebook for everything you love: add it, find its place with "Which is better?", compare with friends. Plus a new ranking game every day.
+
+**Açıklama:**
+
+Neyi seviyorsan, sırala.
+
+Sıralama Defteri, denediğin her şeyin sırasını tuttuğun bir defter: kahveler, dönerler, tatlılar, gezdiğin şehirler… Ne istersen.
+
+KENDİ DEFTERİN
+• İstediğin şeyin listesini kur; bir ad yeter.
+• Yeni bir şey mi denedin? Fotoğrafını çek, adını yaz; "Hangisi daha iyi?" sorularıyla yerini birkaç dokunuşta bul.
+• Listen podyumla açılır: ilk üç öne çıkar, yeni şampiyon tacını takar.
+• Denemediklerini Bekleyenler'e bırak, denediğinde sırala. Beğenmediklerin "Bir daha asla" çizgisinin altında.
+• İstersen S'den D'ye kademelere ve kategorilere ayır, sürükleyerek düzenle.
+
+ARKADAŞINLA
+• Listeni bir bağlantıyla gönder; arkadaşın da kendi sıralamasını yapsın.
+• Zevkleriniz yüzde kaç uyuşuyor, en çok nerede ayrılıyorsunuz, birlikte görün.
+• Listeni arkadaşına kör sıralat: maddeler birer birer gelir, senin sırana ne kadar yaklaşacak?
+
+HER GÜN BİR OYUN
+• Günün Sayıları, Günün Doğru Sırası, Günün İşlemleri: herkes aynı oyunu oynar.
+• Kör Sıralama, Tier ve Kör Tier: çorbalardan şehirlere onlarca hazır liste.
+• Kamerayla oyna: maddeler başının üstünde belirsin, sesli videonu kaydet. Video yalnızca cihazında kalır.
+
+Oyunlar giriş istemez. Kendi defterini kurmak için Apple ya da Google ile giriş yapman yeterli. Hesabını ve bütün verilerini uygulamanın içinden istediğin an silebilirsin.
+
+**Description:**
+
+Whatever you love, rank it.
+
+Sıralama Defteri is a notebook for ranking everything you try: coffees, döners, desserts, cities you've visited… Anything you like.
+
+YOUR OWN NOTEBOOK
+• Start a list of anything; a name is all it takes.
+• Tried something new? Snap a photo, type its name, and find its place in a few taps with "Which is better?".
+• Your list opens with a podium: the top three up front, and a new champion takes the crown.
+• Save what you haven't tried to Later and rank it once you do. What you didn't like sits below the "Never again" line.
+• Split any list into S to D tiers and categories, and drag to rearrange.
+
+WITH FRIENDS
+• Send your list as a link and let your friend make their own ranking.
+• See together how far your tastes match and where you differ most.
+• Let a friend rank your list blind: items arrive one by one. How close will they get to your order?
+
+A GAME EVERY DAY
+• Today's Numbers, Today's True Order, Today's Arithmetic: everyone plays the same game.
+• Blind Ranking, Tier and Blind Tiers: dozens of ready-made lists, from soups to cities.
+• Play with the camera: items appear above your head while you record a video with sound. The video stays on your device.
+
+Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
+
+**Bu sürümdeki yenilikler:**
+```
+• Yeni defter: listen podyumla açılıyor, ilk üç öne çıkıyor.
+• Yeni ekleme: fotoğrafını çek, adını yaz; "Hangisi daha iyi?" sorularıyla yerini bul.
+• Alt menüde "Ekle": listeni seç, hemen ekle.
+• Ana ekranda Defterim rafı ve son eklediğin madde.
+• Bekleyenler: denemediklerini sonraya bırak, denediğinde sırala.
+• Kullanım istatistikleri: anonim, hesabına bağlanmaz; Profil'den kapatabilirsin.
+```
+
+**What's New:**
+```
+• A new notebook: your list opens with a podium, the top three up front.
+• A new way to add: snap a photo, type a name, find its place with "Which is better?".
+• "Add" in the bottom menu: pick a list and start right away.
+• Your notebook shelf and your latest item on the home screen.
+• Later: save what you haven't tried, rank it once you do.
+• Usage statistics: anonymous, never linked to your account; turn them off in Profile.
+```
 
 **App Privacy formu** *(yayımlandı, 29 Kasım 2026: "Data Not Linked to You" altında Identifiers ve Usage Data)*. Etiket sürümden bağımsızdır ve hemen yayına girer.
 Uygulamadaki gizlilik bildirimiyle (`ios/App/App/PrivacyInfo.xcprivacy`) aynı olmalı. "İzleme için veri toplanıyor mu?"

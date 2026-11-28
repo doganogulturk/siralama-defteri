@@ -26,7 +26,7 @@ export const SURUMLER: Surum[] = [
       ],
       en: [
         'A new notebook: lists open with a podium, the top three up front.',
-        'A new way to add: photo and name, then find its place with "Which one is better?".',
+        'A new way to add: photo and name, then find its place with "Which is better?".',
         '"Add" in the bottom menu; your notebook shelf and latest item on the home screen.',
         "Later: save what you haven't tried, rank it once you do.",
         'Anonymous usage statistics; can be turned off in Profile.',

@@ -90,7 +90,7 @@ Games need no sign-in. To build your own notebook, sign in with Apple or Google.
 ## 1.2 güncellemesi *(hazırlanıyor)*
 
 Yeni defter tasarımı (liste görünümü, ekle/düello akışı, Defterim rafı, ortak "Ekle", "Son eklenen") ve anonim kullanım
-istatistikleri ([ölçüm](olcum.md)). Arkadaşlar bölümü bu sürümde yok (28 Kasım 2026 kararı).
+istatistikleri ([ölçüm](olcum.md)). Arkadaşlar bölümü bu sürümde yok (28 Kasım 2026 kararı). Ekran görüntüleri 1.1'inkiler kalıyor (sahibinin kararı, 29 Kasım 2026); eski liste ekranını gösteriyorlar, sonraki bir sürümde yenilenebilir.
 
 **Metinler defter önde** *(29 Kasım 2026'da App Store Connect'e girildi: 1.2 sürümü açıldı, Türkçe, İngilizce U.S. ve U.K. tanıtım metni, açıklama, yenilikler ve anahtar kelimeler sürüm sayfasında; alt başlıklar App Information'da, ikisi de kaydedildi; incelemeye gönderilmedi)*. Ürün kararıyla aynı
 ([kararlar](kararlar.md): defter ana odak): açıklama defterle açılıyor, arkadaş ikinci, oyunlar üçüncü; terimler

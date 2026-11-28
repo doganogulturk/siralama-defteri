@@ -21,6 +21,8 @@ import { titret } from '@/lib/his';
 import { useAuth } from '@/hooks/useAuth';
 import ModGecisi from './oyna/ModGecisi';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
 
 type Asama = 'giris' | 'oyun' | 'sonuc';
 
@@ -55,6 +57,9 @@ export default function DogruSiraOyun({ slug, tohum: adresTohumu, arkadas }: {
   const [dizilis, setDizilis] = useState<number[]>([]);
   /** Bu cihazda bugün oynanmış sonuç (yalnızca günün tohumuyla açıldıysa). */
   const [bugunku, setBugunku] = useState<number[] | null>(null);
+  useOyunOlcumu(asama, {
+    mod: 'dogru_sira', liste: slug, kamera: false, arkadas: !!arkadas, gunluk: !!tohum && gunlukMu(tohum),
+  });
 
   useEffect(() => {
     if (!adresTohumu || arkadas || adresTohumu !== gununTohumu()) return;
@@ -303,13 +308,16 @@ function DogruSiraSonuc({ liste, tohum, secim, dizilis, arkadasUyumu, onYeni }: 
     try {
       if (gorsel && navigator.canShare?.({ files: [gorsel] })) {
         await navigator.share({ files: [gorsel], text: `${metin} ${url}` });
+        olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'dosya' });
         return;
       }
       if (navigator.share) {
         await navigator.share({ title: t.baslik(liste.ad), text: metin, url });
+        olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'menu' });
         return;
       }
       await navigator.clipboard.writeText(`${metin} ${url}`);
+      olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'kopya' });
       setBildirim(k.kopyalandi);
     } catch { /* menü kapatıldı */ }
   };

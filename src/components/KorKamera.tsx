@@ -8,6 +8,7 @@ import {
 } from '@/lib/kamera';
 import { useMesajlar } from '@/lib/i18n/DilBaglami';
 import { brandInitials } from '@/types/item';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
 
 /** Görüntü genişliği seçiminin bu cihazdaki anahtarı. */
 const GENISLIK_ANAHTARI = 'siralama-defteri:kamera-genislik';
@@ -272,6 +273,7 @@ export default function KorKamera(props: {
     try {
       if (navigator.canShare?.({ files: [video.dosya] })) {
         await navigator.share({ files: [video.dosya], text: props.paylasimMetni });
+        olcumKaydet('paylasildi', { nereden: 'video', yol: 'dosya' });
         return;
       }
     } catch { return; /* menü kapatıldı */ }

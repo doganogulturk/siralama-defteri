@@ -13,6 +13,8 @@ import { useDilim, useMesajlar } from '@/lib/i18n/DilBaglami';
 import { titret } from '@/lib/his';
 import { useAuth } from '@/hooks/useAuth';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
 
 type Asama = 'giris' | 'oyun' | 'sonuc';
 
@@ -47,6 +49,7 @@ export default function SayiOyun({ tohum: adresTohumu, arkadas }: { tohum: strin
   const [yuvalar, setYuvalar] = useState<(number | null)[]>(() => new Array(ADET).fill(null));
   const [yeniYuva, setYeniYuva] = useState<number | null>(null);
   const [kilit, setKilit] = useState(false);
+  useOyunOlcumu(asama, { mod: 'sayilar', kamera: false, arkadas: !!arkadas, gunluk: !!tohum && gunlukMu(tohum) });
 
   useEffect(() => {
     const g = gununTohumu();
@@ -236,13 +239,16 @@ function SayiSonuc({ tohum, yuvalar, arkadasPuani, onYeni }: {
     try {
       if (gorsel && navigator.canShare?.({ files: [gorsel] })) {
         await navigator.share({ files: [gorsel], text: `${metin} ${url}` });
+        olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'dosya' });
         return;
       }
       if (navigator.share) {
         await navigator.share({ title: t.baslik, text: metin, url });
+        olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'menu' });
         return;
       }
       await navigator.clipboard.writeText(`${metin} ${url}`);
+      olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'kopya' });
       setBildirim(k.kopyalandi);
     } catch { /* menü kapatıldı */ }
   };

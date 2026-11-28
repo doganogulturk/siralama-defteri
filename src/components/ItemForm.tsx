@@ -15,6 +15,8 @@ import { hataMetni } from '@/lib/hata';
 import { SINIR } from '@/lib/sinirlar';
 import { uyar } from '@/lib/pencere';
 import { messages } from '@/lib/i18n';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { maddeDurumu, type YerOzellikleri } from '@/lib/olcum-olaylar';
 
 /**
  * 'siralama' — denenmiş kayıt (varsayılan akış)
@@ -218,10 +220,17 @@ export default function ItemForm({
     await kaydet(kayit);
   };
 
-  const kaydet = async (kayit: Item, targetIndex?: number) => {
+  /** `yer`: "Hangisi?" ekranından geldiyse kaç soru soruldu, elle mi yerleştirildi (ölçüm). */
+  const kaydet = async (kayit: Item, targetIndex?: number, yer?: YerOzellikleri) => {
     setKaydediliyor(true);
     try {
       await onSave(kayit, targetIndex);
+      if (isDonusum) {
+        olcumKaydet('bekleyen_siralandi', yer ?? { soru: 0, elle: false });
+      } else if (!editingItem) {
+        olcumKaydet('madde_eklendi', { yol: 'form', durum: maddeDurumu(kayit), foto: !!kayit.fotograf_url });
+        if (yer) olcumKaydet('yer_bulundu', yer);
+      }
     } finally {
       // Başarıda form zaten kapanıyor; hata olursa sayfa uyarıyı gösterdi, yeniden denenebilsin.
       setKaydediliyor(false);
@@ -322,8 +331,8 @@ export default function ItemForm({
           yeni={hangisiKaydi}
           siralama={existingItems}
           kaydediliyor={kaydediliyor}
-          onBitti={(konum) => void kaydet(hangisiKaydi, konum)}
-          onElle={(konum) => void kaydet(hangisiKaydi, konum)}
+          onBitti={(konum, soru) => void kaydet(hangisiKaydi, konum, { soru, elle: false })}
+          onElle={(konum, soru) => void kaydet(hangisiKaydi, konum, { soru, elle: true })}
           onForma={() => setHangisiKaydi(null)}
         />
       )}

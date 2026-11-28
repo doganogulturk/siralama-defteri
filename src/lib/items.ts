@@ -7,6 +7,7 @@ import { messages } from './i18n';
 import { VARSAYILAN_KADEMELER, siralamadanDagit } from './kademe';
 import { siraliSiralama } from './siralama';
 import { sonEklenenDurumu, type SonEklenenDurumu } from './son-eklenen';
+import { kaydet as olcumKaydet } from './olcum';
 
 const T_LISTS = 'lists';
 const T_CATS = 'categories';
@@ -441,4 +442,5 @@ export async function kademeleriAc(listeId: string, items: Item[]): Promise<void
   await updateListe(listeId, { kademeler: VARSAYILAN_KADEMELER });
   await updateItemsSira(siralamadanDagit(siraliSiralama(items, null), VARSAYILAN_KADEMELER)
     .map(i => ({ id: i.id, sira: i.sira ?? 0, kademe: i.kademe ?? null })));
+  olcumKaydet('kademeler_acildi', {});
 }

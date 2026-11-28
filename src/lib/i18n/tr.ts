@@ -89,6 +89,9 @@ export const tr = {
     tema: 'Tema',
     temaAlt: 'Sistem, cihazının açık ya da koyu ayarını izler.',
     temalar: { sistem: 'Sistem', acik: 'Açık', koyu: 'Koyu' },
+    olcum: 'Kullanım istatistikleri',
+    olcumAlt: 'Anonim kullanım sayıları; hesabına bağlanmaz.',
+    olcumSecenekleri: { acik: 'Açık', kapali: 'Kapalı' },
     hakkinda: 'Hakkında',
     hakkindaAlt: (surum: string) => `Sürüm ${surum} · sürüm geçmişi`,
     nasil: 'Nasıl çalışır?',
@@ -101,6 +104,8 @@ export const tr = {
     tanim: 'Denediğin her şeyi kendi listelerinde sırala, arkadaşlarınla karşılaştır, oyunlarla sıralamanın tadını çıkar.',
     iletisim: 'Görüş, öneri ve hata bildirimleri için:',
     surumGecmisi: 'Sürüm geçmişi',
+    gelistiriciCihazi: (acik: boolean): string =>
+      acik ? 'Geliştirici cihazı: bu cihazdaki kullanım istatistiklere girmez.' : 'Geliştirici işareti kaldırıldı.',
   },
   menu: {
     ana: 'Ana menü',

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Analitik from "@/components/Analitik";
+import Olcum from "@/components/Olcum";
 import Pencereler from "@/components/Pencereler";
 import { GezintiIzi } from "@/components/oyna/OyunGeri";
 import UygulamaKoprusu from "@/components/UygulamaKoprusu";
@@ -93,6 +94,7 @@ export default async function RootLayout({
           <Pencereler />
           <GezintiIzi />
           <UygulamaKoprusu />
+          <Olcum />
           <AcilisPerdesi />
           <TemaKoku />
         </DilKoku>

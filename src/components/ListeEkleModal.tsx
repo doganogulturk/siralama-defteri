@@ -15,6 +15,7 @@ import { useIsDesktop } from '@/hooks/useIsDesktop';
 import { uyar } from '@/lib/pencere';
 import { dilEtiketi, messages } from '@/lib/i18n';
 import { listeAdresi } from '@/lib/site';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
 
 const trAnahtar = (s: string) => s.trim().toLocaleLowerCase(dilEtiketi());
 
@@ -110,6 +111,7 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
           liste: olusan, kategoriler: olusanKategoriler, bloklar, baslangicSira: 0, denendi: !sablon,
         });
       }
+      olcumKaydet('liste_olusturuldu', { sablon: !!sablon, adet: topluAdet });
       onCreated?.();
       // Kişi her durumda listesine düşüyor: boş listede "İlk Kaydı Ekle" bekliyor. Eskiden boş liste
       // ayarları açıyordu; yeni kullanıcının ilk gördüğü şey ek alanlar ve kademeler olmasın.

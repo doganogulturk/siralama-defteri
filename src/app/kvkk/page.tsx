@@ -29,7 +29,8 @@ const TURKCE = (
         <tr><td>İletişim</td><td>E-posta adresi</td></tr>
         <tr><td>Müşteri işlem</td><td>Hesap kimliği; listeler, kayıtlar, notlar, sıralamalar ve yüklenen fotoğraflar</td></tr>
         <tr><td>İşlem güvenliği</td><td>IP adresi, tarayıcı veya cihaz bilgisi, oturum bilgileri ve sunucu kayıtları</td></tr>
-        <tr><td>Ziyaret istatistikleri</td><td>Görüntülenen sayfa (paylaşım kodu ve liste adı çıkarılarak), kabaca ülke ve cihaz türü</td></tr>
+        <tr><td>Ziyaret istatistikleri</td><td>Görüntülenen sayfa (paylaşım kodu ve liste adı çıkarılarak), kabaca ülke ve cihaz türü (yalnızca web sitesinde)</td></tr>
+        <tr><td>Kullanım istatistikleri</td><td>Cihazda rastgele üretilen cihaz ve oturum kimliği; uygulamadaki olaylar (açılış, giriş, liste ve madde ekleme, paylaşım, oyunlar), platform, cihaz türü, uygulama sürümü ve dil. Hesaba bağlanmaz; liste ve madde adları, notlar ve paylaşım kodları içermez</td></tr>
       </tbody>
     </table>
 
@@ -52,6 +53,10 @@ const TURKCE = (
           <td>(f) Veri sorumlusunun meşru menfaati</td>
         </tr>
         <tr>
+          <td>Uygulamanın hangi bölümlerinin ne kadar kullanıldığının ölçülmesi ve uygulamanın iyileştirilmesi (kullanım istatistikleri)</td>
+          <td>(f) Veri sorumlusunun meşru menfaati</td>
+        </tr>
+        <tr>
           <td>Yetkili kurumların talepleri ve hukuki yükümlülüklerin yerine getirilmesi</td>
           <td>(ç) Hukuki yükümlülüğün yerine getirilmesi</td>
         </tr>
@@ -60,6 +65,12 @@ const TURKCE = (
     <p>
       Paylaşım bağlantısı oluşturulan listede ad, sıralama ve fotoğraflar kullanıcının kendi tercihiyle bağlantıyı
       alanlara açılır. E-posta adresi hiçbir zaman diğer kullanıcılara gösterilmez.
+    </p>
+    <p>
+      Kullanım istatistikleri web sitesinde ve mobil uygulamada, cihazda rastgele üretilen bir kimlikle toplanır ve
+      hesap bilgileriyle eşleştirilmez; yalnızca Sıralama Defteri&apos;nin kendi veritabanında tutulur, üçüncü taraf
+      bir analitik ya da reklam hizmeti kullanılmaz. Kullanım istatistikleri Profil → Kullanım istatistikleri&apos;nden
+      kapatılabilir; kapatılınca o cihazdan veri gönderilmez.
     </p>
 
     <h2>4. Toplama yöntemi</h2>
@@ -71,7 +82,7 @@ const TURKCE = (
     <h2>5. Aktarım</h2>
     <p>
       Kişisel veriler yalnızca hizmetin sunulması amacıyla, veri işleyen sıfatıyla hizmet veren Supabase (veritabanı,
-      kimlik doğrulama, dosya depolama), Vercel (barındırma ve ziyaret istatistikleri) ve Google&apos;a (Google ile
+      kimlik doğrulama, dosya depolama, kullanım istatistikleri), Vercel (barındırma ve ziyaret istatistikleri) ve Google&apos;a (Google ile
       giriş) aktarılır. Bu sağlayıcıların sunucuları Türkiye dışında olduğundan veriler KVKK m. 9 çerçevesinde yurt
       dışına aktarılmaktadır. Bunun dışında veriler yalnızca kanunen yetkili kurumlara, talep hâlinde aktarılabilir;
       satılmaz, reklam veya pazarlama amacıyla paylaşılmaz.
@@ -82,7 +93,8 @@ const TURKCE = (
       Kişisel veriler kullanıcı hesabını silene kadar saklanır. Hesap uygulama içinden silindiğinde hesap bilgileri,
       listeler, kayıtlar ve fotoğraflar derhâl ve kalıcı olarak silinir; uygulama içinden tek tek silinen listeler,
       kayıtlar ve fotoğraflar da aynı şekilde silinir. Hizmet sağlayıcıların sunucu kayıtları kendi saklama
-      sürelerine tabidir.
+      sürelerine tabidir. Kullanım istatistiklerinin tek tek olayları 90 gün sonra silinir; yalnızca günlük toplam
+      sayılar ve cihaz kimliğinin hangi günlerde etkin olduğu kalır.
     </p>
 
     <h2>7. KVKK m. 11 kapsamındaki hakların</h2>
@@ -128,7 +140,8 @@ const INGILIZCE = (
         <tr><td>Contact</td><td>Email address</td></tr>
         <tr><td>Customer transactions</td><td>Account ID; lists, entries, notes, rankings and uploaded photos</td></tr>
         <tr><td>Transaction security</td><td>IP address, browser or device information, session information and server logs</td></tr>
-        <tr><td>Visit statistics</td><td>Page viewed (with share code and list name removed), approximate country and device type</td></tr>
+        <tr><td>Visit statistics</td><td>Page viewed (with share code and list name removed), approximate country and device type (website only)</td></tr>
+        <tr><td>Usage statistics</td><td>Device and session identifiers generated randomly on the device; events in the app (opening, signing in, adding lists and items, sharing, games), platform, device type, app version and language. Not linked to the account; contains no list or item names, notes or share codes</td></tr>
       </tbody>
     </table>
 
@@ -151,6 +164,10 @@ const INGILIZCE = (
           <td>(f) Legitimate interest of the data controller</td>
         </tr>
         <tr>
+          <td>Measuring which parts of the app are used and improving the app (usage statistics)</td>
+          <td>(f) Legitimate interest of the data controller</td>
+        </tr>
+        <tr>
           <td>Responding to requests from competent authorities and fulfilling legal obligations</td>
           <td>(ç) Fulfilment of a legal obligation</td>
         </tr>
@@ -159,6 +176,12 @@ const INGILIZCE = (
     <p>
       For a list with a share link, the name, ranking and photos are made visible to people with the link at the
       user&apos;s own choice. The email address is never shown to other users.
+    </p>
+    <p>
+      Usage statistics are collected on the website and in the mobile app with an identifier generated randomly on the
+      device and are not matched with account details; they are kept only in Sıralama Defteri&apos;s own database and
+      no third-party analytics or advertising service is used. Usage statistics can be turned off under Profile →
+      Usage statistics; once off, no data is sent from that device.
     </p>
 
     <h2>4. Method of collection</h2>
@@ -170,7 +193,7 @@ const INGILIZCE = (
     <h2>5. Transfers</h2>
     <p>
       Personal data is transferred only to provide the service, to processors acting on our behalf: Supabase
-      (database, authentication, file storage), Vercel (hosting and visit statistics) and Google (Sign in with
+      (database, authentication, file storage, usage statistics), Vercel (hosting and visit statistics) and Google (Sign in with
       Google). As these providers&apos; servers are outside Türkiye, data is transferred abroad within the framework of
       KVKK Article 9. Otherwise, data may only be transferred to legally authorised bodies upon request; it is not
       sold or shared for advertising or marketing.
@@ -181,7 +204,8 @@ const INGILIZCE = (
       Personal data is kept until the user deletes their account. When the account is deleted from within the app,
       account details, lists, entries and photos are deleted immediately and permanently; lists, entries and photos
       deleted individually in the app are deleted the same way. Service providers&apos; server logs are subject to
-      their own retention periods.
+      their own retention periods. Individual usage statistics events are deleted after 90 days; only daily totals
+      and the days on which a device identifier was active remain.
     </p>
 
     <h2>7. Your rights under KVKK Article 11</h2>

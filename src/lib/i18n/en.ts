@@ -90,6 +90,9 @@ export const en: Mesajlar = {
     tema: 'Theme',
     temaAlt: 'System follows your device’s light or dark setting.',
     temalar: { sistem: 'System', acik: 'Light', koyu: 'Dark' },
+    olcum: 'Usage statistics',
+    olcumAlt: 'Anonymous usage counts; never linked to your account.',
+    olcumSecenekleri: { acik: 'On', kapali: 'Off' },
     hakkinda: 'About',
     hakkindaAlt: (surum: string) => `Version ${surum} · version history`,
     nasil: 'How does it work?',
@@ -102,6 +105,8 @@ export const en: Mesajlar = {
     tanim: 'Rank everything you try in your own lists, compare with friends, and enjoy ranking through games.',
     iletisim: 'For feedback, suggestions and bug reports:',
     surumGecmisi: 'Version history',
+    gelistiriciCihazi: (acik: boolean): string =>
+      acik ? 'Developer device: usage on this device is left out of the statistics.' : 'Developer flag removed.',
   },
   menu: {
     ana: 'Main menu',

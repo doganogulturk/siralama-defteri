@@ -2,6 +2,7 @@ import { Item, Kategori, Liste } from '@/types/item';
 import { KATEGORI_PALET, createItems, createKategori } from './items';
 import { SINIR } from './sinirlar';
 import { messages } from './i18n';
+import { kaydet as olcumKaydet } from './olcum';
 
 /** Toplu girişte bir satırdan çıkan kayıt. */
 export interface TopluKayit {
@@ -142,6 +143,7 @@ export async function topluKaydet(opts: {
     denendi,
     sira: denendi ? baslangicSira + i : 0,
   })));
+  if (items.length) olcumKaydet('madde_eklendi', { yol: 'toplu', durum: denendi ? 'sirali' : 'bekleyen', adet: items.length });
 
   return { kategoriler: yeniKategoriler, items };
 }

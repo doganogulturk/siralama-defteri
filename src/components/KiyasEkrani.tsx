@@ -13,6 +13,7 @@ import { titret } from '@/lib/his';
 import { Item, Kategori, Liste, brandInitials } from '@/types/item';
 import { uyar } from '@/lib/pencere';
 import { listeAdresi, paylasimKoku, paylasimSayfasi } from '@/lib/site';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
 
 /** Sıralama ekranındaki kuralla: denenmiş, "Bir daha asla"da olmayanlar sırayla 1'den. */
 function benimKayitlarim(items: Item[]): KiyasKayit[] {
@@ -114,6 +115,7 @@ export default function KiyasEkrani({ kod, kaynak, liste, items, kategoriler, on
   );
   const [ekleniyor, setEkleniyor] = useState(false);
   const [bildirim, setBildirim] = useState<string | null>(null);
+  useEffect(() => { olcumKaydet('kiyas_acildi', {}); }, [kod]);
 
   const m = messages();
   const t = m.kiyas;
@@ -137,9 +139,11 @@ export default function KiyasEkrani({ kod, kaynak, liste, items, kategoriler, on
     try {
       if (navigator.share) {
         await navigator.share({ title: kaynak.ad, text: metin, url });
+        olcumKaydet('paylasildi', { nereden: 'kiyas', yol: 'menu' });
         return;
       }
       await navigator.clipboard.writeText(`${metin} ${url}`);
+      olcumKaydet('paylasildi', { nereden: 'kiyas', yol: 'kopya' });
       setBildirim(t.kopyalandi);
     } catch { /* paylaşım menüsü kapatıldı */ }
   };

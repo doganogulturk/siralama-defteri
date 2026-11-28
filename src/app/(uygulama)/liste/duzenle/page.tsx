@@ -40,6 +40,7 @@ import { useGeriAlinabilirSilme } from '@/hooks/useGeriAlinabilirSilme';
 import { messages } from '@/lib/i18n';
 import { duzenleAdresi } from '@/lib/site';
 import { ziyaretiKaydet } from '@/lib/son-acilan';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
 
 /** Açık sekme adreste: Denenmemiş `&sekme=denenmemis`, sıralama yalın adres. */
 const sekmeAdresi = (slug: string, sekme: Sekme) =>
@@ -140,6 +141,7 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
   // Ana ekranda son açılan listeler üstte (`lib/son-acilan.ts`); ziyaret yalnızca bu cihazda.
   const listeId = liste?.id;
   useEffect(() => { if (listeId) ziyaretiKaydet(listeId); }, [listeId]);
+  useEffect(() => { if (listeId) olcumKaydet('duzenleme_acildi', {}); }, [listeId]);
 
   /* ── Derived data ────────────────────────────────── */
   const visible = useMemo(() => filtreUygula(ranked, filtre), [ranked, filtre]);

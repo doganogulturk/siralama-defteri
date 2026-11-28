@@ -87,6 +87,24 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
+## 1.2 güncellemesi *(hazırlanıyor)*
+
+Yeni defter tasarımı (liste görünümü, ekle/düello akışı, Defterim rafı, ortak "Ekle", "Son eklenen") ve anonim kullanım
+istatistikleri ([ölçüm](olcum.md)). Arkadaşlar bölümü bu sürümde yok (28 Kasım 2026 kararı). Yenilikler metni ve inceleme
+notu henüz yazılmadı; mağaza metinlerindeki eski terimler ("kayıt", "Denenmemiş") bu sürümde güncellenecek.
+
+**App Privacy formu** (1.2 incelemeye gönderilmeden **önce**; etiket sürümden bağımsızdır ve hemen yayına girer).
+Uygulamadaki gizlilik bildirimiyle (`ios/App/App/PrivacyInfo.xcprivacy`) aynı olmalı. "İzleme için veri toplanıyor mu?"
+→ **Hayır**. Mevcut beyana **iki satır eklenir**, ötekiler aynı kalır:
+
+| Grup | Veri türü | Ne | Kullanıcıya bağlı | Amaç |
+|---|---|---|---|---|
+| Kullanım Verileri | Ürün Etkileşimi | Kullanım istatistikleri: açılış, liste ve madde ekleme, paylaşım, oyun olayları | **Hayır** | Analiz |
+| Tanımlayıcılar | Cihaz Kimliği | Kullanım istatistiklerinin rastgele cihaz kimliği (reklam kimliği değil) | **Hayır** | Analiz |
+
+"Bağlı değil" doğru, çünkü olaylara hesap kimliği yazılmaz ve cihaz kimliği hesapla eşlenmez; bunu değiştiren bir iş
+yapılırsa etiket de "bağlı" olur. Seçilmeyecekler: Konum, Tanılama (çökme raporlama yok), Reklam Verileri.
+
 ## 1.1 güncellemesi
 
 1.0 (2) incelemedeyken (Kasım 2026) hazırlandı. **16 Kasım 2026'da gönderildi:** 1.1 sürümü açıldı, derleme 1.1 (2) bağlandı, aşağıdaki yenilikler metni Türkçe, İngilizce (U.S.) ve İngilizce (U.K.) girildi, inceleme notu güncellendi (ilk satırı: ekran kaydı 1.0 gönderiminde, 1.1'de "Hesabım" Profil sayfası oldu; ek 1.1'e taşınmadı). Yayın: "Automatically release this version" (1.0'dan kalan ayar). **Aynı gün onaylandı ve yayınlandı** (App Store'daki sürüm tarihi 16 Kasım 2026; 28 Kasım'da denetlendi). Xcode'da `MARKETING_VERSION` 1.1 (Hakkında'daki sürümle aynı, `src/lib/surumler.ts`); yapı numarasını Xcode yüklerken veriyor. App Store Connect'te 1.1 sürüm sayfası ancak 1.0 onaylanınca (ya da reddedilince) açılabiliyor; derleme TestFlight'a önceden yüklenebilir.
@@ -129,7 +147,7 @@ Ekran kaydı 1.0'ınki: hesap silme adımı artık "Hesabım" penceresi değil P
 - İletişim bilgisi: ad, e-posta adresi (Google / Apple girişinden)
 - Kullanıcı içeriği: fotoğraflar (kayıtlara eklenen), diğer kullanıcı içeriği (listeler, sıralamalar, bildirimler)
 - Tanımlayıcılar: kullanıcı kimliği (hesap)
-Uygulamada analitik yok (`Analitik` yalnızca web sitesinde).
+Uygulamada analitik yok (`Analitik` yalnızca web sitesinde). **1.2 ile değişiyor:** kullanım istatistikleri; aşağıda 1.2 güncellemesi → App Privacy formu.
 
 **Yaş derecelendirmesi:** 4+ (hesaplanan). Kullanıcıların oluşturduğu içerik: evet (paylaşılan listeler; bildir ve engelle uygulamada); ebeveyn kontrolü, yaş doğrulama, serbest web, sosyal medya, mesajlaşma, reklam: hayır; olgun tema, tıbbi, cinsellik, şiddet, şans oyunu soruları: yok. Kullanım koşullarında yaş sınırı yok; konursa derecelendirme ona göre yükseltilmeli.
 

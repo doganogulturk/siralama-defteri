@@ -24,7 +24,8 @@ const TURKCE = (
     <h2>Giriş yapmadan</h2>
     <p>
       Kör Sıralama ve paylaşılan listeleri görüntüleme giriş gerektirmez. Bu durumda sunucuda sana ait bir veri
-      tutulmaz; Kör Sıralama sonucun yalnızca paylaştığın bağlantının içinde durur.
+      tutulmaz; Kör Sıralama sonucun yalnızca paylaştığın bağlantının içinde durur. Aşağıda anlatılan anonim kullanım
+      istatistikleri, kapatmadıysan giriş yapmadan da gönderilir.
     </p>
 
     <h2>Kamera ve mikrofon</h2>
@@ -62,18 +63,45 @@ const TURKCE = (
       <li>
         <strong>Ziyaret istatistikleri:</strong> çerezsiz, anonim sayfa görüntüleme sayıları (Vercel Web Analytics).
         Seni tanımaz, siteler arasında takip etmez; paylaşım kodları ve liste adları adresten çıkarılarak gönderilir.
+        Bu istatistik yalnızca web sitesinde vardır.
+      </li>
+      <li>
+        <strong>Kullanım istatistikleri:</strong> aşağıda anlatılan, hesabına bağlanmayan anonim olay sayıları.
       </li>
     </ul>
+
+    <h2>Kullanım istatistikleri</h2>
+    <p>
+      Uygulamanın nasıl kullanıldığını görüp iyileştirmek için web sitesi ve uygulama bazı olayları anonim olarak sayar:
+      uygulamanın açılması ve giriş yapılması; liste oluşturma, madde ekleme (nasıl eklendiği, fotoğraflı olup
+      olmadığı, sıralamaya mı bekleyenlere mi girdiği), &ldquo;Hangisi?&rdquo; sorularının sayısı, düzenleme ekranının
+      ve kademelerin açılması; paylaş tuşları, karşılaştırma ve &ldquo;Ben de sıralayayım&rdquo;; oyunların başlaması
+      ve bitmesi (mod, hazır listenin adı, kamerayla mı oynandığı). Her olayla birlikte platform (iOS, Android, web),
+      cihaz türü (telefon, tablet, bilgisayar), uygulama sürümü ve dil gider.
+    </p>
+    <p>
+      Olaylar, cihazında bir kez rastgele üretilen bir kimlikle ve her oturumun rastgele kimliğiyle gönderilir. Bu
+      kimlikler hesabına, adına ya da e-posta adresine bağlanmaz; listelerinin ve maddelerinin adları, notların,
+      fotoğrafların ve paylaşım kodların gönderilmez. Veriler yalnızca Sıralama Defteri&apos;nin kendi veritabanında
+      tutulur, üçüncü taraf bir analitik ya da reklam hizmetine gönderilmez ve seni başka uygulamalarda takip etmek
+      için kullanılmaz. Tek tek olaylar 90 gün sonra silinir; geriye yalnızca günlük toplam sayılar ve cihaz
+      kimliğinin hangi günlerde etkin olduğu kalır.
+    </p>
+    <p>
+      Kullanım istatistiklerini istediğin an <strong>Profil → Kullanım istatistikleri</strong>&apos;nden
+      kapatabilirsin; kapatınca o cihazdan hiçbir olay gönderilmez ve cihazda bekleyenler silinir.
+    </p>
     <p>
       Oturumun ve dil tercihin (Türkçe / English) yalnızca kendi cihazında, tarayıcı depolamasında ve bir tercih
-      çerezinde tutulur. Reklam ya da izleme çerezi kullanılmaz; verilerin satılmaz, reklam veya pazarlama için
+      çerezinde tutulur. Kullanım istatistiklerinin cihaz kimliği ve henüz gönderilmemiş olaylar da cihazında
+      saklanır. Reklam ya da izleme çerezi kullanılmaz; verilerin satılmaz, reklam veya pazarlama için
       kullanılmaz.
     </p>
 
     <h2>Kimler görebilir</h2>
     <p>
       Listelerin yalnızca sana açıktır. Bir liste için paylaşım bağlantısı oluşturursan bağlantıyı alan herkes o
-      listenin sıralamasını, fotoğraflarını ve adını görür; notların, denenmemişlerin ve e-posta adresin görünmez.
+      listenin sıralamasını, fotoğraflarını ve adını görür; notların, bekleyenlerin ve e-posta adresin görünmez.
       Bağlantıyı istediğin an kapatabilirsin. Biri listeni &ldquo;Ben de sıralayayım&rdquo; ile kendi hesabına
       kopyalarsa, kopya artık onundur.
     </p>
@@ -84,7 +112,7 @@ const TURKCE = (
         <tr><th>Sağlayıcı</th><th>Ne için</th></tr>
       </thead>
       <tbody>
-        <tr><td>Supabase</td><td>Veritabanı, oturum açma ve fotoğraf depolama</td></tr>
+        <tr><td>Supabase</td><td>Veritabanı, oturum açma ve fotoğraf depolama; anonim kullanım istatistikleri de burada saklanır</td></tr>
         <tr><td>Vercel</td><td>Sitenin barındırılması ve çerezsiz ziyaret istatistikleri</td></tr>
         <tr><td>Google</td><td>Google ile giriş</td></tr>
       </tbody>
@@ -95,7 +123,7 @@ const TURKCE = (
     <p>
       Verilerin, hesabını silene kadar saklanır. Hesabını sildiğinde hesap bilgilerin ve bütün verilerin hemen
       silinir; nasıl yapılacağı <Link href="/hesap-silme">Hesap Silme</Link> sayfasında. Hizmet sağlayıcıların sunucu
-      kayıtları kendi saklama sürelerine tabidir.
+      kayıtları kendi saklama sürelerine tabidir. Kullanım istatistiklerinin tek tek olayları 90 gün saklanır.
     </p>
 
     <h2>Hakların</h2>
@@ -131,7 +159,8 @@ const INGILIZCE = (
     <h2>Without signing in</h2>
     <p>
       Blind Ranking and viewing shared lists do not require signing in. In that case no data about you is kept on
-      the server; your Blind Ranking result exists only inside the link you share.
+      the server; your Blind Ranking result exists only inside the link you share. The anonymous usage statistics
+      described below are sent without signing in too, unless you turn them off.
     </p>
 
     <h2>Camera and microphone</h2>
@@ -169,19 +198,45 @@ const INGILIZCE = (
       <li>
         <strong>Visit statistics:</strong> cookieless, anonymous page view counts (Vercel Web Analytics). They do not
         identify you or track you across sites; share codes and list names are removed from the address before
-        sending.
+        sending. These statistics exist only on the website.
+      </li>
+      <li>
+        <strong>Usage statistics:</strong> anonymous event counts, not linked to your account, described below.
       </li>
     </ul>
+
+    <h2>Usage statistics</h2>
+    <p>
+      To see how the app is used and improve it, the website and the app anonymously count some events: the app being
+      opened and signing in; creating a list, adding an item (how it was added, whether it has a photo, whether it went
+      into the ranking or the Later list), the number of &ldquo;Which one?&rdquo; questions, opening the edit screen
+      and tiers; the share buttons, comparisons and &ldquo;Rank it myself&rdquo;; games starting and finishing (mode,
+      the name of the built-in list, whether the camera was used). Each event carries the platform (iOS, Android, web),
+      the device type (phone, tablet, computer), the app version and the language.
+    </p>
+    <p>
+      Events are sent with an identifier generated randomly once on your device and a random identifier for each
+      session. These identifiers are not linked to your account, name or email address; the names of your lists and
+      items, your notes, photos and share codes are not sent. The data is kept only in Sıralama Defteri&apos;s own
+      database, is not sent to any third-party analytics or advertising service and is not used to track you across
+      other apps. Individual events are deleted after 90 days; only daily totals and the days on which a device
+      identifier was active remain.
+    </p>
+    <p>
+      You can turn usage statistics off at any time under <strong>Profile → Usage statistics</strong>; once off, no
+      events are sent from that device and any waiting on it are deleted.
+    </p>
     <p>
       Your session and language preference (Türkçe / English) are kept only on your own device, in browser storage
-      and a preference cookie. No advertising or tracking cookies are used; your data is not sold or used for
+      and a preference cookie. The usage statistics&apos; device identifier and events not yet sent are also stored
+      on your device. No advertising or tracking cookies are used; your data is not sold or used for
       advertising or marketing.
     </p>
 
     <h2>Who can see it</h2>
     <p>
       Your lists are visible only to you. If you create a share link for a list, anyone with the link sees that
-      list&apos;s ranking, photos and your name; your notes, untried entries and email address are not shown. You can
+      list&apos;s ranking, photos and your name; your notes, Later items and email address are not shown. You can
       turn the link off at any time. If someone copies your list to their own account with &ldquo;Rank it
       myself&rdquo;, the copy is theirs.
     </p>
@@ -192,7 +247,7 @@ const INGILIZCE = (
         <tr><th>Provider</th><th>Purpose</th></tr>
       </thead>
       <tbody>
-        <tr><td>Supabase</td><td>Database, sign-in and photo storage</td></tr>
+        <tr><td>Supabase</td><td>Database, sign-in and photo storage; anonymous usage statistics are stored here too</td></tr>
         <tr><td>Vercel</td><td>Hosting the site and cookieless visit statistics</td></tr>
         <tr><td>Google</td><td>Sign in with Google</td></tr>
       </tbody>
@@ -203,7 +258,8 @@ const INGILIZCE = (
     <p>
       Your data is kept until you delete your account. When you delete your account, your account details and all
       your data are deleted immediately; see <Link href="/hesap-silme">Account Deletion</Link> for how. Service
-      providers&apos; server logs are subject to their own retention periods.
+      providers&apos; server logs are subject to their own retention periods. Individual usage statistics events are
+      kept for 90 days.
     </p>
 
     <h2>Your rights</h2>

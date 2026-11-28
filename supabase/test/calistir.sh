@@ -18,6 +18,8 @@ psql "$DATABASE_URL" -qX -v ON_ERROR_STOP=1 -c "drop database if exists $DB" -c 
 for dosya in supabase/test/supabase-taklidi.sql supabase/schema.sql supabase/storage.sql; do
   psql "$URL" -qX -v ON_ERROR_STOP=1 -o /dev/null -f "$dosya"
 done
-PGOPTIONS='-c client_min_messages=notice' \
-  psql "$URL" -qX -v ON_ERROR_STOP=1 -o /dev/null -f supabase/test/rls.sql 2>&1 \
-  | sed -E 's/^psql:[^ ]+ (NOTICE|ERROR): +//'
+for dosya in supabase/test/rls.sql supabase/test/olcum.sql; do
+  PGOPTIONS='-c client_min_messages=notice' \
+    psql "$URL" -qX -v ON_ERROR_STOP=1 -o /dev/null -f "$dosya" 2>&1 \
+    | sed -E 's/^psql:[^ ]+ (NOTICE|ERROR): +//'
+done

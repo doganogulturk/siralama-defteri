@@ -22,9 +22,10 @@ export default function HangisiEkrani({ yeni, siralama, kaydediliyor, onBitti, o
   /** Sıralamanın şu anki hâli, birinciden sona. */
   siralama: Item[];
   kaydediliyor: boolean;
-  onBitti: (konum: number) => void;
+  /** `soru`: kaç soru soruldu (ölçüm). */
+  onBitti: (konum: number, soru: number) => void;
   /** Elle seçilen konum (0 = en üst, `siralama.length` = en alt). */
-  onElle: (konum: number) => void;
+  onElle: (konum: number, soru: number) => void;
   onForma: () => void;
 }) {
   const f = useMesajlar().form;
@@ -42,7 +43,7 @@ export default function HangisiEkrani({ yeni, siralama, kaydediliyor, onBitti, o
     const sonraki = hangisiCevapla(durum, yeniDahaIyi);
     setDurum(sonraki);
     const konum = hangisiSonuc(sonraki);
-    if (konum !== null) onBitti(konum);
+    if (konum !== null) onBitti(konum, sonraki.gecmis.length);
   };
   const geri = () => { if (!kaydediliyor) setDurum(hangisiGeriAl); };
 
@@ -93,8 +94,8 @@ export default function HangisiEkrani({ yeni, siralama, kaydediliyor, onBitti, o
       {elle ? (
         <div className="hangisi-elle field-fade-in">
           <div className="position-toggle">
-            <button type="button" onClick={() => onElle(0)} disabled={kaydediliyor}>{f.enUste}</button>
-            <button type="button" onClick={() => onElle(siralama.length)} disabled={kaydediliyor}>{f.enAlta}</button>
+            <button type="button" onClick={() => onElle(0, durum.gecmis.length)} disabled={kaydediliyor}>{f.enUste}</button>
+            <button type="button" onClick={() => onElle(siralama.length, durum.gecmis.length)} disabled={kaydediliyor}>{f.enAlta}</button>
           </div>
           <span className="field-label">{f.hangiKaydinAltina}</span>
           <div className="hangisi-altina">
@@ -110,7 +111,7 @@ export default function HangisiEkrani({ yeni, siralama, kaydediliyor, onBitti, o
                 </option>
               ))}
             </select>
-            <button type="button" className="btn-quiet" onClick={() => onElle(altina + 1)} disabled={kaydediliyor}>
+            <button type="button" className="btn-quiet" onClick={() => onElle(altina + 1, durum.gecmis.length)} disabled={kaydediliyor}>
               {f.buraya}
             </button>
           </div>

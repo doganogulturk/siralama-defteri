@@ -17,6 +17,8 @@ import { useAuth } from '@/hooks/useAuth';
 import ModGecisi from './oyna/ModGecisi';
 import KorKamera, { KameraDugmesi, useKameraVar } from './KorKamera';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
 
 type Asama = 'giris' | 'oyun' | 'sonuc';
 
@@ -71,6 +73,7 @@ export default function TierOyun({ slug, kor, tohum: adresTohumu, arkadas }: {
   const [kamera, setKamera] = useState(false);
   const [kameraAnahtari, setKameraAnahtari] = useState(0);
   const kameraVar = useKameraVar();
+  useOyunOlcumu(asama, { mod: kor ? 'kor_tier' : 'tier', liste: slug, kamera, arkadas: !!arkadas });
 
   const basla = (yeni = false) => {
     titret('dokunus');
@@ -320,13 +323,16 @@ function TierSonuc({ slug, kor, tohum, kademeler, arkadas, onTekrar }: {
     try {
       if (gorsel && navigator.canShare?.({ files: [gorsel] })) {
         await navigator.share({ files: [gorsel], text: `${metin} ${url}` });
+        olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'dosya' });
         return;
       }
       if (navigator.share) {
         await navigator.share({ title: kor ? t.korBaslik(liste.ad) : t.baslik(liste.ad), text: metin, url });
+        olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'menu' });
         return;
       }
       await navigator.clipboard.writeText(`${metin} ${url}`);
+      olcumKaydet('paylasildi', { nereden: 'oyun', yol: 'kopya' });
       setBildirim(m.kor.kopyalandi);
     } catch { /* menü kapatıldı */ }
   };

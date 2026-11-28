@@ -13,6 +13,8 @@ import { hataMetni } from '@/lib/hata';
 import { uyar } from '@/lib/pencere';
 import { SINIR } from '@/lib/sinirlar';
 import { messages } from '@/lib/i18n';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { maddeDurumu, type YerOzellikleri } from '@/lib/olcum-olaylar';
 import Sheet from '../Sheet';
 
 type Adim = 'kimlik' | 'duello' | 'sonuc';
@@ -97,10 +99,17 @@ export default function EkleAkisi({
     denendi,
   });
 
-  const kaydet = async (madde: Item, konum: number | null, onceki: Item[]) => {
+  /** `yer`: düellodan geldiyse kaç soru soruldu, elle mi yerleştirildi (ölçüm). */
+  const kaydet = async (madde: Item, konum: number | null, onceki: Item[], yer?: YerOzellikleri) => {
     setKaydediliyor(true);
     try {
       const kayit = await onKaydet(madde, donusen ?? null, konum ?? undefined);
+      if (donusen) {
+        olcumKaydet('bekleyen_siralandi', yer ?? { soru: 0, elle: false });
+      } else {
+        olcumKaydet('madde_eklendi', { yol: 'akis', durum: maddeDurumu(kayit), foto: !!kayit.fotograf_url });
+        if (yer) olcumKaydet('yer_bulundu', yer);
+      }
       kaydedilenFoto.current = kayit.fotograf_url ?? null;
       titret(konum === 0 && onceki.length > 0 ? 'sampiyon' : 'basari');
       setSonuc({ item: kayit, konum, onceki });
@@ -135,7 +144,7 @@ export default function EkleAkisi({
     const sonraki = hangisiCevapla(durum, yeniDahaIyi);
     setDurum(sonraki);
     const konum = hangisiSonuc(sonraki);
-    if (konum !== null) void kaydet(taslak, konum, anlik);
+    if (konum !== null) void kaydet(taslak, konum, anlik, { soru: sonraki.gecmis.length, elle: false });
   };
 
   const birDaha = () => {
@@ -255,8 +264,8 @@ export default function EkleAkisi({
           </div>
           {elle ? (
             <div className="pt-elle">
-              <button type="button" className="btn-quiet" onClick={() => void kaydet(taslak, 0, anlik)} disabled={kaydediliyor}>{p.enUste}</button>
-              <button type="button" className="btn-quiet" onClick={() => void kaydet(taslak, anlik.length, anlik)} disabled={kaydediliyor}>{p.enAlta}</button>
+              <button type="button" className="btn-quiet" onClick={() => void kaydet(taslak, 0, anlik, { soru: durum.gecmis.length, elle: true })} disabled={kaydediliyor}>{p.enUste}</button>
+              <button type="button" className="btn-quiet" onClick={() => void kaydet(taslak, anlik.length, anlik, { soru: durum.gecmis.length, elle: true })} disabled={kaydediliyor}>{p.enAlta}</button>
             </div>
           ) : null}
           <div className="pt-duello-alt">

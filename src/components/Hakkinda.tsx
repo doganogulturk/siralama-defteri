@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useRef, useState } from 'react';
 import MetinCubugu from '@/components/MetinCubugu';
 import { Eposta } from '@/components/yasal/YasalSayfa';
 import { VERI_SORUMLUSU, yasalSayfalar } from '@/lib/iletisim';
 import { GUNCEL_SURUM, SURUMLER } from '@/lib/surumler';
 import { useDilim, useMesajlar } from '@/lib/i18n/DilBaglami';
+import { gelistiriciIsaretiniDegistir } from '@/lib/olcum';
 
 /**
  * Hakkında: simge, ad ve sürüm; uygulamayı kimin geliştirdiği, iletişim ve sürüm geçmişi (`lib/surumler.ts`).
@@ -15,6 +17,7 @@ export default function Hakkinda() {
   const dil = useDilim();
   const mesajlar = useMesajlar();
   const m = mesajlar.hakkinda;
+  const gelistirici = useGelistiriciDokunuslari();
   return (
     <div className="metin-sayfa hakkinda">
       <MetinCubugu />
@@ -28,7 +31,11 @@ export default function Hakkinda() {
             <rect x="6" y="20" width="9" height="4.5" rx="2.25" fill="var(--bg)" />
           </svg>
           <h1>{mesajlar.marka}</h1>
-          <p className="hakkinda-surum">{m.surum(GUNCEL_SURUM)}</p>
+          {/* Sürüme yedi dokunuş bu cihazı geliştirici olarak işaretler: kendi denemelerin istatistiklere girmez (lib/olcum.ts). */}
+          <p className="hakkinda-surum" onClick={gelistirici.dokun}>{m.surum(GUNCEL_SURUM)}</p>
+          {gelistirici.acik !== null && (
+            <p className="hakkinda-gelistirici" aria-live="polite">{m.gelistiriciCihazi(gelistirici.acik)}</p>
+          )}
         </header>
 
         <article className="metin">
@@ -58,4 +65,19 @@ export default function Hakkinda() {
       </nav>
     </div>
   );
+}
+
+/** Sürüm satırına art arda yedi dokunuş (aralarında 1,5 saniyeden az) geliştirici işaretini açar ya da kapatır. */
+function useGelistiriciDokunuslari() {
+  const dokunuslar = useRef<number[]>([]);
+  const [acik, setAcik] = useState<boolean | null>(null);
+  const dokun = () => {
+    const simdi = Date.now();
+    dokunuslar.current = [...dokunuslar.current.filter(an => simdi - an < 1500 * 7), simdi].slice(-7);
+    const son = dokunuslar.current;
+    if (son.length < 7 || son.some((an, i) => i > 0 && an - son[i - 1] > 1500)) return;
+    dokunuslar.current = [];
+    setAcik(gelistiriciIsaretiniDegistir());
+  };
+  return { dokun, acik };
 }

@@ -10,6 +10,7 @@
 import { PaylasilanKayit, guvenliFoto } from './paylasim';
 import { DIL_PARAMETRE, simdikiDil, sozluk, type Dil } from './i18n';
 import { paylasimKoku } from './site';
+import { kaydet as olcumKaydet } from './olcum';
 
 /** Oyundaki kayıt sayısı; bundan kısa liste kör sıralatılamıyor. */
 export const KOR_ADET = 10;
@@ -111,9 +112,11 @@ export async function korBaglantisiGonder(kod: string, listeAdi: string): Promis
   try {
     if (typeof navigator.share === 'function') {
       await navigator.share({ title: listeAdi, text: metin, url });
+      olcumKaydet('paylasildi', { nereden: 'kor_davet', yol: 'menu' });
       return 'paylasildi';
     }
     await navigator.clipboard.writeText(`${metin} ${url}`);
+    olcumKaydet('paylasildi', { nereden: 'kor_davet', yol: 'kopya' });
     return 'kopyalandi';
   } catch {
     return 'olmadi';

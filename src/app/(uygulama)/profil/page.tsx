@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import MetinCubugu from '@/components/MetinCubugu';
 import DilSecici from '@/components/DilSecici';
 import TemaSecici from '@/components/TemaSecici';
+import OlcumSecici from '@/components/OlcumSecici';
 import { Avatar, hesapBilgisi } from '@/components/Hesap';
 import { useAuth } from '@/hooks/useAuth';
 import { signOut } from '@/lib/auth';
@@ -69,6 +70,14 @@ export default function ProfilSayfasi() {
             <p>{m.temaAlt}</p>
           </div>
           <TemaSecici />
+        </section>
+
+        <section className="profil-bolum profil-bolum-bitisik" aria-labelledby="profil-olcum">
+          <div>
+            <h2 id="profil-olcum">{m.olcum}</h2>
+            <p>{m.olcumAlt}</p>
+          </div>
+          <OlcumSecici />
         </section>
 
         <nav className="profil-satirlar">

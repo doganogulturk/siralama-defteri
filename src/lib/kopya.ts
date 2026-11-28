@@ -5,6 +5,7 @@ import { benzersizSlug, slugify } from './slug';
 import { AlanTanimi, Kategori, Liste } from '@/types/item';
 import { SINIR } from './sinirlar';
 import { messages } from './i18n';
+import { kaydet as olcumKaydet } from './olcum';
 
 /*
  * "Ben de sıralayayım": paylaşılan bir listenin kayıtlarını kullanıcının kendi
@@ -122,6 +123,7 @@ export async function listeKopyala(
     // Sıralama ve "Bir daha asla" kendi içlerinde 0'dan; bekleyenlerde sıra anlamsız.
     sira: i < nSira ? i : i < nSira + nAsla ? i - nSira : 0,
   })));
+  olcumKaydet('kopya_olusturuldu', { adet: kayitlar.length });
 
   return liste;
 }
@@ -157,5 +159,6 @@ export async function denenmemislereEkle(
       sira: 0,
     };
   }));
+  olcumKaydet('madde_eklendi', { yol: 'kiyas', durum: 'bekleyen', adet: eklenecek.length });
   return eklenecek.length;
 }

@@ -8,6 +8,7 @@ import { slugify } from '@/lib/slug';
 import { KOR_ADET, korBaglantisiGonder, korUygun } from '@/lib/kor-liste';
 import { DIL_PARAMETRE, messages, simdikiDil } from '@/lib/i18n';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
 
 /**
  * Başlıktaki "Paylaş"ın menüsü (liste paylaşılıyorken): bağlantıyı göndermek ya da
@@ -45,12 +46,14 @@ export default function PaylasMenusu({ liste, korAdet, onClose, onAyarlar, onBil
     if (typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: liste.ad, text: paylasimMetni(liste.ad), url });
+        olcumKaydet('paylasildi', { nereden: 'liste', yol: 'menu' });
         onClose();
       } catch { /* Menü kapatıldı. */ }
       return;
     }
     try {
       await navigator.clipboard.writeText(url);
+      olcumKaydet('paylasildi', { nereden: 'liste', yol: 'kopya' });
       onBildirim(t.baglantiKopyalandi);
       onClose();
     } catch {
@@ -63,6 +66,7 @@ export default function PaylasMenusu({ liste, korAdet, onClose, onAyarlar, onBil
     if (navigator.canShare?.({ files: [gorsel] })) {
       try {
         await navigator.share({ files: [gorsel] });
+        olcumKaydet('paylasildi', { nereden: 'story', yol: 'dosya' });
         onClose();
       } catch { /* Menü kapatıldı. */ }
       return;
@@ -74,6 +78,7 @@ export default function PaylasMenusu({ liste, korAdet, onClose, onAyarlar, onBil
     a.download = gorsel.name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    olcumKaydet('paylasildi', { nereden: 'story', yol: 'dosya' });
     onBildirim(t.gorselIndirildi);
     onClose();
   };

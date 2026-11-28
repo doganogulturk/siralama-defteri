@@ -2529,7 +2529,8 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .hakkinda-bas { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 12px; text-align: center; }
 .hakkinda-simge { margin-bottom: 10px; }
 .hakkinda-bas h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
-.hakkinda-surum { font-size: 0.9rem; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; }
+.hakkinda-surum { font-size: 0.9rem; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
+.hakkinda-gelistirici { max-width: 300px; font-size: 0.8rem; color: var(--mute); }
 .surumler { display: flex; flex-direction: column; margin-top: 12px; list-style: none; }
 .surum { display: grid; grid-template-columns: 72px 1fr; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); }
 .surum-bas { display: flex; flex-direction: column; gap: 2px; }

@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { onayla } from '@/lib/pencere';
 import { messages } from '@/lib/i18n';
 import { paylasimKoku } from '@/lib/site';
+import { kaydet as olcumKaydet } from '@/lib/olcum';
 
 interface PaylasimBolumuProps {
   liste: Liste;
@@ -47,6 +48,7 @@ export default function PaylasimBolumu({ liste, busy, kodKaydet }: PaylasimBolum
   const kopyala = async () => {
     try {
       await navigator.clipboard.writeText(adres);
+      olcumKaydet('paylasildi', { nereden: 'liste', yol: 'kopya' });
       setBildirim(t.kopyalandi);
     } catch {
       setBildirim(t.kopyalanamadi);
@@ -56,6 +58,7 @@ export default function PaylasimBolumu({ liste, busy, kodKaydet }: PaylasimBolum
   const paylas = async () => {
     try {
       await navigator.share({ title: liste.ad, text: paylasimMetni(liste.ad), url: adres });
+      olcumKaydet('paylasildi', { nereden: 'liste', yol: 'menu' });
     } catch {
       /* Kullanıcı menüyü kapattı: yapılacak bir şey yok. */
     }

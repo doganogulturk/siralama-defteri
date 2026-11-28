@@ -589,6 +589,243 @@ grant execute on function do_siralama_defteri.paylasani_engelle(text) to authent
 grant execute on function do_siralama_defteri.paylasanin_engelini_kaldir(text) to authenticated;
 grant execute on function do_siralama_defteri.paylasan_engelli_mi(text) to authenticated;
 
+-- ── Ölçüm ───────────────────────────────────────────────────────────────────────────────────
+-- Uygulamanın nasıl kullanıldığı anonim olarak sayılır (docs/olcum.md). Harita Avcısı'ndaki ölçümün aynısı.
+--
+-- Kişinin hesabına bağlanmaz: her cihaz ilk açılışta rastgele bir kimlik (cihaz_id) üretir, her oturum da kendi
+-- kimliğini (oturum_id). Hesap kimliği, liste ve madde adları, paylaşım kodları yazılmaz. Tarayıcı bu tablolara
+-- yalnızca olaylari_ekle ile yazabilir, hiçbir satırı okuyamaz; sayılara SQL Editor'den bakılır
+-- (supabase/olcum-analiz.sql).
+--
+-- Ham olaylar 90 gün saklanır. Her gece olcum_gece() son üç günü olay_gunluk'a özetler ve eski olayları siler;
+-- cihazlar ve cihaz_gun küçük kalır ve kalıcıdır (geri dönüş oranları ve kohortlar bunlardan hesaplanır).
+
+create table if not exists do_siralama_defteri.olaylar (
+  id bigint generated always as identity primary key,
+  cihaz_id uuid not null,
+  oturum_id uuid not null,
+  -- src/lib/olcum-olaylar.ts'teki OLAYLAR ile aynı liste (src/lib/olcum.test.ts denetler).
+  olay text not null check (olay in (
+    'uygulama_acildi', 'giris_yapildi', 'liste_olusturuldu', 'madde_eklendi', 'yer_bulundu', 'bekleyen_siralandi',
+    'duzenleme_acildi', 'kademeler_acildi', 'paylasildi', 'kiyas_acildi', 'kopya_olusturuldu', 'oyun_basladi',
+    'oyun_bitti'
+  )),
+  ozellikler jsonb not null default '{}' check (jsonb_typeof(ozellikler) = 'object' and pg_column_size(ozellikler) <= 1024),
+  platform text not null check (platform in ('ios', 'android', 'web')),
+  cihaz_tipi text not null check (cihaz_tipi in ('telefon', 'tablet', 'masaustu')),
+  surum text not null check (char_length(surum) between 1 and 20),
+  dil text not null check (dil in ('tr', 'en')),
+  -- Geliştiricinin kendi denemeleri; özete ve analize girmez.
+  gelistirici boolean not null default false,
+  -- Olayın cihazdaki zamanı (cihazda bekleyip sonra gönderilen olay da kendi zamanını taşır) ve sunucuya varışı.
+  zaman timestamptz not null,
+  alindi timestamptz not null default now(),
+  -- Türkiye saatiyle olayın günü.
+  gun date not null
+);
+
+create index if not exists olaylar_gun_olay_idx on do_siralama_defteri.olaylar (gun, olay);
+create index if not exists olaylar_cihaz_idx on do_siralama_defteri.olaylar (cihaz_id, zaman);
+
+-- Her cihaz bir kez: ilk ve son görüldüğü gün. Kohortlar ilk_gun'e göre kurulur.
+create table if not exists do_siralama_defteri.cihazlar (
+  cihaz_id uuid primary key,
+  ilk_gun date not null,
+  son_gun date not null,
+  ilk_platform text not null,
+  ilk_surum text not null,
+  gelistirici boolean not null default false
+);
+
+-- Cihazın etkin olduğu her gün: günlük / haftalık / aylık etkin cihaz ve geri dönüş buradan sayılır.
+create table if not exists do_siralama_defteri.cihaz_gun (
+  cihaz_id uuid not null,
+  gun date not null,
+  platform text not null,
+  oturum_sayisi integer not null default 0,
+  olay_sayisi integer not null default 0,
+  primary key (cihaz_id, gun)
+);
+
+create index if not exists cihaz_gun_gun_idx on do_siralama_defteri.cihaz_gun (gun);
+
+-- Gece özeti; ham olaylar silindikten sonra da kalır. Geliştirici cihazları sayılmaz.
+create table if not exists do_siralama_defteri.olay_gunluk (
+  gun date not null,
+  olay text not null,
+  -- Olayın en önemli özelliği: oyunlarda "kor/turk-yemekleri", maddede "akis/sirali" gibi (olcum_ayrinti).
+  ayrinti text not null default '',
+  platform text not null,
+  surum text not null,
+  olay_sayisi integer not null,
+  cihaz_sayisi integer not null,
+  oturum_sayisi integer not null,
+  primary key (gun, olay, ayrinti, platform, surum)
+);
+
+alter table do_siralama_defteri.olaylar enable row level security;
+alter table do_siralama_defteri.cihazlar enable row level security;
+alter table do_siralama_defteri.cihaz_gun enable row level security;
+alter table do_siralama_defteri.olay_gunluk enable row level security;
+revoke all on do_siralama_defteri.olaylar, do_siralama_defteri.cihazlar, do_siralama_defteri.cihaz_gun,
+  do_siralama_defteri.olay_gunluk from anon, authenticated;
+
+-- Cihaz saati sunucudan 48 saatten fazla saparsa (yanlış ayarlı saat) sunucu saati kullanılır.
+create or replace function do_siralama_defteri.olcum_zaman(p_zaman timestamptz)
+returns timestamptz
+language sql
+stable
+set search_path = ''
+as $$
+  select case when p_zaman is null or abs(extract(epoch from (p_zaman - now()))) > 172800 then now() else p_zaman end;
+$$;
+
+-- Bir cihazın bir günde gönderebileceği en fazla olay; döngüye giren bir istemci tabloyu doldurmasın.
+create or replace function do_siralama_defteri.olcum_gunluk_sinir()
+returns integer
+language sql
+immutable
+as $$ select 1000 $$;
+
+-- Gelen olay dizisini satırlara açar; zaman ve gün sunucuda düzeltilir.
+create or replace function do_siralama_defteri.olcum_girdi(p_olaylar jsonb)
+returns table (
+  cihaz_id uuid, oturum_id uuid, olay text, ozellikler jsonb, platform text, cihaz_tipi text, surum text, dil text,
+  gelistirici boolean, zaman timestamptz, gun date
+)
+language sql
+stable
+set search_path = ''
+as $$
+  select
+    r.cihaz_id, r.oturum_id, r.olay, coalesce(r.ozellikler, '{}'), r.platform, r.cihaz_tipi, r.surum, r.dil,
+    coalesce(r.gelistirici, false), z.zaman, (z.zaman at time zone 'Europe/Istanbul')::date
+  from jsonb_to_recordset(p_olaylar) as r(
+    cihaz_id uuid, oturum_id uuid, olay text, ozellikler jsonb, platform text, cihaz_tipi text, surum text, dil text,
+    gelistirici boolean, zaman timestamptz
+  )
+  cross join lateral (select do_siralama_defteri.olcum_zaman(r.zaman) as zaman) as z;
+$$;
+
+-- Cihazda biriken olayları toplu ekler (1–50). Eklenen olay sayısını döndürür. Bir olay geçersizse bütün çağrı
+-- reddedilir; istemci o partiyi atar (src/lib/olcum.ts).
+create or replace function do_siralama_defteri.olaylari_ekle(p_olaylar jsonb)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_eklenen integer;
+begin
+  if jsonb_typeof(p_olaylar) is distinct from 'array' or jsonb_array_length(p_olaylar) not between 1 and 50 then
+    raise exception 'Olaylar 1 ile 50 arasında bir dizi olmalı.';
+  end if;
+
+  if exists (
+    select 1
+    from (select g.cihaz_id, g.gun, count(*) as adet from do_siralama_defteri.olcum_girdi(p_olaylar) as g group by g.cihaz_id, g.gun) as yeni
+    left join do_siralama_defteri.cihaz_gun as cg on cg.cihaz_id = yeni.cihaz_id and cg.gun = yeni.gun
+    where coalesce(cg.olay_sayisi, 0) + yeni.adet > do_siralama_defteri.olcum_gunluk_sinir()
+  ) then
+    raise exception 'Günlük olay sınırı aşıldı.';
+  end if;
+
+  with eklenen as (
+    insert into do_siralama_defteri.olaylar (cihaz_id, oturum_id, olay, ozellikler, platform, cihaz_tipi, surum, dil, gelistirici, zaman, gun)
+    select g.cihaz_id, g.oturum_id, g.olay, g.ozellikler, g.platform, g.cihaz_tipi, g.surum, g.dil, g.gelistirici, g.zaman, g.gun
+    from do_siralama_defteri.olcum_girdi(p_olaylar) as g
+    returning cihaz_id, olay, platform, surum, gelistirici, gun
+  ),
+  cihaz as (
+    insert into do_siralama_defteri.cihazlar (cihaz_id, ilk_gun, son_gun, ilk_platform, ilk_surum, gelistirici)
+    select e.cihaz_id, min(e.gun), max(e.gun), min(e.platform), min(e.surum), bool_or(e.gelistirici)
+    from eklenen as e
+    group by e.cihaz_id
+    on conflict (cihaz_id) do update set
+      ilk_gun = least(do_siralama_defteri.cihazlar.ilk_gun, excluded.ilk_gun),
+      son_gun = greatest(do_siralama_defteri.cihazlar.son_gun, excluded.son_gun),
+      gelistirici = do_siralama_defteri.cihazlar.gelistirici or excluded.gelistirici
+    returning 1
+  ),
+  gunler as (
+    insert into do_siralama_defteri.cihaz_gun (cihaz_id, gun, platform, oturum_sayisi, olay_sayisi)
+    select e.cihaz_id, e.gun, min(e.platform), count(*) filter (where e.olay = 'uygulama_acildi'), count(*)
+    from eklenen as e
+    group by e.cihaz_id, e.gun
+    on conflict (cihaz_id, gun) do update set
+      oturum_sayisi = do_siralama_defteri.cihaz_gun.oturum_sayisi + excluded.oturum_sayisi,
+      olay_sayisi = do_siralama_defteri.cihaz_gun.olay_sayisi + excluded.olay_sayisi
+    returning 1
+  )
+  select count(*) into v_eklenen from eklenen;
+
+  return v_eklenen;
+end;
+$$;
+
+-- Özette olayın hangi özelliğe göre ayrılacağı.
+create or replace function do_siralama_defteri.olcum_ayrinti(p_olay text, p_ozellikler jsonb)
+returns text
+language sql
+immutable
+set search_path = ''
+as $$
+  select coalesce(case
+    when p_olay in ('oyun_basladi', 'oyun_bitti') then concat_ws('/', p_ozellikler ->> 'mod', p_ozellikler ->> 'liste')
+    when p_olay = 'madde_eklendi' then concat_ws('/', p_ozellikler ->> 'yol', p_ozellikler ->> 'durum')
+    when p_olay in ('yer_bulundu', 'bekleyen_siralandi') then
+      case when (p_ozellikler ->> 'elle')::boolean then 'elle' else 'soru' end
+    when p_olay = 'liste_olusturuldu' then
+      case when (p_ozellikler ->> 'sablon')::boolean then 'sablon' else 'bos' end
+    when p_olay = 'paylasildi' then p_ozellikler ->> 'nereden'
+    when p_olay = 'giris_yapildi' then p_ozellikler ->> 'yontem'
+    when p_olay = 'uygulama_acildi' then p_ozellikler ->> 'giris'
+  end, '');
+$$;
+
+-- Gece işi: son üç gün yeniden özetlenir (geç gelen, cihazda bekleyip ertesi gün gönderilen olaylar da girsin),
+-- 90 günden eski ham olaylar silinir. pg_cron her gece 00:00 UTC'de (03:00 Türkiye) çalıştırır.
+create or replace function do_siralama_defteri.olcum_gece()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_bugun date := (now() at time zone 'Europe/Istanbul')::date;
+begin
+  delete from do_siralama_defteri.olay_gunluk where gun between v_bugun - 3 and v_bugun - 1;
+
+  insert into do_siralama_defteri.olay_gunluk (gun, olay, ayrinti, platform, surum, olay_sayisi, cihaz_sayisi, oturum_sayisi)
+  select gun, olay, do_siralama_defteri.olcum_ayrinti(olay, ozellikler), platform, surum,
+    count(*), count(distinct cihaz_id), count(distinct oturum_id)
+  from do_siralama_defteri.olaylar
+  where gun between v_bugun - 3 and v_bugun - 1 and not gelistirici
+  group by 1, 2, 3, 4, 5;
+
+  delete from do_siralama_defteri.olaylar where gun < v_bugun - 90;
+end;
+$$;
+
+revoke all on function do_siralama_defteri.olcum_zaman(timestamptz) from public, anon, authenticated;
+revoke all on function do_siralama_defteri.olcum_gunluk_sinir() from public, anon, authenticated;
+revoke all on function do_siralama_defteri.olcum_girdi(jsonb) from public, anon, authenticated;
+revoke all on function do_siralama_defteri.olcum_ayrinti(text, jsonb) from public, anon, authenticated;
+revoke all on function do_siralama_defteri.olcum_gece() from public, anon, authenticated;
+revoke all on function do_siralama_defteri.olaylari_ekle(jsonb) from public;
+grant execute on function do_siralama_defteri.olaylari_ekle(jsonb) to anon, authenticated;
+
+-- Gece işi yalnızca pg_cron açıksa kurulur (Dashboard → Database → Extensions → pg_cron). Aynı adla yeniden
+-- çalıştırmak işi günceller.
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('siralama-defteri-olcum-gece', '0 0 * * *', 'select do_siralama_defteri.olcum_gece()');
+  end if;
+end;
+$$;
+
 -- ── Sunucu tarafı ───────────────────────────────────────────────────────────────────────────
 
 -- service_role RLS'ye takılmaz ama tablo yetkisine yine de ihtiyaç duyar (Dashboard, betikler).

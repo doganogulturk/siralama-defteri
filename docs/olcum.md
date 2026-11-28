@@ -103,7 +103,7 @@ Liste ve madde adları, notlar, fotoğraflar, paylaşım kodları ve başka serb
 |---|---|
 | `src/app/gizlilik`, `src/app/kvkk` (TR/EN) | Güncellendi ("Kullanım istatistikleri" bölümü, amaç, meşru menfaat, 90 gün, kapatma); `YASAL_TARIH` 28 Kasım 2026 — yayın günü değişirse tarih de değişir |
 | `ios/App/App/PrivacyInfo.xcprivacy` | Yeni (öncesinde hiç yoktu): hesaba bağlı veriler (ad, e-posta, fotoğraflar, kullanıcı içeriği, kullanıcı kimliği; App Functionality) ve ölçüm (Ürün Etkileşimi, Cihaz Kimliği; bağlı değil, Analiz); UserDefaults gerekçesi CA92.1 (tema seçimi ve cihaz kimliği) |
-| App Store Connect → App Privacy | **Sen** — [mağaza](magaza.md) → 1.2 güncellemesi |
+| App Store Connect → App Privacy | Yayımlandı (29 Kasım 2026): Cihaz Kimliği ve Ürün Etkileşimi, bağlı değil, Analiz — [mağaza](magaza.md) → 1.2 güncellemesi |
 
 ## Yayına alma sırası
 
@@ -112,6 +112,6 @@ Liste ve madde adları, notlar, fotoğraflar, paylaşım kodları ve başka serb
    veri yazmadan denetlendi. Geçiş dosyası silindi.~~ Gece işi pg_cron yokken kurulmaz; sonradan gerekirse
    `schema.sql`'deki "Ölçüm" bölümünün sonundaki `do $$ … $$` bloğu yeniden çalıştırılır.
 2. Web: dal `main`'e alınınca Vercel yayına alır; veri web'den akmaya başlar, gizlilik sayfaları da yayında olur.
-3. App Store Connect'te App Privacy etiketi güncellenir (1.2 gönderilmeden önce).
+3. ~~App Store Connect'te App Privacy etiketi güncellenir.~~ Yayımlandı (29 Kasım 2026).
 4. 1.2: sürüm numarası (Xcode `MARKETING_VERSION`, `lib/surumler.ts`), TestFlight, inceleme.
 5. Bir iki gün sonra `olcum-analiz.sql` 14. sorguyla gece işinin çalıştığı kontrol edilir.

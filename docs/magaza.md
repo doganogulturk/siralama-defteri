@@ -93,7 +93,7 @@ Yeni defter tasarımı (liste görünümü, ekle/düello akışı, Defterim raf�
 istatistikleri ([ölçüm](olcum.md)). Arkadaşlar bölümü bu sürümde yok (28 Kasım 2026 kararı). Yenilikler metni ve inceleme
 notu henüz yazılmadı; mağaza metinlerindeki eski terimler ("kayıt", "Denenmemiş") bu sürümde güncellenecek.
 
-**App Privacy formu** (1.2 incelemeye gönderilmeden **önce**; etiket sürümden bağımsızdır ve hemen yayına girer).
+**App Privacy formu** *(yayımlandı, 29 Kasım 2026: "Data Not Linked to You" altında Identifiers ve Usage Data)*. Etiket sürümden bağımsızdır ve hemen yayına girer.
 Uygulamadaki gizlilik bildirimiyle (`ios/App/App/PrivacyInfo.xcprivacy`) aynı olmalı. "İzleme için veri toplanıyor mu?"
 → **Hayır**. Mevcut beyana **iki satır eklenir**, ötekiler aynı kalır:
 

@@ -87,9 +87,9 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
-## 1.3 güncellemesi
+## 1.3 güncellemesi *(incelemede, 7 Aralık 2026)*
 
-Porselen tasarımı: bütün ekranlar aynı kartlarda. Açıklama, anahtar kelimeler, ekran görüntüleri ve App Privacy 1.2'deki gibi.
+Porselen tasarımı: bütün ekranlar aynı kartlarda. Açıklama, anahtar kelimeler, ekran görüntüleri ve App Privacy 1.2'deki gibi. 1.3 (1) derlemesi 7 Aralık 2026'da TestFlight'a yüklendi ve incelemeye gönderildi; onaylanınca kendiliğinden yayınlanacak. İnceleme notunun sonuna 1.3'ün yalnızca görsel yenileme olduğu eklendi.
 
 **Bu sürümdeki yenilikler:**
 ```

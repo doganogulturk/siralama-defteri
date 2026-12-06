@@ -2,9 +2,9 @@
 
 Yeni bir çalışmaya buradan başla: önce **Durum**, sonra **Sıradaki adım**. Altındaki gruplar: video ve tier list, bekleyen temizlik, yayına çıkış için panellerde (Vercel, Supabase, Google Cloud) yapılacaklar, mobil uygulamaya (App Store / Play Store) geçiş ve sıradaki özellikler. Gruplar kendi içinde öncelik sırasında.
 
-## Durum (8 Aralık 2026)
+## Durum (7 Aralık 2026)
 
-Web sürümü canlıda: <https://siralama-defteri.vercel.app> (Vercel, `main`; hâlâ eski tasarımla). App Store'da **1.2 yayında** (29 Kasım 2026); **1.3** (Porselen tasarımı) `defter-sadelestirme` dalından hazırlanıyor, dal GitHub'da. Play'de yok. Dal `main`'e alınınca web de yeni tasarıma ve ölçüme geçecek (sahibin kararı bekleniyor).
+Web sürümü canlıda: <https://siralama-defteri.vercel.app> (Vercel, `main`; hâlâ eski tasarımla). App Store'da **1.2 yayında** (29 Kasım 2026); **1.3** (Porselen tasarımı) TestFlight'ta ve incelemede (7 Aralık 2026; onaylanınca kendiliğinden yayınlanacak). Kodu `defter-sadelestirme` dalında, dal GitHub'da. Play'de yok. Dal `main`'e alınınca web de yeni tasarıma ve ölçüme geçecek (sahibin kararı bekleniyor).
 
 Son yapılanlar:
 

@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   webDir: 'out',
   // Sayfa yüklenene kadar WebView'in zemini: açılıştan sonra bembeyaz bir an görünmesin (defter zemini).
   // Uygulamada UygulamaViewController bunu temaya göre AcilisZemin rengiyle değiştiriyor (koyu temada koyu).
-  backgroundColor: '#f8f7f4',
+  backgroundColor: '#e7eaef',
   ios: {
     // Kareli kâğıt güvenli alanın altına da uzansın; içerik `env(safe-area-inset-*)` ile içeride.
     contentInset: 'never',

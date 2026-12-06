@@ -1,19 +1,19 @@
 'use client';
-/* eslint-disable @next/next/no-img-element */
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Marka from '../Marka';
+import Hesap from '../Hesap';
+import Foto from '../defter/Foto';
 import MobilMenu from '../MobilMenu';
 import { katalog } from '@/lib/katalog';
 import { SAYILAR_RENK } from '@/lib/sayilar';
-import { BugunKartlari, MOD_IDLERI, useModlar, type ModId } from './OyunKartlari';
+import { BugunSeridi, MOD_IDLERI, useModlar, type ModId } from './OyunKartlari';
 import DilSecici from '../DilSecici';
 import { korBaglantisiGonder, korUygun } from '@/lib/kor-liste';
 import { guvenliFoto } from '@/lib/paylasim';
 import { useAuth } from '@/hooks/useAuth';
-import { useListeler, siralanan } from '@/hooks/useListeler';
-import { brandInitials } from '@/types/item';
+import { useListeler, korAdedi } from '@/hooks/useListeler';
 import ListeRayi from '../ListeRayi';
 import { useDilim, useMesajlar } from '@/lib/i18n/DilBaglami';
 import { listeAdresi } from '@/lib/site';
@@ -34,11 +34,9 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
   const mesajlar = useMesajlar();
   const t = mesajlar.kor;
   const o = mesajlar.oyna;
-  const { user } = useAuth();
-  const tumModlar = useModlar();
+  const { user, loading } = useAuth();
   /** Zevk modları seçicide; Doğru Sıra kendi bölümünde. */
-  const modlar = tumModlar.filter(x => !x.yalnizcaDogru);
-  const dogruMod = tumModlar.find(x => x.yalnizcaDogru)!;
+  const modlar = useModlar().filter(x => !x.yalnizcaDogru);
   const [modId, setModId] = useState<ModId>('kor');
   const mod = modlar.find(x => x.id === modId) ?? modlar[0];
 
@@ -72,19 +70,28 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
       {/* Giriş yapmışa masaüstünde ana ekranla aynı sol ray. */}
       {user && <ListeRayi aktifSayfa="oyna" />}
       <div className="kor-sayfa oyna">
-        <header className="paylasim-bar">
-          <Link href="/" className="paylasim-marka" aria-label={t.anaSayfa}>
-            <Marka />
-          </Link>
-          {misafir && <DilSecici />}
-        </header>
+        {/* Giriş yapmışa başlık ana ekrandaki gibi (marka yerine profil); ziyaretçiye marka çubuğu. */}
+        {(misafir || (!user && !loading)) && (
+          <header className="paylasim-bar">
+            <Link href="/" className="paylasim-marka" aria-label={t.anaSayfa}>
+              <Marka />
+            </Link>
+            {misafir && <DilSecici />}
+          </header>
+        )}
         <main>
+          <header className="home-head">
+            <div>
+              <h1 className="home-title">{o.baslik}</h1>
+              <p className="home-ozet">{user || loading ? o.altUye : o.alt}</p>
+            </div>
+            {user && <Hesap user={user} className="home-hesap" />}
+          </header>
 
-          <h1 className="paylasim-baslik">{o.baslik}</h1>
-          <p className="kor-sayfa-alt">{o.alt}</p>
-
-          <h2 className="oyna-etiket">{o.bugun}</h2>
-          <BugunKartlari />
+          <section className="home-oyun" aria-labelledby="oyna-bugun">
+            <div className="home-oyun-bas"><h2 id="oyna-bugun">{o.bugun}</h2></div>
+            <BugunSeridi />
+          </section>
 
           {misafir && (
             <section className="oyna-misafir">
@@ -98,7 +105,6 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
 
           <section className="oyna-katalog" aria-labelledby="oyna-zevk">
             <h2 id="oyna-zevk" className="oyna-bolum-baslik">{o.zevkBaslik}</h2>
-            <p className="oyna-bolum-alt">{o.zevkAlt}</p>
             <div className="mod-secici" role="tablist" aria-label={o.modSecici}>
               {modlar.map(x => (
                 <button
@@ -109,7 +115,6 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
                   aria-selected={x.id === mod.id}
                   aria-controls="oyna-katalog"
                   className={`mod-sekme${x.id === mod.id ? ' is-secili' : ''}`}
-                  style={{ '--kor': x.renk } as React.CSSProperties}
                   onClick={() => sec(x.id)}
                 >
                   <span aria-hidden="true">{x.simge}</span>
@@ -117,34 +122,26 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
                 </button>
               ))}
             </div>
-            <div id="oyna-katalog" role="tabpanel" aria-labelledby={`mod-${mod.id}`}
-                 style={{ '--mod': mod.renk } as React.CSSProperties}>
-              <p className="oyna-mod-alt">{mod.alt}</p>
-              <ul className="katalog-izgara">
+            <div id="oyna-katalog" role="tabpanel" aria-labelledby={`mod-${mod.id}`}>
+              <p className="oyna-bolum-alt">{mod.alt}</p>
+              <ul className="raf">
                 {zevkListeleri.map(l => (
-                  <li key={l.slug} style={{ '--kor': l.renk } as React.CSSProperties}>
-                    <KatalogKarti href={`/oyna/${mod.id}/${l.slug}`} simge={l.simge} ad={l.ad}
-                                  alt={`${l.havuz.slice(0, 3).join(', ')}…`} />
-                  </li>
+                  <KatalogKarti key={l.slug} href={`/oyna/${mod.id}/${l.slug}`} simge={l.simge} renk={l.renk} ad={l.ad}
+                                alt={t.kayitAdet(l.havuz.length)} ornekler={l.havuz.slice(0, 3)} />
                 ))}
               </ul>
             </div>
           </section>
 
           {/* Doğru cevabı olan oyunlar: mod seçicisiz, Sayılar ve Doğru Sıra listeleri. */}
-          <section id="dogru-sira" className="oyna-katalog" aria-labelledby="oyna-dogru"
-                   style={{ '--mod': dogruMod.renk } as React.CSSProperties}>
+          <section id="dogru-sira" className="oyna-katalog" aria-labelledby="oyna-dogru">
             <h2 id="oyna-dogru" className="oyna-bolum-baslik">{o.dogruBaslik}</h2>
             <p className="oyna-bolum-alt">{o.dogruAlt}</p>
-            <ul className="katalog-izgara">
-              <li style={{ '--kor': SAYILAR_RENK } as React.CSSProperties}>
-                <KatalogKarti href="/oyna/sayilar" simge="🔢" ad={mesajlar.sayilar.ad} alt={o.sayilarKisa} />
-              </li>
+            <ul className="raf">
+              <KatalogKarti href="/oyna/sayilar" simge="🔢" renk={SAYILAR_RENK} ad={mesajlar.sayilar.ad} alt={o.sayilarKisa} />
               {dogruListeleri.map(l => (
-                <li key={l.slug} style={{ '--kor': l.renk } as React.CSSProperties}>
-                  <KatalogKarti href={`/oyna/dogru-sira/${l.slug}`} simge={l.simge} ad={l.ad}
-                                alt={l.dogru ? `${l.dogru.ust} → ${l.dogru.alt}` : ''} />
-                </li>
+                <KatalogKarti key={l.slug} href={`/oyna/dogru-sira/${l.slug}`} simge={l.simge} renk={l.renk} ad={l.ad}
+                              alt={l.dogru ? `${l.dogru.ust} → ${l.dogru.alt}` : ''} />
               ))}
             </ul>
           </section>
@@ -157,20 +154,31 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
   );
 }
 
+const OynaIkon = (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"
+       strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 6.5v11l8.5-5.5z" />
+  </svg>
+);
+
 /**
- * Katalogda bir liste. Telefonda tek sütunluk satır (renkli simge kutusu, ad ve altında
- * listeyi tanıtan bir satır: zevk listesinde ilk maddeler, Doğru Sıra'da yön), masaüstünde
- * ızgarada kart. Alt satır neye dokunulduğunu söylüyor; yalnızca ad ve emoji yetmiyordu.
+ * Katalogda bir liste, ana ekranın liste kartıyla aynı tasarımda (`.raf-kart`): solda listenin renginde
+ * simge, ad ve tanıtan satır (havuzun büyüklüğü ya da sıranın yönü), sağda oynat; zevk listelerinde altta
+ * üç örnek madde. Kartın tamamı tek bağlantı, oynat düğmesi süs.
  */
-function KatalogKarti({ href, simge, ad, alt }: { href: string; simge: string; ad: string; alt: string }) {
+function KatalogKarti({ href, simge, renk, ad, alt, ornekler }: {
+  href: string; simge: string; renk: string; ad: string; alt: string; ornekler?: string[];
+}) {
   return (
-    <Link href={href} className="katalog-kart">
-      <span className="katalog-simge" aria-hidden="true">{simge}</span>
-      <span className="katalog-metin">
-        <strong>{ad}</strong>
+    <li className="raf-kart" style={{ '--kor': renk } as React.CSSProperties}>
+      <span className="raf-simge" aria-hidden="true">{simge}</span>
+      <span className="raf-metin">
+        <strong><Link href={href} className="raf-ac">{ad}</Link></strong>
         {alt && <em>{alt}</em>}
       </span>
-    </Link>
+      <span className="raf-ekle is-sus" aria-hidden="true">{OynaIkon}</span>
+      {ornekler && <ul className="raf-ilk-uc is-ornek">{ornekler.map(x => <li key={x}>{x}</li>)}</ul>}
+    </li>
   );
 }
 
@@ -178,18 +186,17 @@ function KatalogKarti({ href, simge, ad, alt }: { href: string; simge: string; a
  * Giriş yapmış kullanıcının kör sıralatılabilecek listeleri: en az on kayıtlı olanlar.
  * Paylaşılan listede "Gönder" kör sıralama bağlantısını yolluyor; paylaşılmayanda
  * liste ayarlarına (paylaşım bölümü en üstte) götüren bir bağlantı. Liste Paylaş
- * menüsündeki "Kör sıralat"la aynı iş, keşfedilsin diye burada ve ana ekranda da: "liste
+ * menüsündeki "Kör sıralat"la aynı iş, keşfedilsin diye burada da: "liste
  * ekleyince ne olacak?" sorusunun cevabı, listenin arkadaşa oyun olması.
  */
-/** `bosGizle`: uygun liste yoksa hiç çizme (ana ekran; Oyna'da nasıl uygun olunacağını söylüyor). */
-export function KendiListelerin({ bosGizle }: { bosGizle?: boolean }) {
+function KendiListelerin() {
   const t = useMesajlar().kor;
   const { listeler, sayilar, loading } = useListeler();
   const [bildirim, setBildirim] = useState<string | null>(null);
   const [hepsi, setHepsi] = useState(false);
   // Paylaşılanlar önde (hemen gönderilebilir); oyunları aşağı itmesin diye ilk üçü açık.
   const uygunlar = listeler
-    .filter(l => korUygun(siralanan(sayilar[l.id])))
+    .filter(l => korUygun(korAdedi(sayilar[l.id])))
     .sort((a, b) => Number(!!b.paylasim_kodu) - Number(!!a.paylasim_kodu));
   const gorunen = hepsi ? uygunlar : uygunlar.slice(0, 3);
 
@@ -199,24 +206,21 @@ export function KendiListelerin({ bosGizle }: { bosGizle?: boolean }) {
     return () => clearTimeout(z);
   }, [bildirim]);
 
-  if (loading || (bosGizle && uygunlar.length === 0)) return null;
+  if (loading) return null;
   return (
     <section className="kor-kendi-bolum oyna-kendi">
-      <h2>{t.kendiListelerin}</h2>
-      <p>{uygunlar.length ? t.kendiAlt : t.kendiBos}</p>
+      <h2 className="oyna-bolum-baslik">{t.kendiListelerin}</h2>
+      <p className="oyna-bolum-alt">{uygunlar.length ? t.kendiAlt : t.kendiBos}</p>
       {uygunlar.length > 0 && (
-        <ul className="kor-kendi-listeler">
+        <ul className="raf">
           {gorunen.map(l => {
             const sampiyon = sayilar[l.id]?.ilkUc[0];
-            const foto = guvenliFoto(sampiyon?.fotograf_url);
             return (
-              <li key={l.id}>
-                {foto
-                  ? <img src={foto} alt="" className="kor-kendi-kapak" />
-                  : <span className="kor-kendi-kapak is-bos" aria-hidden="true">{brandInitials(l.ad)}</span>}
-                <span className="kor-kendi-ad">
+              <li key={l.id} className="raf-kart">
+                <Foto item={{ ad: sampiyon?.ad ?? l.ad, fotograf_url: guvenliFoto(sampiyon?.fotograf_url) }} className="raf-foto" />
+                <span className="raf-metin">
                   <strong>{l.ad}</strong>
-                  <em>{t.kayitAdet(siralanan(sayilar[l.id]))}</em>
+                  <em>{t.kayitAdet(korAdedi(sayilar[l.id]))}</em>
                 </span>
                 {l.paylasim_kodu ? (
                   <button

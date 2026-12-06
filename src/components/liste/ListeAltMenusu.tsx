@@ -25,8 +25,8 @@ export default function ListeAltMenusu({ bekleyenSekmesi, hazir, onEkle, onAyarl
         {ListelerIkon}
         <span>{m.menu.listelerim}</span>
       </Link>
-      <button type="button" className="mobil-menu-oge" onClick={onEkle} disabled={!hazir}>
-        {ArtiIkon}
+      <button type="button" className="mobil-menu-oge mobil-menu-ekle" onClick={onEkle} disabled={!hazir}>
+        <i>{ArtiIkon}</i>
         <span>{bekleyenSekmesi ? t.denenmemisEkle : t.kayitEkle}</span>
       </button>
       <button type="button" className="mobil-menu-oge" onClick={onAyarlar} disabled={!hazir}>

@@ -278,7 +278,7 @@ export default function ItemForm({
 
   return (
     // Esc ve zemine dokunma da handleClose'dan geçiyor: yüklenip kaydedilmeyen fotoğraf silinsin.
-    <Sheet onClose={handleClose}>
+    <Sheet onClose={handleClose} className="form-screen-form">
       <header className="form-screen-header">
         <button type="button" className="form-screen-back" onClick={handleClose} aria-label={m.genel.kapat}>
           {KapatIkon}

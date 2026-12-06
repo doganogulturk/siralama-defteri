@@ -124,7 +124,9 @@ function RowShell({
       </span>
 
       {/* Kategori sağ üst, rozetler sağ alt köşeye yapışık sekmeler (adın yerini yemesin).
+          Düzenleme ekranında sağda alt alta haplar (`.row-etiketler`; başka yerde `display: contents`).
           Kart görünümünde kategori fotoğrafın sağ üstünde, rozetler adın altında. */}
+      <span className="row-etiketler">
       {kat && (
         <span className="row-kat" style={{ '--kat': kat.renk } as React.CSSProperties}>
           <i aria-hidden="true" />{kat.ad}
@@ -133,6 +135,7 @@ function RowShell({
       {/* Rozet yoksa CSS sarmalayıcıyı gizliyor. */}
       <span className="row-tags is-kose">
         {tags.map(t => <span key={t} className="row-tag">{t}</span>)}
+      </span>
       </span>
     </div>
   );

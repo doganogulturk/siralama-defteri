@@ -1,4 +1,3 @@
-import { useSyncExternalStore } from 'react';
 import { sonGirisSaglayicisi } from './auth';
 import { simdikiDil } from './i18n';
 import { type GirisDurumu, type Olay, type OlayOzellikleri } from './olcum-olaylar';
@@ -98,7 +97,7 @@ function yaz(key: string, value: string | null, depo: 'local' | 'session' = 'loc
 const dinleyiciler = new Set<() => void>();
 let bellekteAcik = true;
 
-function olcumAcikMi(): boolean {
+export function olcumAcikMi(): boolean {
   const stored = oku(ACIK_KEY);
   return stored === null ? bellekteAcik : stored !== 'off';
 }
@@ -113,17 +112,12 @@ export function olcumuAc(acik: boolean) {
   dinleyiciler.forEach(dinleyici => dinleyici());
 }
 
-export function useOlcumAcik() {
-  return useSyncExternalStore(
-    dinleyici => {
-      dinleyiciler.add(dinleyici);
-      return () => {
-        dinleyiciler.delete(dinleyici);
-      };
-    },
-    olcumAcikMi,
-    () => true,
-  );
+/** Açık / Kapalı değişince haber verir (`hooks/useOlcumAcik.ts`). Bu modülü sunucu sayfaları da yüklüyor: React kancası yok. */
+export function olcumuDinle(dinleyici: () => void): () => void {
+  dinleyiciler.add(dinleyici);
+  return () => {
+    dinleyiciler.delete(dinleyici);
+  };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

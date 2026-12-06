@@ -14,8 +14,11 @@ import { hataMetni } from '@/lib/hata';
 const aboneler = new Set<() => void>();
 export const listeleriTazele = () => aboneler.forEach(f => f());
 
-/** Bir listenin sıralamaya girmiş kayıt sayısı — indekste gösterilen ve sıralayan ölçü. */
-export const siralanan = (s?: ListeSayisi): number => (s ? s.toplam - s.bekleyen : 0);
+/** Bir listenin sıralamaya girmiş kayıt sayısı (bekleyenler ve "Bir daha asla" hariç) — indekste gösterilen ve sıralayan ölçü. */
+export const siralanan = (s?: ListeSayisi): number => (s ? s.toplam - s.bekleyen - s.asla : 0);
+
+/** Kör Sıralama'ya girebilen kayıtlar: sıralama ve "Bir daha asla" (bkz. `lib/kor-liste.ts`). */
+export const korAdedi = (s?: ListeSayisi): number => (s ? s.toplam - s.bekleyen : 0);
 
 /**
  * Liste indeksi ve her listenin kayıt sayısı.

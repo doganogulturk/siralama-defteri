@@ -450,7 +450,8 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
           <ListeAraci
             sekme={sekme}
             onSekme={sekmeSec}
-            siralamaAdet={total}
+            siralamaAdet={ranked.length}
+            aslaAdet={aslaListesi.length}
             bekleyenAdet={istekListesi.length}
             arama={<AramaKutusu metin={filtre.metin} onChange={aramaDegistir} />}
             gorunum={isDesktop ? gorunum : undefined}

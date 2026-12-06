@@ -87,7 +87,29 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
-## 1.2 güncellemesi *(incelemede, 29 Kasım 2026)*
+## 1.3 güncellemesi
+
+Porselen tasarımı: bütün ekranlar aynı kartlarda. Açıklama, anahtar kelimeler, ekran görüntüleri ve App Privacy 1.2'deki gibi.
+
+**Bu sürümdeki yenilikler:**
+```
+• Yepyeni görünüm: listeler, formlar, ayarlar ve oyunlar aynı sade kartlarla.
+• Ana ekranda her listenin ilk üçü; artıya dokun, doğrudan o listeye ekle.
+• Günün oyunları listelerinin hemen üstünde.
+• Düzenleme ekranı daha okunaklı, uzun adlar sığıyor.
+• Küçük düzeltmeler.
+```
+
+**What's New:**
+```
+• A brand new look: lists, forms, settings and games share the same clean cards.
+• The top three of every list on the home screen; tap plus to add right to it.
+• Today's games sit just above your lists.
+• The edit screen is easier to read, and long names fit.
+• Small fixes.
+```
+
+## 1.2 güncellemesi *(yayında, 29 Kasım 2026)*
 
 Yeni defter tasarımı (liste görünümü, ekle/düello akışı, Defterim rafı, ortak "Ekle", "Son eklenen") ve anonim kullanım
 istatistikleri ([ölçüm](olcum.md)). Arkadaşlar bölümü bu sürümde yok (28 Kasım 2026 kararı). Ekran görüntüleri 1.1'inkiler kalıyor (sahibinin kararı, 29 Kasım 2026); eski liste ekranını gösteriyorlar, sonraki bir sürümde yenilenebilir.

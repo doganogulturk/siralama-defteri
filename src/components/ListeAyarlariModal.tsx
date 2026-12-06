@@ -278,16 +278,6 @@ export default function ListeAyarlariModal({
               <div className="alan-satirlar">
                 {alanlar.map(alan => (
                   <div className="alan-satir" key={alan.anahtar}>
-                    <select
-                      className="alan-tip"
-                      value={alan.tip}
-                      onChange={(e) => alanTipiKaydet(alan, e.target.value as AlanTipi)}
-                      disabled={busy}
-                      aria-label={t.alanTipiEtiketi(alan.etiket)}
-                    >
-                      <option value="bool">{t.evetHayir}</option>
-                      <option value="metin">{t.metin}</option>
-                    </select>
                     <input
                       className="alan-ad"
                       defaultValue={alan.etiket}
@@ -305,6 +295,16 @@ export default function ListeAyarlariModal({
                     >
                       {KaldirIkon}
                     </button>
+                    <select
+                      className="alan-tip"
+                      value={alan.tip}
+                      onChange={(e) => alanTipiKaydet(alan, e.target.value as AlanTipi)}
+                      disabled={busy}
+                      aria-label={t.alanTipiEtiketi(alan.etiket)}
+                    >
+                      <option value="bool">{t.evetHayir}</option>
+                      <option value="metin">{t.metin}</option>
+                    </select>
                     <select
                       className="alan-kat"
                       value={alan.kategori_id ?? ''}

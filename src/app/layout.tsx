@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import Analitik from "@/components/Analitik";
 import Olcum from "@/components/Olcum";
@@ -18,17 +18,9 @@ import { istekDili } from "@/lib/i18n/sunucu";
  * Google'a istek atmıyor, yazı yüklenirken sayfa kaymıyor. latin-ext Türkçe
  * harfler (ğ, ş, ı, İ) için şart.
  */
-const geist = Geist({
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-geist",
-});
-
-/** Başlıklar ve sıra numaraları — yalnızca iri boyutlarda. */
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-manrope",
 });
 
 /**
@@ -61,8 +53,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f7f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#100e0c" },
+    { media: "(prefers-color-scheme: light)", color: "#e7eaef" },
+    { media: "(prefers-color-scheme: dark)", color: "#111316" },
   ],
 };
 
@@ -84,7 +76,7 @@ export default async function RootLayout({
     // bu yüzden sunucununkinden farklı olabiliyor, kök etikette hidrasyon uyarısı kapalı (yalnızca bu etiket).
     <html
       lang={dil}
-      className={`${geist.variable} ${instrumentSerif.variable}`}
+      className={manrope.variable}
       data-tema={temaOzniteligi(tema)}
       suppressHydrationWarning
     >

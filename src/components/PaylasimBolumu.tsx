@@ -124,7 +124,7 @@ export default function PaylasimBolumu({ liste, busy, kodKaydet }: PaylasimBolum
               </>
             )}
           </p>
-          <div className="paylas-islemler">
+          <div className="paylas-islemler is-yonetim">
             <button type="button" className="btn-quiet" onClick={yenile} disabled={busy}>
               {t.baglantiyiYenile}
             </button>

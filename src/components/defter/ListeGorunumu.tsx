@@ -1,9 +1,8 @@
 'use client';
-/* eslint-disable @next/next/no-img-element */
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Item, brandInitials } from '@/types/item';
+import { Item } from '@/types/item';
 import { useListStore } from '@/hooks/useListStore';
 import { listeleriTazele } from '@/hooks/useListeler';
 import { useBildirim } from '@/hooks/useBildirim';
@@ -23,6 +22,7 @@ import { PaylasIkon } from '../liste/Ikonlar';
 import Sheet from '../Sheet';
 import ListeRayi from '../ListeRayi';
 import EkleAkisi from './EkleAkisi';
+import Foto from './Foto';
 
 const Ikon = ({ d }: { d: string }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -37,7 +37,7 @@ const KALEM = 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4';
 
 /**
  * Listenin görünümü (`/liste?s=`; Kasım 2026'da prototipten geldi): sıralamanın kendisi içerik. Üstte
- * serif ad ve tek satırlık sayı, ilk üç fotoğraflı podyum, gerisi numaralı satırlar; Bekleyenler katlı,
+ * iri ad ve tek satırlık sayı, ilk üç fotoğraflı podyum, gerisi numaralı satırlar; Bekleyenler katlı,
  * "Bir daha asla" açık. Kategori, arama, paylaşım, ayarlar ve düzenleme başlıktaki ikonların arkasında.
  * Ekleme yüzen düğmeden tam ekran akışa (`EkleAkisi`). Sürükleyerek sıralama, Tier, seçim ve toplu
  * işlemler düzenleme ekranında (`/liste/duzenle`, kalem ikonu). Masaüstünde sol ray.
@@ -130,15 +130,11 @@ export default function ListeGorunumu({ slug }: { slug: string }) {
     else setAyarlarAcik(true);
   };
 
-  const foto = (item: Item, sinif: string) => item.fotograf_url
-    ? <img src={item.fotograf_url} alt="" className={sinif} loading="lazy" />
-    : <span className={`${sinif} pt-bas-harf`} aria-hidden="true">{brandInitials(item.ad)}</span>;
-
   const satir = (item: Item, sira: number | null, ek?: React.ReactNode) => (
     <li key={item.id} className="pt-satir">
       <button type="button" className="pt-satir-ana" onClick={() => setForm({ item, mode: item.denendi ? 'siralama' : 'istek' })}>
         {sira !== null && <span className="pt-sira">{sira}</span>}
-        {foto(item, 'pt-kucuk-foto')}
+        <Foto item={item} className="pt-kucuk-foto" />
         <span className="pt-satir-ad">{item.ad}{item.alt_ad && <small> {item.alt_ad}</small>}</span>
       </button>
       {ek}
@@ -189,8 +185,10 @@ export default function ListeGorunumu({ slug }: { slug: string }) {
                 {podyum.map(({ kayit, sira }) => (
                   <li key={kayit.id} className="pt-podyum-yer" data-sira={sira}>
                     <button type="button" onClick={() => setForm({ item: kayit, mode: 'siralama' })}>
-                      {foto(kayit, 'pt-podyum-foto')}
-                      <span className="pt-podyum-sira">{sira}</span>
+                      <span className="pt-podyum-basamak">
+                        <Foto item={kayit} className="pt-podyum-foto" />
+                        <span className="pt-podyum-sira">{sira}</span>
+                      </span>
                       <span className="pt-podyum-ad">{kayit.ad}</span>
                     </button>
                   </li>

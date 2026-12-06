@@ -2,11 +2,9 @@
 
 Yeni bir çalışmaya buradan başla: önce **Durum**, sonra **Sıradaki adım**. Altındaki gruplar: video ve tier list, bekleyen temizlik, yayına çıkış için panellerde (Vercel, Supabase, Google Cloud) yapılacaklar, mobil uygulamaya (App Store / Play Store) geçiş ve sıradaki özellikler. Gruplar kendi içinde öncelik sırasında.
 
-## Durum (28 Kasım 2026)
+## Durum (8 Aralık 2026)
 
-Web sürümü canlıda: <https://siralama-defteri.vercel.app> (Vercel, `main`). App Store'da **1.1 yayında** (16 Kasım 2026), **1.2 incelemede** (29 Kasım 2026'da gönderildi; onaylanınca kendiliğinden yayınlanacak); Play'de yok. 1.2 yayınlanınca `defter-sadelestirme` dalı `main`'e alınmalı ki web de yeni tasarıma ve ölçüme geçsin.
-
-Yeni tasarım ve defter sadeleştirmesi (26–27 Kasım 2026, aşağıda "dalda" diye işaretli satırlar) `defter-sadelestirme` dalında: üç commit, **push edilmedi, `main`'e alınmadı**. Canlı web ve App Store'daki 1.1 eski tasarımla çalışıyor; uygulamaya 1.2 ile girmesi düşünülüyor.
+Web sürümü canlıda: <https://siralama-defteri.vercel.app> (Vercel, `main`; hâlâ eski tasarımla). App Store'da **1.2 yayında** (29 Kasım 2026); **1.3** (Porselen tasarımı) `defter-sadelestirme` dalından hazırlanıyor, dal GitHub'da. Play'de yok. Dal `main`'e alınınca web de yeni tasarıma ve ölçüme geçecek (sahibin kararı bekleniyor).
 
 Son yapılanlar:
 
@@ -54,6 +52,8 @@ Son yapılanlar:
 Canlıda denenmedi (gerçek hesap istiyor, sahibin yapması gerekiyor): İngilizce arayüzde giriş yapılmış ekranlar, İngilizce paylaşım bağlantısının (`?l=en`) WhatsApp önizlemesi, ikinci bir Google hesabıyla hesap silme.
 
 ## Sıradaki adım
+
+**Porselen tasarımı** *(7 Aralık 2026, `defter-sadelestirme` dalı; 1.3 ile çıkıyor)*: sahibi prototipi beğendi, tasarım uygulamaya geçiyor. Yapılanlar: renkler, gölgeler ve yazı (Manrope) bütün ekranlarda; liste görünümü, ekle / "Hangisi?" akışı, ana ekran rafı, yüzen alt menü. Kayıt sürerken ekle akışı kapatılınca fotoğrafın silinmesi düzeldi. Web derlemesi düzeldi (`useOlcumAcik` kancası `lib/olcum.ts`'ten `hooks/`'a). Sahte verilerle telefonda açık ve koyu, masaüstünde açık temada denendi. Sonra sahibinin isteğiyle ana ekran Hedef'e yaklaştı: serin gri zemin (bütün ekranlarda), ayrık liste kartları, solda yalnızca şampiyon, sağda listeye ekleyen artı, altta ince satırda ilk üç, yeni başlık ve hap alt menü; gerçek listelerle tarayıcıda denendi. Ana ekranın sayıları "Bir daha asla"ları sayıyordu, düzeldi. "Son eklenen" kartı ve ana ekrandaki "Listelerini kör sıralat" kaldırıldı (ikincisi Oyna'da ve listenin Paylaş menüsünde duruyor). Günün oyunları listelerin üstünde ince şerit oldu, Oyunlar şeridi ana ekrandan çıktı. Oyna, liste görünümü, düzenleme ekranı, liste ayarları, madde formu, yeni liste penceresi ve oyun ekranları da aynı başlık ve kartlara geçti; düzenlemedeki "Sıralamam" sayısı da artık "Bir daha asla"ları saymıyor. Kalanlar: (1) gerçek telefonda deneme; (2) kamera ekranı ve "kendi listeni kör sıralat" oyunu denenmedi; (3) masaüstü koyu tema; (4) mağaza görüntüleri (hâlâ 1.1'inkiler).
 
 **Yeni tasarımın kalanı** *(sıradaki, sahibi beğendi; 26 Kasım 2026)*: liste görünümü ve ana ekran rafı yapıldı. Kalanlar sırayla: ~~(1) düzenleme ekranını yeni dile çevirmek~~ (yapıldı); ~~(2) alt menüde ortak "Ekle"~~ (yapıldı: Listelerim · Ekle · Oyna); ~~(3) ana ekranda "Son eklenen" kartı~~ (yapıldı); (4) "Arkadaşlar" bölümü (kıyaslamalar, sana gelen kör sıralamalar) — Oyna onun içine mi girecek, sahibin kararı; (5) gerçek telefonda (TestFlight) deneme — dal 1.2 olarak yüklenecek (Xcode'da `MARKETING_VERSION` hâlâ 1.1). Arkadaşlar bölümü 1.2'ye girmiyor (sahibinin kararı, 28 Kasım 2026); 1.2 yeni tasarım ve kullanım istatistikleriyle çıkacak.
 

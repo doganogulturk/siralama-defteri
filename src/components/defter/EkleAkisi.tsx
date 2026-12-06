@@ -1,8 +1,8 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
 
-import React, { useRef, useState } from 'react';
-import { Item, Kategori, brandInitials } from '@/types/item';
+import React, { useEffect, useRef, useState } from 'react';
+import { Item, Kategori } from '@/types/item';
 import { deleteFotograf, uploadFotograf } from '@/lib/items';
 import {
   hangisiBaslat, hangisiCevapla, hangisiGeriAl, hangisiKalanEnFazla, hangisiSiradaki, hangisiSonuc,
@@ -16,6 +16,10 @@ import { messages } from '@/lib/i18n';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
 import { maddeDurumu, type YerOzellikleri } from '@/lib/olcum-olaylar';
 import Sheet from '../Sheet';
+import Foto from './Foto';
+
+/** Seçilen kart parlayıp öteki geri çekilirken geçen süre; sonra sıradaki soru. */
+const SECIM_MS = 400;
 
 type Adim = 'kimlik' | 'duello' | 'sonuc';
 
@@ -64,11 +68,17 @@ export default function EkleAkisi({
   const [anlik, setAnlik] = useState<Item[]>(siralama);
   const [durum, setDurum] = useState(() => hangisiBaslat(siralama.length));
   const [elle, setElle] = useState(false);
+  /** Az önce dokunulan kart: kısa bir an parlıyor. */
+  const [secim, setSecim] = useState<'yeni' | 'rakip' | null>(null);
+  const zamanlayici = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (zamanlayici.current) clearTimeout(zamanlayici.current); }, []);
   const [sonuc, setSonuc] = useState<Sonuc | null>(null);
 
   /** Yüklenip kaydedilmeyen fotoğraf kapanışta siliniyor. */
   const kaydedilenFoto = useRef<string | null>(null);
   const kapat = () => {
+    // Kayıt sürerken kapanırsa fotoğraf silinir, madde fotoğrafsız kalırdı.
+    if (kaydediliyor) return;
     if (foto && foto !== kaydedilenFoto.current) void deleteFotograf(foto);
     onKapat();
   };
@@ -139,12 +149,16 @@ export default function EkleAkisi({
   };
 
   const cevapla = (yeniDahaIyi: boolean) => {
-    if (!taslak || kaydediliyor || hangisiSiradaki(durum) === null) return;
+    if (!taslak || kaydediliyor || secim || hangisiSiradaki(durum) === null) return;
     titret('dokunus');
-    const sonraki = hangisiCevapla(durum, yeniDahaIyi);
-    setDurum(sonraki);
-    const konum = hangisiSonuc(sonraki);
-    if (konum !== null) void kaydet(taslak, konum, anlik, { soru: sonraki.gecmis.length, elle: false });
+    setSecim(yeniDahaIyi ? 'yeni' : 'rakip');
+    zamanlayici.current = setTimeout(() => {
+      const sonraki = hangisiCevapla(durum, yeniDahaIyi);
+      setSecim(null);
+      setDurum(sonraki);
+      const konum = hangisiSonuc(sonraki);
+      if (konum !== null) void kaydet(taslak, konum, anlik, { soru: sonraki.gecmis.length, elle: false });
+    }, SECIM_MS);
   };
 
   const birDaha = () => {
@@ -164,11 +178,10 @@ export default function EkleAkisi({
       className={`pt-duello-kart${yeniMi ? ' is-yeni' : ''}`}
       onClick={() => cevapla(yeniMi)}
       disabled={kaydediliyor}
+      data-durum={secim ? ((secim === 'yeni') === yeniMi ? 'secildi' : 'geride') : undefined}
       key={yeniMi ? 'yeni' : `r-${orta}`}
     >
-      {k.fotograf_url
-        ? <img src={k.fotograf_url} alt="" className="pt-duello-foto" />
-        : <span className="pt-duello-foto pt-bas-harf" aria-hidden="true">{brandInitials(k.ad)}</span>}
+      <Foto item={k} className="pt-duello-foto" />
       <span className="pt-duello-etiket">{yeniMi ? p.yeni : `${(sira ?? 0) + 1}.`}</span>
       <span className="pt-duello-ad">{k.ad}{k.alt_ad && <small> {k.alt_ad}</small>}</span>
     </button>
@@ -259,19 +272,20 @@ export default function EkleAkisi({
           <h2 className="pt-akis-soru">{p.hangisi}</h2>
           <p className="pt-akis-ipucu">{kaydediliyor ? p.kaydediliyor : p.dokun}</p>
           <div className="pt-duello-ikili">
+            {/* Son cevaptan sonra rakip kalmıyor; kayıt bitene kadar yeni madde tek başına. */}
             {kart(taslak, true)}
             {rakip && kart(rakip, false, orta ?? 0)}
           </div>
           {elle ? (
             <div className="pt-elle">
-              <button type="button" className="btn-quiet" onClick={() => void kaydet(taslak, 0, anlik, { soru: durum.gecmis.length, elle: true })} disabled={kaydediliyor}>{p.enUste}</button>
-              <button type="button" className="btn-quiet" onClick={() => void kaydet(taslak, anlik.length, anlik, { soru: durum.gecmis.length, elle: true })} disabled={kaydediliyor}>{p.enAlta}</button>
+              <button type="button" className="btn-quiet" onClick={() => void kaydet(taslak, 0, anlik, { soru: durum.gecmis.length, elle: true })} disabled={kaydediliyor || !!secim}>{p.enUste}</button>
+              <button type="button" className="btn-quiet" onClick={() => void kaydet(taslak, anlik.length, anlik, { soru: durum.gecmis.length, elle: true })} disabled={kaydediliyor || !!secim}>{p.enAlta}</button>
             </div>
           ) : null}
           <div className="pt-duello-alt">
             {/* İlk soruda geri alınacak cevap yok: yer tutucu, "Kendim yerleştireyim" sağda kalsın. */}
             {durum.gecmis.length > 0
-              ? <button type="button" className="acilir" onClick={() => setDurum(hangisiGeriAl)} disabled={kaydediliyor}>{p.oncekiSoru}</button>
+              ? <button type="button" className="acilir" onClick={() => setDurum(hangisiGeriAl)} disabled={kaydediliyor || !!secim}>{p.oncekiSoru}</button>
               : <span />}
             {!elle && <button type="button" className="acilir" onClick={() => setElle(true)}>{p.kendim}</button>}
           </div>
@@ -296,13 +310,13 @@ export default function EkleAkisi({
         const { ust, alt } = komsular(yeniSiralama, sonuc.konum);
         return (
           <div className="pt-sonuc">
-            {sonuc.item.fotograf_url
-              ? <img src={sonuc.item.fotograf_url} alt="" className="pt-sonuc-foto" />
-              : <span className="pt-sonuc-foto pt-bas-harf" aria-hidden="true">{brandInitials(sonuc.item.ad)}</span>}
-            <p className="pt-sonuc-sira">{sonuc.konum + 1}.</p>
-            {sonuc.konum === 0 && sonuc.onceki.length > 0 && <p className="pt-sonuc-sampiyon">{p.sampiyon}</p>}
-            <p className="pt-sonuc-ad">{sonuc.item.ad}</p>
-            <p className="pt-akis-ipucu">{p.girdi(listeAdi, sonuc.konum + 1)}</p>
+            <div className={`pt-sonuc-kart${sonuc.konum === 0 && sonuc.onceki.length > 0 ? ' is-sampiyon' : ''}`}>
+              <Foto item={sonuc.item} className="pt-sonuc-foto" />
+              <p className="pt-sonuc-sira">{sonuc.konum + 1}.</p>
+              {sonuc.konum === 0 && sonuc.onceki.length > 0 && <p className="pt-sonuc-sampiyon">{p.sampiyon}</p>}
+              <p className="pt-sonuc-ad">{sonuc.item.ad}</p>
+              <p className="pt-akis-ipucu">{p.girdi(listeAdi, sonuc.konum + 1)}</p>
+            </div>
             {(ust || alt) && (
               <ul className="pt-komsular">
                 {ust && <li><b>{sonuc.konum}.</b> {ust.ad}</li>}

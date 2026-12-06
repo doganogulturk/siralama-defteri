@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { olcumuAc, useOlcumAcik } from '@/lib/olcum';
+import { useOlcumAcik } from '@/hooks/useOlcumAcik';
+import { olcumuAc } from '@/lib/olcum';
 import { useMesajlar } from '@/lib/i18n/DilBaglami';
 
 /**

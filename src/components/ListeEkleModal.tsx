@@ -125,7 +125,7 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
   };
 
   return (
-    <Sheet onClose={onClose} className="form-screen-short">
+    <Sheet onClose={onClose} className="form-screen-short form-screen-form">
       <header className="form-screen-header">
         <button type="button" className="form-screen-back" onClick={onClose} aria-label={m.genel.kapat}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"

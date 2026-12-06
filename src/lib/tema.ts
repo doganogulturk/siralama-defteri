@@ -18,7 +18,7 @@ export const TEMA_DEPO = 'siralama-defteri:tema';
 export const TEMA_CEREZ = 'sd-tema';
 
 /** Tarayıcı çubuğunun rengi (layout.tsx → viewport.themeColor ile aynı): sayfa zemini. */
-export const TEMA_RENGI = { acik: '#f8f7f4', koyu: '#100e0c' } as const;
+export const TEMA_RENGI = { acik: '#e7eaef', koyu: '#111316' } as const;
 
 export const temaMi = (t: unknown): t is Tema => t === 'sistem' || t === 'acik' || t === 'koyu';
 

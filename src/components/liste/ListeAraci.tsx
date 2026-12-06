@@ -14,12 +14,14 @@ export type Sekme = 'siralama' | 'sirada';
  * sekmede kayıt varken.
  */
 export default function ListeAraci({
-  sekme, onSekme, siralamaAdet, bekleyenAdet, arama,
+  sekme, onSekme, siralamaAdet, aslaAdet, bekleyenAdet, arama,
   gorunum, onGorunum, kademeGorunumu, onKademeGorunumu, secimAcik, onSecim,
 }: {
   sekme: Sekme;
   onSekme: (s: Sekme) => void;
   siralamaAdet: number;
+  /** "Bir daha asla"dakiler: sekmenin sayısına girmiyor, ama araçlar (Seç, görünüm) onlar için de var. */
+  aslaAdet: number;
   bekleyenAdet: number;
   /** Masaüstündeki arama kutusu (kategoriler orada rayın ağacında). */
   arama: React.ReactNode;
@@ -33,7 +35,7 @@ export default function ListeAraci({
   onSecim: () => void;
 }) {
   const t = messages().liste;
-  const acikAdet = sekme === 'sirada' ? bekleyenAdet : siralamaAdet;
+  const acikAdet = sekme === 'sirada' ? bekleyenAdet : siralamaAdet + aslaAdet;
 
   const sekmeDugmesi = (s: Sekme, etiket: string) => (
     <button

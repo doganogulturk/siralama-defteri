@@ -26,8 +26,8 @@ export function IskeletKartlar({ adet = 4 }: { adet?: number }) {
   return (
     <div className="raf iskelet" role="status" aria-label={messages().genel.yukleniyor}>
       {Array.from({ length: adet }, (_, i) => (
-        <div className="raf-satir iskelet-raf" key={i} style={{ '--i': i } as React.CSSProperties}>
-          <span className="iskelet-blok iskelet-podyum" />
+        <div className="raf-kart iskelet-raf" key={i} style={{ '--i': i } as React.CSSProperties}>
+          <span className="iskelet-blok iskelet-sampiyon" />
           <span className="iskelet-metin">
             <span className="iskelet-blok" />
             <span className="iskelet-blok is-kisa" />

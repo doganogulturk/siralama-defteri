@@ -14,6 +14,26 @@ export interface Surum {
  */
 export const SURUMLER: Surum[] = [
   {
+    surum: '1.3',
+    tarih: { tr: 'Aralık 2026', en: 'December 2026' },
+    maddeler: {
+      tr: [
+        'Yepyeni görünüm: listeler, formlar, ayarlar ve oyunlar aynı sade kartlarla.',
+        'Ana ekranda her listenin ilk üçü; artıya dokunup doğrudan o listeye ekle.',
+        'Günün oyunları listelerinin hemen üstünde.',
+        'Düzenleme ekranında uzun adlar etiketlerle çakışmıyor.',
+        'Sayılar artık "Bir daha asla"dakileri saymıyor; küçük düzeltmeler.',
+      ],
+      en: [
+        'A brand new look: lists, forms, settings and games share the same clean cards.',
+        'The top three of every list on the home screen; tap plus to add right to it.',
+        "Today's games sit just above your lists.",
+        'Long names no longer overlap labels on the edit screen.',
+        'Counts no longer include "Never again" items; small fixes.',
+      ],
+    },
+  },
+  {
     surum: '1.2',
     tarih: { tr: 'Aralık 2026', en: 'December 2026' },
     maddeler: {

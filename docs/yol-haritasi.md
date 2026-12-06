@@ -4,7 +4,7 @@ Yeni bir çalışmaya buradan başla: önce **Durum**, sonra **Sıradaki adım**
 
 ## Durum (7 Aralık 2026)
 
-Web sürümü canlıda: <https://siralama-defteri.vercel.app> (Vercel, `main`; hâlâ eski tasarımla). App Store'da **1.2 yayında** (29 Kasım 2026); **1.3** (Porselen tasarımı) TestFlight'ta ve incelemede (7 Aralık 2026; onaylanınca kendiliğinden yayınlanacak). Kodu `defter-sadelestirme` dalında, dal GitHub'da. Play'de yok. Dal `main`'e alınınca web de yeni tasarıma ve ölçüme geçecek (sahibin kararı bekleniyor).
+Web sürümü canlıda: <https://siralama-defteri.vercel.app> (Vercel, `main`; 7 Aralık 2026'dan beri yeni tasarımla). App Store'da **1.2 yayında** (29 Kasım 2026); **1.3** (Porselen tasarımı) TestFlight'ta ve incelemede (7 Aralık 2026; onaylanınca kendiliğinden yayınlanacak). `defter-sadelestirme` dalı `main`'e alındı. Play'de yok.
 
 Son yapılanlar:
 

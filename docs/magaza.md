@@ -87,7 +87,7 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
-## 1.4 güncellemesi *(hazırlanıyor, 14 Aralık 2026)*
+## 1.4 güncellemesi *(14 Aralık 2026'da incelemeye gönderildi)*
 
 Hazır listeler, liste içinden kör sıralatma, dikey kamera, yeni simgeler ve sakin düğmeler. Ekran görüntüleri yenilendi: Hedef'in mağaza görsellerinin dilinde (başlıklı, çerçeveli; `scripts/magaza/`), Türkçe ve İngilizce, yalnızca iPhone (iPad görselleri eski tasarımda kaldı, sahibinin kararı).
 

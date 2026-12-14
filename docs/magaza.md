@@ -87,7 +87,31 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
-## 1.3 güncellemesi *(incelemede, 7 Aralık 2026)*
+## 1.4 güncellemesi *(hazırlanıyor, 14 Aralık 2026)*
+
+Hazır listeler, liste içinden kör sıralatma, dikey kamera, yeni simgeler ve sakin düğmeler. Ekran görüntüleri yenilendi: Hedef'in mağaza görsellerinin dilinde (başlıklı, çerçeveli; `scripts/magaza/`), Türkçe ve İngilizce, yalnızca iPhone (iPad görselleri eski tasarımda kaldı, sahibinin kararı).
+
+Görseller nasıl üretildi: iPhone 18 Pro simülatöründe (6,3", 1206×2622) durum çubuğu 9:41'e sabitlenerek (`xcrun simctl status_bar … override --time 9:41 --batteryState discharging --batteryLevel 100`) sahibinin hesabıyla çekildi; profil fotoğrafı çekim derlemesinde gizlendi (avatar baş harf). İngilizce ekranlar için hesaba geçici dört liste eklendi (Movies, Cities I've Visited, Coffee, Desserts; fotoğrafsız). Ham ekranlar `build/magaza/ham/<dil>/`, slaytlar `python3 scripts/magaza/ciz.py` ile `build/magaza/slayt/<dil>/` (başlıklar `scripts/magaza/metinler.py`; Chrome ve Pillow ister). Sıra: ana ekran, liste podyumu, "Hangisi daha iyi?", Oyna, Kör Sıralama, Tier, Doğru Sıra.
+
+**Bu sürümdeki yenilikler:**
+```
+• Yeni başlayanlara hazır listeler: içeceklerden filmlere 21 liste, bir dokunuşla kur.
+• Listeni arkadaşına kör sıralatmak tek dokunuş: liste içinden "Paylaş" → "Kör sıralat".
+• Kamerayla oyna: görüntü artık dikey ve daha geniş açılı.
+• Yeni simgeler; listelerin ilk üçten sonrası tek kartta, daha sakin düğmeler.
+• Küçük düzeltmeler.
+```
+
+**What's New:**
+```
+• Ready-made lists for newcomers: 21 lists from drinks to movies, one tap to start.
+• Let a friend rank your list blind in one tap: "Share" → "Blind-rank challenge" right from the list.
+• Play with the camera: the picture is now upright and wider.
+• New icons; everything after the top three in one card, calmer buttons.
+• Small fixes.
+```
+
+## 1.3 güncellemesi *(yayında, Aralık 2026)*
 
 Porselen tasarımı: bütün ekranlar aynı kartlarda. Açıklama, anahtar kelimeler, ekran görüntüleri ve App Privacy 1.2'deki gibi. 1.3 (1) derlemesi 7 Aralık 2026'da TestFlight'a yüklendi ve incelemeye gönderildi; onaylanınca kendiliğinden yayınlanacak. İnceleme notunun sonuna 1.3'ün yalnızca görsel yenileme olduğu eklendi.
 
@@ -254,7 +278,7 @@ Ekran kaydı 1.0'ınki: hesap silme adımı artık "Hesabım" penceresi değil P
 | Gizlilik politikası | https://siralama-defteri.vercel.app/gizlilik |
 | Destek adresi | https://siralama-defteri.vercel.app/hesap-silme (iletişim ve hesap silme bilgisi) |
 | Telif | 2026 Doğan Oğultürk |
-| Ekran görüntüleri | `build/magaza/iphone-6.3` (6,3", 1206×2622; App Store Connect bu boyutu istedi, 6,9" çekimlerden küçültüldü) ve `build/magaza/iphone` (6,9", 1320×2868) ve `build/magaza/ipad` (13", 2064×2752); sıra: tanıtım, liste, liste kademelerde, Oyna, Kör Sıralama, Tier, Doğru Sıra. `build/` depoda değil; yeniden üretmek için iPhone 18 Pro Max ve iPad Pro 13" simülatörleri, durum çubuğu `xcrun simctl status_bar … override --time 9:41`. |
+| Ekran görüntüleri | 1.4'ten beri başlıklı slaytlar: `build/magaza/slayt/tr` ve `build/magaza/slayt/en` (6,3", 1206×2622), `python3 scripts/magaza/ciz.py` ile; nasıl çekildiği 1.4 güncellemesinde. iPad için hâlâ eski `build/magaza/ipad` (13", 2064×2752). `build/` depoda değil. |
 
 **Gizlilik etiketi (App Privacy):** izleme (tracking) yok. Toplanan veriler kullanıcının kimliğine bağlı, yalnızca uygulamanın çalışması için (App Functionality):
 - İletişim bilgisi: ad, e-posta adresi (Google / Apple girişinden)

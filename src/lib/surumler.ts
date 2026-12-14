@@ -14,6 +14,26 @@ export interface Surum {
  */
 export const SURUMLER: Surum[] = [
   {
+    surum: '1.4',
+    tarih: { tr: 'Aralık 2026', en: 'December 2026' },
+    maddeler: {
+      tr: [
+        'Yeni başlayanlara hazır listeler: içeceklerden filmlere 21 liste, bir dokunuşla kur.',
+        'Listeni arkadaşına kör sıralatmak tek dokunuş: liste içinden "Paylaş" → "Kör sıralat".',
+        'Kamerayla oyna: görüntü artık dikey ve daha geniş açılı.',
+        'Yeni simgeler; listelerin ilk üçten sonrası tek kartta, daha sakin düğmeler.',
+        'Küçük düzeltmeler.',
+      ],
+      en: [
+        'Ready-made lists for newcomers: 21 lists from drinks to movies, one tap to start.',
+        'Let a friend rank your list blind in one tap: "Share" → "Blind-rank challenge" right from the list.',
+        'Play with the camera: the picture is now upright and wider.',
+        'New icons; everything after the top three in one card, calmer buttons.',
+        'Small fixes.',
+      ],
+    },
+  },
+  {
     surum: '1.3',
     tarih: { tr: 'Aralık 2026', en: 'December 2026' },
     maddeler: {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Item } from '@/types/item';
 import {
-  VARSAYILAN_KADEMELER as K, diziyiCoz, kademeDegistir, kademeGruplari, kademeSil, kademeSirasi,
+  VARSAYILAN_KADEMELER as K, diziyiCoz, kademeBolumleri, kademeDegistir, kademeGruplari, kademeSil, kademeSirasi,
   kademeGorselYerlesimi, kademeTonu, kademeyeGoreSirala, komsudanKademe, siralamadanDagit, yeniKademe,
 } from './kademe';
 import { bolumDegistir, denendiYap, siraliSiralama, siralamayaSok } from './siralama';
@@ -85,6 +85,18 @@ describe('diziyiCoz (sürükle-bırak)', () => {
     const sonuc = diziyiCoz([a, b, 'asla', c], null);
     expect(goster(sonuc)).toEqual(['a:s', 'b:a', 'c:a']);
     expect(sonuc.map(i => i.asla)).toEqual([false, false, true]);
+  });
+});
+
+describe('kademeBolumleri (liste görünümü)', () => {
+  it('podyumun altındakileri kademe kademe böler, boş kademeyi atlar, sırayı taşır', () => {
+    const [, b, c, d, e] = ornek();
+    // Podyum a, b, c'yi aldı; kalan d (C) ve e (kademesiz). S, A ve B'de bölüm açılmamalı.
+    const bolumler = kademeBolumleri([{ kayit: d, sira: 4 }, { kayit: e, sira: 5 }], K);
+    expect(bolumler.map(x => x.kademe?.anahtar ?? null)).toEqual(['c', null]);
+    expect(bolumler.map(x => x.yerler.map(y => `${y.kayit.id}${y.sira}`))).toEqual([['d4'], ['e5']]);
+    expect(kademeBolumleri([{ kayit: b, sira: 2 }, { kayit: c, sira: 3 }], K)).toHaveLength(1);
+    expect(kademeBolumleri([], K)).toEqual([]);
   });
 });
 

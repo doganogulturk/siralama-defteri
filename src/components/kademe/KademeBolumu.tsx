@@ -23,7 +23,7 @@ const yaz = (items: Item[]) =>
   updateItemsSira(items.map(i => ({ id: i.id, sira: i.sira ?? 0, kademe: i.kademe ?? null })));
 
 /**
- * Liste ayarlarındaki "Kademeler" bölümü. Kapalıyken tek düğme: açınca varsayılan
+ * Liste ayarlarındaki "Tier list" bölümü. Kapalıyken tek düğme: açınca varsayılan
  * kademeler (S–D) ve sıralama onlara sırayla dağıtılıyor. Açıkken her kademenin adı
  * yerinde değişiyor; ekleme, kaldırma (kayıtlar komşu kademeye), yeniden dağıtma ve
  * kapatma (kayıtların kademeleri siliniyor, sıra kalıyor).

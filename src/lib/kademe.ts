@@ -60,6 +60,21 @@ export function kademeGruplari<T extends Pick<Item, 'kademe'>>(sirali: T[], kade
 }
 
 /**
+ * Liste görünümünde podyumun altındaki maddeleri (`podyumaAyir` → `kalan`) kademe kademe
+ * bölümlere ayırır: her bölüm ekranda ayrı bir gruplu kart. Boş kademe bölüm açmıyor (ilk
+ * üçü podyumda kalan bir kademe de); sıra numaraları olduğu gibi taşınıyor.
+ */
+export function kademeBolumleri<T extends Pick<Item, 'kademe'>>(
+  yerler: { kayit: T; sira: number }[],
+  kademeler: Kademe[],
+): { kademe: Kademe | null; yerler: { kayit: T; sira: number }[] }[] {
+  const gruplar = kademeGruplari(yerler.map(y => ({ y, kademe: y.kayit.kademe })), kademeler);
+  return gruplar
+    .filter(g => g.items.length > 0)
+    .map(g => ({ kademe: g.kademe, yerler: g.items.map(x => x.y) }));
+}
+
+/**
  * Sıralamayı kademelere sırasıyla, olabildiğince eşit parçalara böler: kademeler ilk
  * açıldığında ve "Sıralamana göre dağıt"ta. Sıra değişmiyor, yalnızca kademeler.
  */

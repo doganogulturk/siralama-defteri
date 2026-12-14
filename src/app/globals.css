@@ -4937,13 +4937,19 @@ button.tier-madde:hover { box-shadow: 0 0 0 1px var(--faint); }
 .pt-sonuc .acilir { align-self: center; }
 
 @media (min-width: 1024px) {
-  .pt-sayfa { width: 100%; max-width: 720px; padding-top: 32px; }
+  /* Masaüstünde `.app` ekran yüksekliğinde ve taşanı gizliyor: liste sütunu kendisi kayıyor. Kaydırıcı
+     sütunun tamamı (fare kenarlarda da çalışsın), içerik yan dolguyla ortada en fazla 688px. */
+  .pt-sayfa {
+    width: 100%; max-width: none; height: 100%; min-height: 0; overflow-y: auto; scrollbar-width: thin;
+    padding-top: 32px; padding-inline: max(24px, calc((100% - 688px) / 2));
+  }
   .pt-ekle { right: 48px; }
   .form-screen.pt-akis { width: 520px; height: min(820px, 92dvh); border-radius: var(--r-xl); }
 }
 
 /* PORSELEN LİSTE */
-/* Ana ekranın dilinde: podyum (2-1-3) bir kartta, gerisi her madde ayrı kart; "Bir daha asla" düz ve soluk. */
+/* Ana ekranın dilinde: podyum (2-1-3) bir kartta, gerisi tek gruplu kartta (iOS Ayarlar gibi: satırlar
+   arasında fotoğrafın sağından başlayan ince çizgi; tier list açıksa kademe başına bir kart); "Bir daha asla" düz ve soluk. */
 .pt-foto { display: grid; flex-shrink: 0; place-items: center; overflow: hidden; background: var(--foto-zemin); color: #667085; }
 .pt-foto img { width: 100%; height: 100%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
 .pt-foto b { font-weight: 800; letter-spacing: -0.02em; }
@@ -4959,12 +4965,18 @@ button.tier-madde:hover { box-shadow: 0 0 0 1px var(--faint); }
 .pt-podyum-yer[data-sira="1"] .pt-podyum-sira { bottom: -18px; width: 40px; height: 40px; margin-left: -20px; background: var(--parlak); box-shadow: var(--parlak-golge); color: #fff; font-size: 1.2rem; }
 /* Ad iki satırlık yer tutuyor: basamakların alt kenarı aynı hizada kalsın. */
 .pt-podyum-ad { display: -webkit-box; height: 2.5em; margin-top: 24px; overflow: hidden; font-size: 0.86rem; font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.pt-satirlar { display: grid; gap: 8px; list-style: none; }
+.pt-satirlar { display: grid; overflow: hidden; border-radius: 24px; background: var(--kart); box-shadow: var(--hair), var(--shadow-sm); list-style: none; }
 .pt-satirlar:empty { display: none; }
-.pt-satirlar.is-asla .pt-satir { background: color-mix(in oklab, var(--surface) 45%, transparent); box-shadow: none; }
-.pt-satir { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 13px; border-radius: 22px; background: var(--kart); box-shadow: var(--hair), var(--shadow-sm); transition: scale var(--t) var(--ease); }
-.pt-satir:has(.pt-satir-ana:active) { scale: 0.985; }
-.pt-satir-ana:focus-visible { border-radius: 18px; }
+.pt-satirlar.is-asla { background: color-mix(in oklab, var(--surface) 45%, transparent); box-shadow: 0 0 0 1px var(--line); }
+/* Çizgi yazıyla hizalı: numaralı satırda numara + fotoğraf, bekleyende yalnızca fotoğraf kadar içeriden. */
+.pt-satir { --ayrac: 75px; position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 13px; transition: background-color var(--t) var(--ease); }
+.pt-satir:has(.pt-sira) { --ayrac: 115px; }
+.pt-satir + .pt-satir::before { content: ""; position: absolute; top: 0; right: 0; left: var(--ayrac); height: 1px; background: var(--line); }
+.pt-satir:has(.pt-satir-ana:active) { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+.pt-satir-ana:focus-visible { border-radius: 14px; outline-offset: -2px; }
+.pt-bolum + .pt-bolum { margin-top: 14px; }
+.pt-podyum + .pt-bolum:has(.pt-bolum-baslik) { margin-top: 18px; }
+.pt-bolum-baslik { display: flex; align-items: center; gap: 8px; padding: 0 4px 8px; font-size: 0.9rem; font-weight: 700; color: var(--soft); }
 .pt-sayfa .pt-satir-ana { padding: 10px 0; }
 .pt-satir-ad, .pt-sirala { font-weight: 700; }
 .pt-sayfa .pt-satir-ad { font-size: 1.03rem; letter-spacing: -0.015em; }

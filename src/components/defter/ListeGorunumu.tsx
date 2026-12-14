@@ -8,6 +8,7 @@ import { listeleriTazele } from '@/hooks/useListeler';
 import { useBildirim } from '@/hooks/useBildirim';
 import { bosFiltre, filtreBos, filtreUygula, kategoriSayilari, bayrakSayilari } from '@/lib/filtre';
 import { podyumaAyir } from '@/lib/podyum';
+import { kademeBolumleri, kademeliMi } from '@/lib/kademe';
 import { ziyaretiKaydet } from '@/lib/son-acilan';
 import { duzenleAdresi } from '@/lib/site';
 import { hataMetni } from '@/lib/hata';
@@ -23,6 +24,7 @@ import Sheet from '../Sheet';
 import ListeRayi from '../ListeRayi';
 import EkleAkisi from './EkleAkisi';
 import Foto from './Foto';
+import { KademeRozet } from '../kademe/KademeParcalari';
 
 const Ikon = ({ d }: { d: string }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -37,7 +39,8 @@ const KALEM = 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4';
 
 /**
  * Listenin görünümü (`/liste?s=`; Kasım 2026'da prototipten geldi): sıralamanın kendisi içerik. Üstte
- * iri ad ve tek satırlık sayı, ilk üç fotoğraflı podyum, gerisi numaralı satırlar; Bekleyenler katlı,
+ * iri ad ve tek satırlık sayı, ilk üç fotoğraflı podyum, gerisi tek gruplu kartta numaralı satırlar
+ * (tier list açıksa kademe başına bir kart); Bekleyenler katlı,
  * "Bir daha asla" açık. Kategori, arama, paylaşım, ayarlar ve düzenleme başlıktaki ikonların arkasında.
  * Ekleme yüzen düğmeden tam ekran akışa (`EkleAkisi`). Sürükleyerek sıralama, Tier, seçim ve toplu
  * işlemler düzenleme ekranında (`/liste/duzenle`, kalem ikonu). Masaüstünde sol ray.
@@ -93,6 +96,12 @@ export default function ListeGorunumu({ slug }: { slug: string }) {
   const siraNo = useMemo(() => new Map(siralama.map((i, n) => [i.id, n + 1])), [siralama]);
   const gorunen = useMemo(() => filtreUygula(siralama, filtre), [siralama, filtre]);
   const { podyum, kalan } = useMemo(() => podyumaAyir(siralama), [siralama]);
+  const kademeler = liste?.kademeler;
+  /** Tier list açıksa podyumun altı kademe başına bir kart; değilse tek bölüm, başlıksız. */
+  const bolumler = useMemo(
+    () => kademeliMi(kademeler) ? kademeBolumleri(kalan, kademeler) : [{ kademe: null, yerler: kalan }],
+    [kalan, kademeler],
+  );
   const gorunenAsla = useMemo(() => filtreUygula(asla, filtre), [asla, filtre]);
   const gorunenBekleyen = useMemo(() => filtreUygula(bekleyen, filtre), [bekleyen, filtre]);
 
@@ -195,7 +204,17 @@ export default function ListeGorunumu({ slug }: { slug: string }) {
                 ))}
               </ol>
             )}
-            <ol className="pt-satirlar">{kalan.map(({ kayit, sira }) => satir(kayit, sira))}</ol>
+            {bolumler.map(({ kademe, yerler }) => (
+              <section key={kademe?.anahtar ?? '-'} className="pt-bolum">
+                {kademeliMi(kademeler) && (
+                  <h2 className="pt-bolum-baslik">
+                    <KademeRozet kademe={kademe} kademeler={kademeler} boyut="kucuk" />
+                    {!kademe && <span>{m.kademe.kademesiz}</span>}
+                  </h2>
+                )}
+                <ol className="pt-satirlar" start={yerler[0]?.sira}>{yerler.map(({ kayit, sira }) => satir(kayit, sira))}</ol>
+              </section>
+            ))}
           </>
         )}
 

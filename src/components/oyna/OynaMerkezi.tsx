@@ -158,13 +158,13 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
 }
 
 const OynaIkon = (
-  <Simge ad="oynat" boyut={20} />
+  <Simge ad="oynat" boyut={16} />
 );
 
 /**
  * Katalogda bir liste, ana ekranın liste kartıyla aynı tasarımda (`.raf-kart`): solda listenin renginde
  * simge, ad ve tanıtan satır (havuzun büyüklüğü ya da sıranın yönü), sağda oynat; zevk listelerinde altta
- * üç örnek madde. Kartın tamamı tek bağlantı, oynat düğmesi süs.
+ * üç örnek madde. Kartın tamamı tek bağlantı; sağdaki oynat yalnızca gösterge (`.raf-oynat`).
  */
 function KatalogKarti({ href, simge, renk, ad, alt, ornekler }: {
   href: string; simge: string; renk: string; ad: string; alt: string; ornekler?: string[];
@@ -176,7 +176,7 @@ function KatalogKarti({ href, simge, renk, ad, alt, ornekler }: {
         <strong><Link href={href} className="raf-ac">{ad}</Link></strong>
         {alt && <em>{alt}</em>}
       </span>
-      <span className="raf-ekle is-sus" aria-hidden="true">{OynaIkon}</span>
+      <span className="raf-oynat" aria-hidden="true">{OynaIkon}</span>
       {ornekler && <ul className="raf-ilk-uc is-ornek">{ornekler.map(x => <li key={x}>{x}</li>)}</ul>}
     </li>
   );

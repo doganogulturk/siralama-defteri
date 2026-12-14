@@ -78,6 +78,18 @@ export const OYUN = {
   patates: c('M7 5.5c3-2 9-1.5 11 2.5s1 9-3 11-10 1.5-11.5-2.5S4 7.5 7 5.5z', 'M9.5 9.5h.01M14 8.5h.01M11.5 14h.01M15.5 13h.01'),
   cikolata: c('M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM6 9h12M6 15h12M12 3v18'),
   dondurma: c('M8 10.5l4 10.5 4-10.5', 'M7 10.5a5 5 0 0 1 10 0z'),
+  madenSuyu: c('M10 2.5h4M10.5 2.5v3L8 8.5V20a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 16 20V8.5l-2.5-3v-3', daire(11, 16.5, 1.1), daire(13.3, 12.8, 0.8)),
+  gazoz: c('M10 2.5h4M10.5 2.5v4.5c-1.6 1-2.5 2.6-2.5 4.5V20a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 16 20v-8.5c0-1.9-.9-3.5-2.5-4.5V2.5M8 14h8'),
+  kahveBardagi: c('M6.5 6.5h11l-1.3 14a1.5 1.5 0 0 1-1.5 1.5H9.3a1.5 1.5 0 0 1-1.5-1.5zM5.5 6.5h13M7.5 6.5l1-3h7l1 3M7.3 11.5h9.4'),
+  biskuvi: c(daire(12, 12, 8.5), 'M9 9h.01M14.5 8.5h.01M12 12.5h.01M8.5 15h.01M15.5 14.5h.01'),
+  gofret: c('M5 6h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M4 14h16M9.3 6v12M14.7 6v12'),
+  burger: c('M4 10.5a8 6 0 0 1 16 0zM3.5 14h17M4.5 17.5h15a1.5 1.5 0 0 1-1.5 2.5H6a1.5 1.5 0 0 1-1.5-2.5z', 'M9 7.5h.01M12.5 6.5h.01M15 8h.01'),
+  pizza: c('M12 21.5L3 6.5a15 15 0 0 1 18 0z', 'M4.7 9.3a12 12 0 0 1 14.6 0', daire(10.5, 12, 1.2), daire(13.6, 15.5, 1)),
+  peynir: c('M3 17.5V11L17 5l4 6v6.5zM3 11h18', daire(8, 14.5, 1.2), daire(15, 14.2, 1.5)),
+  film: c('M4 9.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19zM4 9.5l-.6-3.3 15.3-2.7.6 3.3zM8.4 5.4l2.3 3.1M13.3 4.5l2.3 3.1'),
+  dizi: c('M5 6.5h14A2 2 0 0 1 21 8.5v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM8.5 2.5l3.5 4 3.5-4'),
+  kitap: c('M12 6.5c-2-1.6-4.7-2-8-2v13.5c3.3 0 6 .4 8 2 2-1.6 4.7-2 8-2V4.5c-3.3 0-6 .4-8 2zM12 6.5v13.5'),
+  restoran: c('M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1.2-3.5 3.7-3.5 7 0 1.7.9 3 3.5 3'),
   // Yerler, doğa, tarih, bilim
   kisiler: c(daire(9, 8, 3.3), 'M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6', 'M15.5 4.9a3.3 3.3 0 0 1 0 6.2M17.5 14.3c2 .8 3.5 2.9 3.5 5.7'),
   sehir: c('M3 21h18M5 21V9h5v12M10 21V4h6v17M16 21v-9h3v9'),
@@ -97,7 +109,8 @@ export type OyunSimgeAdi = keyof typeof OYUN;
 const EMOJI: Record<string, OyunSimgeAdi> = {
   '🙈': 'kor', '🏆': 'tier', '🎲': 'korTier', '🎯': 'dogruSira', '✅': 'dogruSira', '👥': 'kisiler', '🔢': 'sayilar', '🧮': 'islemler',
   '🍲': 'corba', '🍢': 'kebap', '🍮': 'tatli', '🍳': 'kahvalti', '🥙': 'sokak', '🍉': 'meyve',
-  '🫖': 'cay', '☕': 'kahve', '🥤': 'bardak', '🥛': 'sut', '🥔': 'patates', '🍫': 'cikolata', '🍦': 'dondurma',
+  '🫖': 'cay', '🫧': 'madenSuyu', '🧃': 'gazoz', '🧋': 'kahveBardagi', '🍪': 'biskuvi', '🧇': 'gofret',
+  '🍔': 'burger', '🍕': 'pizza', '🧀': 'peynir', '🎬': 'film', '📺': 'dizi', '📚': 'kitap', '🍽': 'restoran', '☕': 'kahve', '🥤': 'bardak', '🥛': 'sut', '🥔': 'patates', '🍫': 'cikolata', '🍦': 'dondurma',
   '🏙': 'sehir', '⚽': 'top', '🌅': 'gundogumu', '🌍': 'dunya', '🗺': 'harita', '🏔': 'dag',
   '👑': 'tac', '📜': 'parsomen', '⚗': 'deney', '🪐': 'gezegen',
 };

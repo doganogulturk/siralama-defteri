@@ -59,7 +59,18 @@ Defter odaklı sadeleştirmenin ilk adımı (Kasım 2026). Kural: **ilk liste ve
 
 ## Hazır şablonlar
 
-Yeni liste formunun en üstünde (`lib/sablonlar.ts`): Kola, Ayran, Türk Kahvesi, Cips, Çikolata, Dondurma, Döner. Şablon formu dolduruyor (ad, kategoriler, toplu metin); her şey kaydetmeden önce değiştirilebiliyor. Şablondaki kayıtlar "Denenmemiş"e düşüyor ve liste o sekmeyle açılıyor (`?sekme=denenmemis`).
+`lib/sablonlar.ts`; Aralık 2026'dan beri dört grupta 21 şablon:
+
+- **İçecekler:** Kola, Ayran, Türk Kahvesi, Maden Suyu, Gazoz, Çay, Kahve Zincirleri.
+- **Atıştırmalıklar:** Cips, Çikolata, Dondurma, Bisküvi, Gofret.
+- **Yemekler:** Döner, Burger Zincirleri, Pizza Zincirleri, Peynir.
+- **Fikirler:** Filmler, Diziler, Kitaplar, Restoranlar, Gezdiğim Şehirler. Bunlarda herkesin ortak maddesi yok: yalnızca ad (Diziler ve Gezdiğim Şehirler'de iki kategori). Uygulamanın yiyecekten ibaret olmadığını gösteriyorlar.
+
+Ölçüt: türü denemiş herkesin aşağı yukarı aynı seçenekleri tanıdığı listeler (markalar, çeşitler). Alkol bilerek yok. Marka listeleri Türkiye pazarına göre; yılda bir gözden geçirilmeli (kapanan zincir, değişen ürün).
+
+**Nerede:** (1) Hiç listesi olmayan kullanıcının ana ekranında **Hazır listeler** (`components/defter/HazirListeler.tsx`; Hedef'in boş Bugün ekranından): "İlk listeni kur" başlığı, gruplar hepsi açık, her kartta grubun renginde çizgi simge, ad, ilk üç madde (`sablonOrnekleri`: tekrarlanan markada çeşitle, "Çaykur Rize Turist · Çaykur Tiryaki"; maddesizse kategoriler ya da "Boş liste"), soluk artı; en altta kesik çizgili "Kendin oluştur". Karta dokununca yeni liste penceresi o şablonla dolu açılıyor (`ilkSablon`), "Kendin oluştur" boş. İlk liste kurulunca ana ekran rafa dönüyor. Genişte iki sütun. (2) Yeni liste penceresinin en üstünde hap olarak; fikir şablonları orada yok (pencere kalabalıklaşmasın), ana ekrandan seçilen fikir şablonu seçili hap olarak görünüyor.
+
+Şablon formu dolduruyor (ad, kategoriler, toplu metin); her şey kaydetmeden önce değiştirilebiliyor. Şablondaki kayıtlar "Denenmemiş"e düşüyor ve liste o sekmeyle açılıyor (`?sekme=denenmemis`). Testler iki dilin aynı şablonları aynı madde sayısıyla taşıdığını, her şablonun çizgi simgesi olduğunu ve metinlerin toplu giriş sınırlarına uyduğunu denetliyor.
 
 ## Ana ekrana ekleme (PWA)
 

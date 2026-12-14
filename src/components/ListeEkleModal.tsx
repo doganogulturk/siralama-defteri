@@ -18,6 +18,9 @@ import { listeAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
 import { OyunSimgesi, Simge } from '@/components/Simge';
 
+/** Şablonun kategorisi ya da maddesi varsa ek alanlar açık doğuyor (görünsün, düzeltilebilsin). */
+const sablonDolu = (s: Sablon | null) => !!s && (s.kategoriler.length > 0 || s.metin.trim() !== '');
+
 const trAnahtar = (s: string) => s.trim().toLocaleLowerCase(dilEtiketi());
 
 /**
@@ -39,28 +42,31 @@ interface ListeEkleModalProps {
   onClose: () => void;
   /** Liste oluşturulduktan sonra çağrılır — açan sayfa listesini tazeleyebilsin. */
   onCreated?: () => void;
+  /** Form bu şablonla dolu açılır (boş ana ekrandaki hazır listeler). Yalnızca ilk çizimde okunur:
+   *  açan sayfa şablon değişince `key` ile formu yeniden kuruyor. */
+  ilkSablon?: Sablon | null;
 }
 
 /**
  * Yeni liste formu. Hem ana ekrandan hem sol raydan açıldığı için bileşen;
  * slug çakışmasını önlemek için mevcut slug'ları kaydetme anında okuyor.
  */
-export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkleModalProps) {
+export default function ListeEkleModal({ isOpen, onClose, onCreated, ilkSablon = null }: ListeEkleModalProps) {
   const router = useRouter();
   /** Telefonda ad alanına odaklanmak klavyeyi açıp şablonları ve formu örtüyordu. */
   const isDesktop = useIsDesktop();
-  const [ad, setAd] = useState('');
+  const [ad, setAd] = useState(ilkSablon?.ad ?? '');
   const [kaydediliyor, setKaydediliyor] = useState(false);
   /** Kategoriler ve toplu giriş bilerek kapalı doğuyor: liste açmak yalnızca bir ad istesin.
    *  Şablon seçilince açılıyor; şablonun kategorileri ve kayıtları orada görünüp düzeltilebiliyor. */
-  const [gelismisAcik, setGelismisAcik] = useState(false);
-  const [toplu, setToplu] = useState('');
+  const [gelismisAcik, setGelismisAcik] = useState(() => sablonDolu(ilkSablon));
+  const [toplu, setToplu] = useState(ilkSablon?.metin ?? '');
   const bloklar = useMemo(() => topluAyristir(toplu), [toplu]);
   /** Liste oluşurken açılacak kategoriler — sırası kategori sırası ve renk sırası. */
-  const [kategoriAdlari, setKategoriAdlari] = useState<string[]>([]);
+  const [kategoriAdlari, setKategoriAdlari] = useState<string[]>(ilkSablon?.kategoriler ?? []);
   const [kategoriGiris, setKategoriGiris] = useState('');
   /** Şablondan doldurulduysa kayıtlar "Denenmemiş"e düşer (`lib/sablonlar.ts`). */
-  const [sablon, setSablon] = useState<string | null>(null);
+  const [sablon, setSablon] = useState<string | null>(ilkSablon?.kimlik ?? null);
 
   if (!isOpen) return null;
   const m = messages();
@@ -71,8 +77,8 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
     setKategoriAdlari(s.kategoriler);
     setKategoriGiris('');
     setToplu(s.metin);
-    setGelismisAcik(true);
-    setSablon(s.ad);
+    setGelismisAcik(sablonDolu(s));
+    setSablon(s.kimlik);
   };
 
   const topluAdet = topluKayitSayisi(bloklar);
@@ -139,12 +145,13 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
         <div className="field">
           <span className="field-label">{t.sablonla}</span>
           <div className="sablonlar">
-            {sablonlar().map(s => (
+            {/* Fikir şablonları yalnızca ad: pencerede hap kalabalığı yapmasın, ana ekranda duruyorlar. */}
+            {sablonlar().filter(s => s.grup !== 'fikir' || s.kimlik === sablon).map(s => (
               <button
-                key={s.ad}
+                key={s.kimlik}
                 type="button"
-                className={`sablon-hap${sablon === s.ad ? ' is-on' : ''}`}
-                aria-pressed={sablon === s.ad}
+                className={`sablon-hap${sablon === s.kimlik ? ' is-on' : ''}`}
+                aria-pressed={sablon === s.kimlik}
                 onClick={() => sablonSec(s)}
               >
                 <OyunSimgesi simge={s.simge} boyut={16} /> {s.ad}

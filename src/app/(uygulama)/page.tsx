@@ -2,12 +2,14 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Hesap from '@/components/Hesap';
-import { BosSahne } from '@/components/Sahne';
+import HazirListeler from '@/components/defter/HazirListeler';
+import type { Sablon } from '@/lib/sablonlar';
 import { IskeletKartlar } from '@/components/Iskelet';
 import Link from 'next/link';
 import { useListeler, siralanan } from '@/hooks/useListeler';
 import ListeEkleModal from '@/components/ListeEkleModal';
-import MobilMenu, { ArtiIkon } from '@/components/MobilMenu';
+import MobilMenu from '@/components/MobilMenu';
+import { Simge } from '@/components/Simge';
 import Foto from '@/components/defter/Foto';
 import { useAuth } from '@/hooks/useAuth';
 import { messages } from '@/lib/i18n';
@@ -22,6 +24,12 @@ export default function ListelerPage() {
   const { user } = useAuth();
 
   const [formAcik, setFormAcik] = useState(false);
+  /** Hazır listeden açılınca form o şablonla dolu doğuyor; her açılışta yeni sayaç formu sıfırlıyor. */
+  const [form, setForm] = useState<{ sablon: Sablon | null; no: number }>({ sablon: null, no: 0 });
+  const formuAc = (sablon: Sablon | null) => {
+    setForm(f => ({ sablon, no: f.no + 1 }));
+    setFormAcik(true);
+  };
   /** Son açılan listeler üstte (`lib/son-acilan.ts`). Depo yalnızca tarayıcıda: ilk çizimde boş,
    *  efektte okunuyor ki sunucu ve istemci aynı şeyi çizsin. */
   const [ziyaretler, setZiyaretler] = useState<Ziyaretler>({});
@@ -75,14 +83,7 @@ export default function ListelerPage() {
         {loading ? (
           <IskeletKartlar />
         ) : listeler.length === 0 ? (
-          <div className="state-empty">
-            <BosSahne tur="listeler" />
-            <p className="state-empty-title">{a.bosBaslik}</p>
-            <p>{a.bosMetin}</p>
-            <button type="button" className="btn-primary" onClick={() => setFormAcik(true)}>
-              {a.ilkListe}
-            </button>
-          </div>
+          <HazirListeler onSec={formuAc} />
         ) : (
           // Defterim rafı: her liste ayrı bir kart; solda şampiyon, sağda o listeye ekleyen artı. Son açılan üstte.
           <ul className="raf">
@@ -99,7 +100,7 @@ export default function ListelerPage() {
                     <em>{sampiyon ? m.defter.altBaslik(adet, bekleyenAdet) : a.siralamaYok}</em>
                   </span>
                   <Link href={`${listeAdresi(l.slug)}&ekle=1`} className="raf-ekle" aria-label={m.defter.ekle(l.ad)}>
-                    {ArtiIkon}
+                    <Simge ad="arti" boyut={16} />
                   </Link>
                   {ilkUc.length > 0 && (
                     <ol className="raf-ilk-uc">
@@ -117,6 +118,8 @@ export default function ListelerPage() {
       <MobilMenu aktif="listeler" />
 
       <ListeEkleModal
+        key={form.no}
+        ilkSablon={form.sablon}
         isOpen={formAcik}
         onClose={() => setFormAcik(false)}
         onCreated={load}

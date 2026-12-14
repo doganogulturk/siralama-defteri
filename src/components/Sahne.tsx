@@ -23,17 +23,10 @@ export const SahneSatiri = ({ no, ad, foto, className = '' }: {
 );
 
 /** Boş durum kartlarının üstündeki sahne: ne olacağını metinden önce gösteriyor. */
-export function BosSahne({ tur }: { tur: 'listeler' | 'siralama' | 'denenmemis' }) {
+export function BosSahne({ tur }: { tur: 'siralama' | 'denenmemis' }) {
   const t = messages().sahne;
   return (
     <div className="oz-sahne" aria-hidden="true">
-      {tur === 'listeler' && (
-        <span className="oz-listeler">
-          {t.listeler.map(ad => (
-            <span className="oz-liste is-taslak" key={ad}><em>{ad}</em></span>
-          ))}
-        </span>
-      )}
       {tur === 'siralama' && (
         <>
           <SahneSatiri no="1" ad={t.ilkKayit} foto="#c5501f" className="is-kalkik" />

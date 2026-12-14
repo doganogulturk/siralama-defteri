@@ -387,7 +387,7 @@ a { color: var(--accent-ink); }
 .rail { display: none; }
 .pane { display: none; }
 
-.list { padding: 0 16px 128px; }
+.list { padding: 0 20px 128px; }
 
 /* Sıralama ekranının üst çubuğu: solda geri, sağda paylaş ve ayarlar, ortada ad. */
 .mobile-brand {
@@ -996,20 +996,50 @@ a { color: var(--accent-ink); }
 .raf-ac::after { content: ""; position: absolute; inset: 0; border-radius: 26px; }
 .raf-ac:focus-visible { outline: none; }
 .raf-ac:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Kartın sağındaki ekle düğmesi: sakin, küçük, soluk (Aralık 2026; eskiden 48 px parlak turuncu). Dokunma
+   alanı görünenden büyük (::before), parmak kaçırmasın. */
 .raf-ekle {
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  width: 34px;
+  height: 34px;
+  margin-right: 2px;
   border-radius: 50%;
-  background: var(--parlak);
-  box-shadow: var(--parlak-golge);
-  color: #fff;
-  transition: scale var(--t) var(--ease);
+  background: var(--tint);
+  color: var(--soft);
+  transition: scale var(--t) var(--ease), background-color var(--t) var(--ease), color var(--t) var(--ease);
 }
+.raf-ekle::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+@media (hover: hover) { .raf-ekle:hover { background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent-ink); } }
+/* Oyna kataloğunda oynat: aynı boy, listenin renginde ince çerçeveli açık ton. Kart üstüne gelince (ya da
+   basılınca) dolu renge geçiyor, üçgen hafifçe ileri kayıyor; sürekli oynayan bir hareket yok. */
+.raf-oynat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--kor) 10%, var(--kart));
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--kor) 30%, transparent);
+  color: color-mix(in oklab, var(--kor) 85%, var(--ink));
+  pointer-events: none;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease), scale var(--t) var(--ease);
+}
+.raf-oynat svg { translate: 1px 0; transition: translate 0.3s var(--ease); }
+.raf-kart:has(.raf-ac:active) .raf-oynat { scale: 0.9; }
+.raf-kart:has(.raf-ac:active) .raf-oynat,
+.raf-kart:has(.raf-ac:focus-visible) .raf-oynat { background: var(--kor); box-shadow: none; color: #fff; }
+@media (hover: hover) {
+  .raf-kart:hover .raf-oynat { background: var(--kor); box-shadow: none; color: #fff; }
+  .raf-kart:hover .raf-oynat svg { translate: 3px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .raf-oynat, .raf-oynat svg { transition: none; } }
 /* Kartın altında ince satır: "1. x • 2. y • 3. z". Sığmazsa önce üçüncü kısalıyor. */
 .raf-ilk-uc { display: flex; flex: 0 0 100%; min-width: 0; padding: 9px 4px 0; border-top: 1px solid var(--line); list-style: none; font-size: 0.8rem; line-height: 1.35; color: var(--soft); }
 .raf-ilk-uc li { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1023,6 +1053,36 @@ a { color: var(--accent-ink); }
 .raf-metin { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
 .raf-metin strong { overflow: hidden; font-family: var(--baslik); letter-spacing: -0.03em; font-size: 1.13rem; font-weight: 800; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
 .raf-metin em { font-style: normal; font-size: 0.82rem; color: var(--mute); }
+
+/* Hazır listeler: hiç listesi olmayan kullanıcının ana ekranı (components/defter/HazirListeler.tsx).
+   Hedef'in boş Bugün ekranı: grup başlıkları, kısa kartlar (renkli simge kutusu, ad, örnekler, soluk artı),
+   altta kesik çizgili "Kendin oluştur". Genişte iki sütun. */
+.hazir { display: flex; flex-direction: column; gap: 22px; margin-top: 6px; container-type: inline-size; }
+.hazir-bas { padding: 0 4px; }
+.hazir-bas h2 { font-family: var(--baslik); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.hazir-bas p { margin-top: 6px; max-width: 36em; font-size: 0.92rem; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.hazir-grup { display: flex; flex-direction: column; gap: 9px; }
+.hazir-grup h3 { padding: 0 6px; font-size: 0.95rem; font-weight: 700; color: var(--soft); }
+.hazir-kartlar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; list-style: none; }
+.hazir-kartlar > li { min-width: 0; }
+@container (min-width: 640px) { .hazir-kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hazir-kart {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; padding: 11px 13px 11px 11px;
+  border-radius: 22px; background: var(--kart); box-shadow: var(--hair), var(--shadow-sm); text-align: left;
+  transition: scale var(--t) var(--ease);
+}
+.hazir-kart:active { scale: 0.98; }
+.hazir-kart:focus-visible { outline-offset: 2px; }
+.hazir-simge {
+  display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; border-radius: 15px;
+  background: color-mix(in oklab, var(--kor) 13%, var(--surface)); color: color-mix(in oklab, var(--kor) 85%, var(--ink));
+}
+.hazir-metin { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.hazir-metin strong { overflow: hidden; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; text-overflow: ellipsis; white-space: nowrap; }
+.hazir-metin em { overflow: hidden; font-size: 0.8rem; font-style: normal; color: var(--mute); text-overflow: ellipsis; white-space: nowrap; }
+.hazir-arti { display: grid; flex-shrink: 0; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tint); color: var(--mute); }
+.hazir-kart.is-kendin { background: transparent; box-shadow: none; outline: 1.5px dashed var(--faint); outline-offset: -1.5px; }
+.hazir-kart.is-kendin .hazir-simge { background: var(--tint); color: var(--ink); }
 
 /* ═══════════════════════════════════════════════════════
    DURUMLAR
@@ -1060,10 +1120,8 @@ a { color: var(--accent-ink); }
    Taslak parçalar kesik çizgili: "burası senin dolduracağın yer". */
 .state-empty .oz-sahne,
 .wish-empty .oz-sahne { width: 100%; max-width: 400px; margin-bottom: 8px; text-align: left; }
-.oz-row.is-taslak,
-.oz-liste.is-taslak { background: none; box-shadow: none; outline: 1.5px dashed var(--faint); outline-offset: -1.5px; color: var(--mute); }
+.oz-row.is-taslak { background: none; box-shadow: none; outline: 1.5px dashed var(--faint); outline-offset: -1.5px; color: var(--mute); }
 .oz-foto.is-taslak { background: var(--tint); }
-.oz-liste.is-taslak em { color: var(--mute); }
 
 .alert {
   display: flex;
@@ -2310,29 +2368,6 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .oz-row.is-asla i { color: var(--accent); }
 .oz-row.is-asla .oz-foto { filter: grayscale(0.7); }
 
-.oz-listeler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.oz-liste {
-  position: relative;
-  height: 84px;
-  padding: 9px 10px;
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--hair), var(--shadow-sm);
-  overflow: hidden;
-}
-.oz-liste b {
-  position: absolute;
-  right: 8px;
-  bottom: -6px;
-  font-family: var(--baslik); letter-spacing: -0.03em;
-  font-size: 2.86rem;
-  font-weight: 800;
-  color: var(--accent);
-  opacity: 0.85;
-  line-height: 1;
-}
-.oz-liste em { position: relative; font-family: var(--baslik); letter-spacing: -0.03em; font-weight: 800; font-size: 1.05rem; font-style: normal; }
-
 .oz-chipler { display: flex; flex-wrap: wrap; gap: 7px; }
 .oz-chip {
   padding: 7px 14px;
@@ -2901,7 +2936,7 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .paylasim {
   max-width: 640px;
   margin: 0 auto;
-  padding: 0 16px calc(48px + env(safe-area-inset-bottom));
+  padding: 0 20px calc(48px + env(safe-area-inset-bottom));
 }
 .paylasim-bar { display: flex; align-items: center; gap: 12px; padding: 16px 0 0; }
 .paylasim-marka { text-decoration: none; border-radius: 10px; }
@@ -3207,7 +3242,7 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .metin-sayfa {
   max-width: 640px;
   margin: 0 auto;
-  padding: 0 16px calc(48px + env(safe-area-inset-bottom));
+  padding: 0 20px calc(48px + env(safe-area-inset-bottom));
 }
 .metin-sayfa main { padding-top: 32px; }
 .metin-sayfa h2 {
@@ -3287,7 +3322,7 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .kor-sayfa {
   max-width: 640px;
   margin: 0 auto;
-  padding: 0 16px calc(48px + env(safe-area-inset-bottom));
+  padding: 0 20px calc(48px + env(safe-area-inset-bottom));
 }
 .kor-sayfa main { padding-top: 28px; }
 .kor-sayfa-alt { margin-top: 12px; max-width: 40ch; font-size: 0.98rem; line-height: 1.5; color: var(--soft); }
@@ -4423,8 +4458,6 @@ body:has(.mobil-menu) .kor-sayfa { padding-bottom: calc(110px + env(safe-area-in
 .mod-sekme.is-secili { background: var(--koyu-parlak); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), var(--shadow-sm); color: var(--koyu-parlak-ink); }
 /* Katalog kartı ana ekranın kartı; solda fotoğraf yerine listenin renginde simge. */
 .raf-simge { display: grid; flex-shrink: 0; place-items: center; width: 52px; height: 52px; border-radius: 17px; background: color-mix(in oklab, var(--kor) 14%, var(--surface)); color: color-mix(in oklab, var(--kor) 80%, var(--ink)); font-size: 1.6rem; }
-.raf-ekle.is-sus { pointer-events: none; }
-.raf-kart:has(.raf-ac:active) .raf-ekle.is-sus { scale: 0.9; }
 .raf-ilk-uc.is-ornek li:first-child { color: inherit; font-weight: inherit; }
 @media (min-width: 1024px) {
   /* Giriş yapmışa Oyna: sol ray ve geniş içerik (ana ekranla aynı iskelet). */
@@ -4814,7 +4847,7 @@ button.tier-madde:hover { box-shadow: 0 0 0 1px var(--faint); }
   min-height: 100dvh;
   max-width: 560px;
   margin: 0 auto;
-  padding: 0 16px calc(110px + env(safe-area-inset-bottom));
+  padding: 0 20px calc(110px + env(safe-area-inset-bottom));
 }
 /* Üstte çubuk yok: yüzen yuvarlak geri ve tek hapta eylemler; içerik aralarından kayıyor. */
 .pt-ust {

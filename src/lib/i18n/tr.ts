@@ -146,9 +146,16 @@ export const tr = {
     /** Başlığın altındaki tek satırlık özet (eskiden iki gösterge kutusuydu). */
     ozet: (liste: number, siralanan: number) => `${liste} liste · ${siralanan} sıralanan`,
     tekrarDene: 'Tekrar dene',
-    bosBaslik: 'Henüz listen yok',
-    bosMetin: 'Sıralamak istediğin şeyle başla: kola, döner, Türk kahvesi…',
-    ilkListe: 'İlk listeyi oluştur',
+    /** Hiç listesi olmayan kullanıcının ana ekranı: hazır listeler (`components/defter/HazirListeler.tsx`). */
+    hazir: {
+      baslik: 'İlk listeni kur',
+      alt: 'Hazır bir listeyle başla; maddeleri denedikçe sıralarsın. Adını da içeriğini de sonra değiştirebilirsin.',
+      gruplar: { icecek: 'İçecekler', atistirmalik: 'Atıştırmalıklar', yemek: 'Yemekler', fikir: 'Fikirler' },
+      fikirAlt: 'Boş liste; maddeleri sen eklersin',
+      kendin: 'Kendin oluştur',
+      kendinAlt: 'Aklındaki şeyin listesi, boş başlar',
+      sec: (ad: string) => `${ad} listesini kur`,
+    },
     adetDenenmemis: (n: number) => `${n} bekleyen`,
     adetSiralandi: (n: number) => `${n} sıralandı`,
     siralamaYok: 'Henüz sıralama yok',
@@ -414,7 +421,6 @@ Doritos, Nacho`,
     kategorisiz: 'Kategorisiz',
   },
   sahne: {
-    listeler: ['Kola', 'Döner', 'Kahve'],
     ilkKayit: 'İlk madden',
     siradaki: 'Sıradaki',
     siralamam: 'Sıralamam',

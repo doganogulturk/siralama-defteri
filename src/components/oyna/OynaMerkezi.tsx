@@ -13,10 +13,13 @@ import DilSecici from '../DilSecici';
 import { korBaglantisiGonder, korUygun } from '@/lib/kor-liste';
 import { guvenliFoto } from '@/lib/paylasim';
 import { useAuth } from '@/hooks/useAuth';
-import { useListeler, korAdedi } from '@/hooks/useListeler';
+import { useListeler, korAdedi, listeleriTazele } from '@/hooks/useListeler';
+import { paylasimKoduHazirla } from '@/lib/items';
+import { uyar } from '@/lib/pencere';
+import { hataMetni } from '@/lib/hata';
 import ListeRayi from '../ListeRayi';
 import { useDilim, useMesajlar } from '@/lib/i18n/DilBaglami';
-import { listeAdresi } from '@/lib/site';
+import { OyunSimgesi, Simge } from '@/components/Simge';
 
 /**
  * Oyna: giriş istemeyen oyunların merkezi (`/oyna`; giriş yapmamış ziyaretçiye ana sayfada
@@ -117,7 +120,7 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
                   className={`mod-sekme${x.id === mod.id ? ' is-secili' : ''}`}
                   onClick={() => sec(x.id)}
                 >
-                  <span aria-hidden="true">{x.simge}</span>
+                  <OyunSimgesi simge={x.simge} boyut={19} />
                   {x.ad}
                 </button>
               ))}
@@ -155,10 +158,7 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
 }
 
 const OynaIkon = (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"
-       strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true">
-    <path d="M9 6.5v11l8.5-5.5z" />
-  </svg>
+  <Simge ad="oynat" boyut={20} />
 );
 
 /**
@@ -171,7 +171,7 @@ function KatalogKarti({ href, simge, renk, ad, alt, ornekler }: {
 }) {
   return (
     <li className="raf-kart" style={{ '--kor': renk } as React.CSSProperties}>
-      <span className="raf-simge" aria-hidden="true">{simge}</span>
+      <span className="raf-simge" aria-hidden="true"><OyunSimgesi simge={simge} boyut={26} /></span>
       <span className="raf-metin">
         <strong><Link href={href} className="raf-ac">{ad}</Link></strong>
         {alt && <em>{alt}</em>}
@@ -184,21 +184,21 @@ function KatalogKarti({ href, simge, renk, ad, alt, ornekler }: {
 
 /**
  * Giriş yapmış kullanıcının kör sıralatılabilecek listeleri: en az on kayıtlı olanlar.
- * Paylaşılan listede "Gönder" kör sıralama bağlantısını yolluyor; paylaşılmayanda
- * liste ayarlarına (paylaşım bölümü en üstte) götüren bir bağlantı. Liste Paylaş
+ * Her listede tek "Paylaş": kör sıralama bağlantısını yolluyor; liste paylaşılmıyorsa
+ * paylaşımı o an açıyor (`paylasimKoduHazirla`), kişiye "önce paylaşımı aç" denmiyor. Liste Paylaş
  * menüsündeki "Kör sıralat"la aynı iş, keşfedilsin diye burada da: "liste
  * ekleyince ne olacak?" sorusunun cevabı, listenin arkadaşa oyun olması.
  */
 function KendiListelerin() {
-  const t = useMesajlar().kor;
+  const mesajlar = useMesajlar();
+  const t = mesajlar.kor;
+  const paylasimMetinleri = mesajlar.paylasim;
   const { listeler, sayilar, loading } = useListeler();
   const [bildirim, setBildirim] = useState<string | null>(null);
   const [hepsi, setHepsi] = useState(false);
-  // Paylaşılanlar önde (hemen gönderilebilir); oyunları aşağı itmesin diye ilk üçü açık.
-  const uygunlar = listeler
-    .filter(l => korUygun(korAdedi(sayilar[l.id])))
-    .sort((a, b) => Number(!!b.paylasim_kodu) - Number(!!a.paylasim_kodu));
-  const gorunen = hepsi ? uygunlar : uygunlar.slice(0, 3);
+  // Satırlar kısa; yine de uzun bir defter oyunları aşağı itmesin diye ilk beşi açık.
+  const uygunlar = listeler.filter(l => korUygun(korAdedi(sayilar[l.id])));
+  const gorunen = hepsi ? uygunlar : uygunlar.slice(0, 5);
 
   useEffect(() => {
     if (!bildirim) return;
@@ -212,29 +212,29 @@ function KendiListelerin() {
       <h2 className="oyna-bolum-baslik">{t.kendiListelerin}</h2>
       <p className="oyna-bolum-alt">{uygunlar.length ? t.kendiAlt : t.kendiBos}</p>
       {uygunlar.length > 0 && (
-        <ul className="raf">
+        <ul className="kor-kendi-satirlar">
           {gorunen.map(l => {
             const sampiyon = sayilar[l.id]?.ilkUc[0];
             return (
-              <li key={l.id} className="raf-kart">
-                <Foto item={{ ad: sampiyon?.ad ?? l.ad, fotograf_url: guvenliFoto(sampiyon?.fotograf_url) }} className="raf-foto" />
-                <span className="raf-metin">
+              <li key={l.id} className="kor-kendi-satir">
+                <Foto item={{ ad: sampiyon?.ad ?? l.ad, fotograf_url: guvenliFoto(sampiyon?.fotograf_url) }} className="kor-kendi-foto" />
+                <span className="kor-kendi-metin">
                   <strong>{l.ad}</strong>
                   <em>{t.kayitAdet(korAdedi(sayilar[l.id]))}</em>
                 </span>
-                {l.paylasim_kodu ? (
-                  <button
-                    type="button"
-                    className="btn-primary kor-kendi-gonder"
-                    onClick={async () => {
-                      if (await korBaglantisiGonder(l.paylasim_kodu!, l.ad) === 'kopyalandi') setBildirim(t.kopyalandi);
-                    }}
-                  >
-                    {t.gonder}
-                  </button>
-                ) : (
-                  <Link href={`${listeAdresi(l.slug)}&ayarlar=1`} className="kor-kendi-ac">{t.paylasimiAc}</Link>
-                )}
+                <button
+                  type="button"
+                  className="kor-kendi-gonder"
+                  onClick={async () => {
+                    const { kod, yeni, yazim } = paylasimKoduHazirla(l);
+                    if (yeni) {
+                      yazim.then(listeleriTazele, (e: unknown) => void uyar(paylasimMetinleri.acilamadi(hataMetni(e))));
+                    }
+                    if (await korBaglantisiGonder(kod, l.ad) === 'kopyalandi') setBildirim(t.kopyalandi);
+                  }}
+                >
+                  {t.gonder}
+                </button>
               </li>
             );
           })}

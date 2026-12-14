@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  KAMERA_GENISLIK, KAMERA_YUKSEKLIK, KART, gruptaBos, isabet, kameraYerlesimi, kapakKirp, kayitBicimi, sigdir, sureYaz,
+  KAMERA_GENISLIGI_VARSAYILAN, KAMERA_GENISLIK, KAMERA_GENISLIKLERI, KAMERA_ISTEGI, KAMERA_YUKSEKLIK, KART, gruptaBos, isabet, kameraYerlesimi, kapakKirp, kayitBicimi, sigdir, sureYaz,
   tuvalNoktasi, uzantiTurden, yuvaKutulari,
 } from './kamera';
 
@@ -49,6 +49,16 @@ describe('kameraYerlesimi', () => {
     expect(orta.sw).toBeLessThan(1280);
     expect(orta.dh).toBeLessThan(1280);
     expect(orta.dh).toBeGreaterThan(genis.dh);
+  });
+
+  it('varsayılan hiç yakınlaştırmıyor: dikey 4:3 görüntünün tamamı tuvalde', () => {
+    const g = KAMERA_GENISLIKLERI.find(x => x.ad === KAMERA_GENISLIGI_VARSAYILAN)!.deger;
+    expect(kameraYerlesimi(960, 1280, 720, 1280, g)).toMatchObject({ sx: 0, sy: 0, sw: 960, sh: 1280, dw: 720 });
+  });
+
+  it('kamera isteği sensörün yatay yönünde: tarayıcı dikey telefonda çeviriyor', () => {
+    const { width, height } = KAMERA_ISTEGI as { width: { ideal: number }; height: { ideal: number } };
+    expect(width.ideal).toBeGreaterThan(height.ideal);
   });
 
   it('kaynak hedefle aynı orandaysa genişlik fark etmiyor', () => {

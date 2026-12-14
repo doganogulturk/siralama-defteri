@@ -15,6 +15,7 @@ import { hataMetni } from '@/lib/hata';
 import { listeleriTazele } from '@/hooks/useListeler';
 import { Item, Kategori, Liste } from '@/types/item';
 import { messages } from '@/lib/i18n';
+import { Simge } from '@/components/Simge';
 
 type Durum =
   | { tur: 'yukleniyor' }
@@ -76,10 +77,7 @@ function Kiyasla({ kod }: { kod: string }) {
       <header className="paylasim-bar kiyas-bar">
         {/* iOS'ta donanım geri tuşu yok: her ekranda görünür bir geri yolu. Gelinen yer paylaşım sayfası. */}
         <Link href={paylasimSayfasi(kod)} className="mobile-brand-back" aria-label={messages().kiyas.paylasilanaDon}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
+          <Simge ad="geri" boyut={20} />
         </Link>
         <Link href="/" className="paylasim-marka" aria-label={messages().menu.listelerim}>
           <Marka />

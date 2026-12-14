@@ -7,6 +7,7 @@ import { messages } from './i18n';
 import { VARSAYILAN_KADEMELER, siralamadanDagit } from './kademe';
 import { siraliSiralama } from './siralama';
 import { kaydet as olcumKaydet } from './olcum';
+import { kodUret } from './paylasim';
 
 const T_LISTS = 'lists';
 const T_CATS = 'categories';
@@ -74,6 +75,19 @@ export async function updateListe(
 
   if (error) throw error;
   return data as Liste;
+}
+
+/**
+ * Paylaşım için kod: liste paylaşılıyorsa onunki; değilse yenisi üretilip yazılmaya başlanıyor
+ * (paylaşımı o an açmak; kişiye ayrıca "önce paylaşımı aç" denmiyor). Kod beklemeden dönüyor:
+ * iOS Safari paylaşım menüsünü yalnızca dokunuşun hemen ardından açıyor, yazımı beklemek
+ * menüyü engellerdi. Bağlantıyı alan kişi açtığında yazım çoktan bitmiş oluyor; yazım
+ * başarısız olursa `yazim` hata veriyor, çağıran söylüyor.
+ */
+export function paylasimKoduHazirla(liste: Pick<Liste, 'id' | 'paylasim_kodu'>): { kod: string; yeni: boolean; yazim: Promise<void> } {
+  if (liste.paylasim_kodu) return { kod: liste.paylasim_kodu, yeni: false, yazim: Promise.resolve() };
+  const kod = kodUret();
+  return { kod, yeni: true, yazim: updateListe(liste.id, { paylasim_kodu: kod }).then(() => undefined) };
 }
 
 /**

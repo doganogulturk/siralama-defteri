@@ -13,12 +13,10 @@ import { signOut } from '@/lib/auth';
 import { yasalSayfalar } from '@/lib/iletisim';
 import { GUNCEL_SURUM } from '@/lib/surumler';
 import { useDilim, useMesajlar } from '@/lib/i18n/DilBaglami';
+import { Simge } from '@/components/Simge';
 
 const Ok = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M9 6l6 6-6 6" />
-  </svg>
+  <Simge ad="ileri" boyut={16} />
 );
 
 /**

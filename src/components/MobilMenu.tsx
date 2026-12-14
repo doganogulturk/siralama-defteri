@@ -7,29 +7,18 @@ import { listeleriTazele } from '@/hooks/useListeler';
 import ListeEkleModal from './ListeEkleModal';
 import ListeSecici from './defter/ListeSecici';
 import { useMesajlar } from '@/lib/i18n/DilBaglami';
+import { Simge } from '@/components/Simge';
 
 export const ListelerIkon = (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <path d="M4 6h16M4 12h11M4 18h6" />
-  </svg>
+  <Simge ad="listeler" boyut={22} />
 );
 
 export const KorIkon = (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
-    <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none" />
-    <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
-    <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
-  </svg>
+  <Simge ad="oyna" boyut={22} />
 );
 
 export const ArtiIkon = (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-    <path d="M12 5v14M5 12h14" />
-  </svg>
+  <Simge ad="arti" boyut={22} />
 );
 
 /**

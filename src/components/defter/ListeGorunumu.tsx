@@ -20,22 +20,13 @@ import ListeAyarlariModal from '../ListeAyarlariModal';
 import PaylasMenusu from '../PaylasMenusu';
 import AramaKutusu from '../liste/AramaKutusu';
 import { PaylasIkon } from '../liste/Ikonlar';
+import { Simge } from '../Simge';
 import Sheet from '../Sheet';
 import ListeRayi from '../ListeRayi';
 import EkleAkisi from './EkleAkisi';
 import Foto from './Foto';
 import { KademeRozet } from '../kademe/KademeParcalari';
 
-const Ikon = ({ d }: { d: string }) => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={d} />
-  </svg>
-);
-const GERI = 'M15 5l-7 7 7 7';
-const FILTRE = 'M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6';
-const AYAR = 'M5 12h.01M12 12h.01M19 12h.01';
-const KALEM = 'M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4';
 
 /**
  * Listenin görünümü (`/liste?s=`; Kasım 2026'da prototipten geldi): sıralamanın kendisi içerik. Üstte
@@ -133,11 +124,8 @@ export default function ListeGorunumu({ slug }: { slug: string }) {
     }
   };
 
-  const paylas = () => {
-    if (!liste) return;
-    if (liste.paylasim_kodu) setPaylasAcik(true);
-    else setAyarlarAcik(true);
-  };
+  /** Paylaş her zaman menüyü açıyor; liste paylaşılmıyorsa menüdeki seçenek paylaşımı o an açıyor. */
+  const paylas = () => { if (liste) setPaylasAcik(true); };
 
   const satir = (item: Item, sira: number | null, ek?: React.ReactNode) => (
     <li key={item.id} className="pt-satir">
@@ -156,12 +144,12 @@ export default function ListeGorunumu({ slug }: { slug: string }) {
       <ListeRayi aktifSlug={slug} />
       <div className="pt-sayfa">
         <header className="pt-ust">
-          <Link href="/" className="pt-ikon" aria-label={p.geri}><Ikon d={GERI} /></Link>
+          <Link href="/" className="pt-ikon" aria-label={p.geri}><Simge ad="geri" boyut={22} /></Link>
           <span className="pt-ust-yan">
-            <button type="button" className={`pt-ikon${filtreli ? ' is-on' : ''}`} onClick={() => setFiltreAcik(true)} aria-label={p.filtre}><Ikon d={FILTRE} /></button>
+            <button type="button" className={`pt-ikon${filtreli ? ' is-on' : ''}`} onClick={() => setFiltreAcik(true)} aria-label={p.filtre}><Simge ad="filtre" boyut={22} /></button>
             <button type="button" className="pt-ikon" onClick={paylas} aria-label={p.paylas}>{PaylasIkon}</button>
-            <Link href={duzenleAdresi(slug)} className="pt-ikon" aria-label={p.duzenle} title={p.duzenle}><Ikon d={KALEM} /></Link>
-            <button type="button" className="pt-ikon" onClick={() => setAyarlarAcik(true)} aria-label={p.ayarlar}><Ikon d={AYAR} /></button>
+            <Link href={duzenleAdresi(slug)} className="pt-ikon" aria-label={p.duzenle} title={p.duzenle}><Simge ad="kalem" boyut={22} /></Link>
+            <button type="button" className="pt-ikon" onClick={() => setAyarlarAcik(true)} aria-label={p.ayarlar}><Simge ad="daha" boyut={22} /></button>
           </span>
         </header>
 
@@ -314,6 +302,7 @@ export default function ListeGorunumu({ slug }: { slug: string }) {
             onClose={() => setPaylasAcik(false)}
             onAyarlar={() => { setPaylasAcik(false); setAyarlarAcik(true); }}
             onBildirim={setBildirim}
+            onPaylasimAcildi={load}
           />
         )}
 

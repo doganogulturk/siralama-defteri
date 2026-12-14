@@ -327,15 +327,8 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
 
   const listeAdi = liste?.ad ?? t.yedekAd;
 
-  /**
-   * Başlıktaki Paylaş: liste paylaşılıyorsa bağlantı ya da story görseli menüsü
-   * (`PaylasMenusu`); paylaşılmıyorsa bağlantı oluşturulabilsin diye ayarlar.
-   */
-  const paylas = () => {
-    if (!liste) return;
-    if (!liste.paylasim_kodu) { setAyarlarAcik(true); return; }
-    setPaylasMenusu(true);
-  };
+  /** Başlıktaki Paylaş her zaman menüyü (`PaylasMenusu`) açıyor; paylaşım kapalıysa menü o an açıyor. */
+  const paylas = () => { if (liste) setPaylasMenusu(true); };
 
   const listBody = (() => {
     if (loading) return <IskeletSatirlar />;
@@ -563,13 +556,14 @@ function ListeSayfasi({ SLUG }: { SLUG: string }) {
         />
       )}
 
-      {paylasMenusu && liste?.paylasim_kodu && (
+      {paylasMenusu && liste && (
         <PaylasMenusu
           liste={liste}
           korAdet={total}
           onClose={() => setPaylasMenusu(false)}
           onAyarlar={() => { setPaylasMenusu(false); setAyarlarAcik(true); }}
           onBildirim={setBildirim}
+          onPaylasimAcildi={load}
         />
       )}
 

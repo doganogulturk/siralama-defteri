@@ -8,6 +8,7 @@ import { useListeler } from '@/hooks/useListeler';
 import { onayla } from '@/lib/pencere';
 import { hataMetni } from '@/lib/hata';
 import { useMesajlar } from '@/lib/i18n/DilBaglami';
+import { Simge } from '@/components/Simge';
 
 /*
  * Başkalarının paylaşımlarında güvenlik (App Store 1.2): bildir ve engelle. Paylaşılan içerik
@@ -133,10 +134,7 @@ function BildirPenceresi({ kod, onKapat }: { kod: string; onKapat: (gonderildi: 
     <Sheet onClose={() => onKapat(false)} className="form-screen-short" label={t.bildirBaslik}>
       <header className="form-screen-header">
         <button type="button" className="form-screen-back" onClick={() => onKapat(false)} aria-label={m.genel.kapat}>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <Simge ad="kapat" boyut={15} />
         </button>
         <h2 className="form-screen-title">{t.bildirBaslik}</h2>
         <span className="form-screen-header-spacer" />

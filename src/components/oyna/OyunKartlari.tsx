@@ -6,6 +6,7 @@ import { SAYILAR_RENK, gununTohumu, puanla as sayiPuanla, sayilariUret, yerlesim
 import { dogruSiraListesi, gununListesi, maddeleriSec, puanla, yuzde } from '@/lib/dogru-sira';
 import type { Mod } from './ModGecisi';
 import { useDilim, useMesajlar } from '@/lib/i18n/DilBaglami';
+import { OyunSimgesi } from '@/components/Simge';
 
 /*
  * Oyunların ana ekranda ve Oyna sayfasında kartları:
@@ -63,7 +64,7 @@ export function BugunSeridi() {
   const islemler = dogruSiraListesi('islemler', dil)!;
   const oyunlar = [
     { href: '/oyna/sayilar', simge: '🔢', renk: SAYILAR_RENK, ad: m.sayilar.ad, puan: gunun.sayilarPuani !== null ? `${gunun.sayilarPuani}/10` : null },
-    { href: `/oyna/dogru-sira/${ds.slug}?t=${gunun.tohum}`, simge: ds.simge, renk: ds.renk, ad: m.dogruSira.ad, puan: gunun.dogruSiraUyumu !== null ? yuzde(gunun.dogruSiraUyumu, dil) : null },
+    { href: `/oyna/dogru-sira/${ds.slug}?t=${gunun.tohum}`, simge: 'dogruSira', renk: ds.renk, ad: m.dogruSira.ad, puan: gunun.dogruSiraUyumu !== null ? yuzde(gunun.dogruSiraUyumu, dil) : null },
     { href: `/oyna/dogru-sira/islemler?t=${gunun.tohum}`, simge: islemler.simge, renk: islemler.renk, ad: islemler.ad, puan: gunun.islemlerUyumu !== null ? yuzde(gunun.islemlerUyumu, dil) : null },
   ];
   return (
@@ -71,7 +72,7 @@ export function BugunSeridi() {
       {oyunlar.map(o => (
         <li key={o.href} style={{ '--kor': o.renk } as React.CSSProperties}>
           <Link href={o.href} className="bugun-hap" aria-label={o.puan ? `${o.ad}, ${m.oyna.oynandi(o.puan)}` : undefined}>
-            <span aria-hidden="true">{o.simge}</span>
+            <OyunSimgesi simge={o.simge} boyut={19} />
             {o.ad}
             {o.puan && <b>✓ {o.puan}</b>}
           </Link>

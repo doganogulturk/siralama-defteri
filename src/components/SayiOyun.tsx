@@ -15,6 +15,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
+import { OyunSimgesi } from '@/components/Simge';
 
 type Asama = 'giris' | 'oyun' | 'sonuc';
 
@@ -114,7 +115,7 @@ export default function SayiOyun({ tohum: adresTohumu, arkadas }: { tohum: strin
         <OyunGeri etiket={k.listeler} />
         <span className="kor-bar-ad">
           <em>{k.ad}</em>
-          {asama !== 'giris' && <strong>🔢 {t.ad}</strong>}
+          {asama !== 'giris' && <strong><OyunSimgesi simge="sayilar" boyut={18} /> {t.ad}</strong>}
         </span>
         <span className="kor-bar-sayac" aria-live="polite">
           {asama === 'oyun' ? `${adim + 1}/${ADET}` : ''}

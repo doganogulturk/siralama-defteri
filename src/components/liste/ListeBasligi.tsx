@@ -5,6 +5,7 @@ import { Liste } from '@/types/item';
 import { AyarlarIkon, PaylasIkon } from './Ikonlar';
 import { messages } from '@/lib/i18n';
 import { kiyasAdresi, listeAdresi } from '@/lib/site';
+import { Simge } from '@/components/Simge';
 
 /**
  * Düzenleme ekranının (`/liste/duzenle`) başlığı. Görünümün dilinde (Kasım 2026): solda serif ad ve kısa
@@ -24,10 +25,7 @@ export default function ListeBasligi({ liste, ad, yukleniyor, onPaylas, onAyarla
   return (
     <div className="mobile-brand">
       <Link href={liste ? listeAdresi(liste.slug) : '/'} className="mobile-brand-back" aria-label={m.defter.duzenlemeBitti}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M15 5l-7 7 7 7" />
-        </svg>
+        <Simge ad="geri" boyut={20} />
       </Link>
       {/* Başlıkta yalnızca ad: şampiyon hemen aşağıda 1. sırada, sayılar sekmelerde. */}
       <span className="mobile-brand-text">

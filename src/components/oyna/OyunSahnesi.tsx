@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { klasikRenk } from '@/lib/kademe';
+import { OyunSimgesi } from '@/components/Simge';
 
 /*
  * Oyunların giriş ekranında, kuralların üstünde dönen küçük tanıtım kartı. Açılıştaki
@@ -32,7 +33,7 @@ export default function OyunSahnesi({ tur, renk, simge, etiket, maddeler = [] }:
   const [a = '', b = '', c = '', d = ''] = maddeler;
   return (
     <div className="oyun-sahne" data-tur={tur} style={{ '--kor': renk } as React.CSSProperties} aria-hidden="true">
-      <span className="os-bas"><span>{simge}</span>{etiket}</span>
+      <span className="os-bas"><OyunSimgesi simge={simge} boyut={16} />{etiket}</span>
       {tur === 'kor' && (
         <span className="os-govde os-kor">
           <span className="os-gelenler">

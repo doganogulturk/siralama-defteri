@@ -23,6 +23,7 @@ import ModGecisi from './oyna/ModGecisi';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
+import { OyunSimgesi, Simge } from '@/components/Simge';
 
 type Asama = 'giris' | 'oyun' | 'sonuc';
 
@@ -111,7 +112,7 @@ export default function DogruSiraOyun({ slug, tohum: adresTohumu, arkadas }: {
         <OyunGeri etiket={k.listeler} />
         <span className="kor-bar-ad">
           <em>{t.ad}</em>
-          {asama !== 'giris' && <strong>{liste.simge} {liste.ad}</strong>}
+          {asama !== 'giris' && <strong><OyunSimgesi simge={liste.simge} boyut={18} /> {liste.ad}</strong>}
         </span>
         <span className="kor-bar-sayac" />
       </header>
@@ -250,12 +251,10 @@ function Satir({ id, no, ad, ilk, son, onYukari, onAsagi, t }: {
       <span className="ds-ad">{ad}</span>
       <span className="ds-oklar">
         <button type="button" onClick={onYukari} disabled={ilk} aria-label={t.yukari(ad)}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"
-               strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
+          <Simge ad="yukari" boyut={14} />
         </button>
         <button type="button" onClick={onAsagi} disabled={son} aria-label={t.asagi(ad)}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6"
-               strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          <Simge ad="asagi" boyut={14} />
         </button>
       </span>
     </li>

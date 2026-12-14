@@ -18,6 +18,7 @@ import ModGecisi from './oyna/ModGecisi';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
+import { OyunSimgesi } from '@/components/Simge';
 
 type Asama = 'giris' | 'oyun' | 'sonuc';
 
@@ -120,7 +121,7 @@ export default function KorOyun({ slug, tohum: adresTohumu, arkadas }: {
         {/* Girişte liste adı ortada büyük; başlıkta tekrarlanmasın. */}
         <span className="kor-bar-ad">
           <em>{t.ad}</em>
-          {asama !== 'giris' && <strong>{liste.simge} {liste.ad}</strong>}
+          {asama !== 'giris' && <strong><OyunSimgesi simge={liste.simge} boyut={18} /> {liste.ad}</strong>}
         </span>
         <span className="kor-bar-sayac" aria-live="polite">
           {asama === 'oyun' ? `${adim + 1}/${n}` : ''}
@@ -168,7 +169,7 @@ export default function KorOyun({ slug, tohum: adresTohumu, arkadas }: {
       {kamera && asama !== 'giris' && (
         <KorKamera
           key={kameraAnahtari}
-          etiket={`${liste.simge} ${liste.ad}`}
+          etiket={liste.ad}
           renk={liste.renk}
           kayitlar={gelis.map(k => ({ ad: liste.kayitlar[k] }))}
           yuvalar={yuvalar.map(k => (k === null ? null : gelis.indexOf(k)))}

@@ -3,15 +3,17 @@
 import { type PointerEvent, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   BASLIK_Y, KAMERA_GENISLIK as W, KAMERA_YUKSEKLIK as H, KART, type Kutu,
-  KAMERA_GENISLIKLERI, KAMERA_GENISLIGI_VARSAYILAN, type KameraGenisligi,
+  KAMERA_GENISLIKLERI, KAMERA_GENISLIGI_VARSAYILAN, KAMERA_ISTEGI, type KameraGenisligi,
   gruptaBos, isabet, kameraDestekleniyor, kameraYerlesimi, kapakKirp, kayitBicimi, sigdir, sureYaz, tuvalNoktasi, uzantiTurden, yumusak, yuvaKutulari,
 } from '@/lib/kamera';
 import { useMesajlar } from '@/lib/i18n/DilBaglami';
 import { brandInitials } from '@/types/item';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { Simge } from '@/components/Simge';
 
 /** Görüntü genişliği seçiminin bu cihazdaki anahtarı. */
-const GENISLIK_ANAHTARI = 'siralama-defteri:kamera-genislik';
+/** `-2`: varsayılan Orta'dan Geniş'e geçti; eski anahtardaki (çoğunlukla dokunulmamış) Orta taşınmıyor. */
+const GENISLIK_ANAHTARI = 'siralama-defteri:kamera-genislik-2';
 
 /** Kamerada gösterilecek kayıt: adı, varsa alt adı ve (yalnızca kendi kovadan) fotoğrafı. */
 export interface KameraKaydi { ad: string; alt?: string | null; foto?: string | null }
@@ -38,7 +40,7 @@ const PARLAMA_MS = 650;
  * HTML: videoya girmiyor. Video cihazdan çıkmıyor; paylaşım sistemin menüsüyle.
  */
 export default function KorKamera(props: {
-  /** Kartın üstündeki hapta: "🍲 Çorbalar". */
+  /** Kartın üstündeki hapta: "Çorbalar" (emoji yok: tuvalde platforma göre farklı çiziliyordu). */
   etiket: string;
   /** Kartın ve dolu yuvaların rengi; CSS rengi ya da `var(--accent)`. */
   renk: string;
@@ -77,7 +79,7 @@ export default function KorKamera(props: {
   const [video, setVideo] = useState<{ dosya: File; url: string } | null>(null);
   /** Görüntünün genişliği (yakın · orta · geniş); bu cihazda hatırlanıyor. */
   const [genislik, setGenislik] = useState<KameraGenisligi>(KAMERA_GENISLIGI_VARSAYILAN);
-  const genislikRef = useRef<number>(0.5);
+  const genislikRef = useRef<number>(KAMERA_GENISLIKLERI.find(g => g.ad === KAMERA_GENISLIGI_VARSAYILAN)!.deger);
   useEffect(() => {
     try {
       const kayitli = localStorage.getItem(GENISLIK_ANAHTARI);
@@ -125,9 +127,7 @@ export default function KorKamera(props: {
   // Kamera ve mikrofon. Mikrofon reddedilirse sessiz kayıt; kamera reddedilirse hata.
   useEffect(() => {
     let iptal = false;
-    const kamera: MediaTrackConstraints = {
-      facingMode: 'user', width: { ideal: 720 }, height: { ideal: 1280 }, frameRate: { ideal: 30 },
-    };
+    const kamera = KAMERA_ISTEGI;
     (async () => {
       let akis: MediaStream;
       try {
@@ -308,8 +308,7 @@ export default function KorKamera(props: {
       )}
 
       <button type="button" className="kamera-kapat" onClick={props.onKapat} aria-label={k.kapat}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"
-             strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <Simge ad="kapat" boyut={20} />
       </button>
 
       {kayitta && (
@@ -403,10 +402,7 @@ export function KameraDugmesi({ onKamera }: { onKamera: () => void }) {
   return (
     <>
       <button type="button" className="btn-quiet kor-kamera-ac" onClick={onKamera}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M15 10l5-3v10l-5-3" /><rect x="3" y="6" width="12" height="12" rx="2.5" />
-        </svg>
+        <Simge ad="video" boyut={18} />
         {k.ac}
       </button>
       <p className="kor-kamera-alt">{k.acAlt}</p>

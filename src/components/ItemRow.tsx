@@ -6,15 +6,13 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { AlanTanimi, Item, Kategori, altBilgi, brandInitials, kategoriBul, rozetler } from '@/types/item';
 import { messages } from '@/lib/i18n';
+import { Simge } from '@/components/Simge';
 
 /** Sıralama ile "Bir daha asla" bölümünü ayıran çizginin sıralanabilir listedeki kimliği. */
 export const ASLA_SINIRI = 'asla-siniri';
 
 const AslaIkon = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
+  <Simge ad="kapat" boyut={16} />
 );
 
 interface RowProps {
@@ -41,10 +39,7 @@ const TacIkon = (
 );
 
 export const SecimIkon = (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12.5l4.5 4.5L19 7.5" />
-  </svg>
+  <Simge ad="onay" boyut={14} />
 );
 
 function RowShell({

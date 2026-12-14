@@ -16,6 +16,7 @@ import { uyar } from '@/lib/pencere';
 import { dilEtiketi, messages } from '@/lib/i18n';
 import { listeAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { OyunSimgesi, Simge } from '@/components/Simge';
 
 const trAnahtar = (s: string) => s.trim().toLocaleLowerCase(dilEtiketi());
 
@@ -128,10 +129,7 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
     <Sheet onClose={onClose} className="form-screen-short form-screen-form">
       <header className="form-screen-header">
         <button type="button" className="form-screen-back" onClick={onClose} aria-label={m.genel.kapat}>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <Simge ad="kapat" boyut={15} />
         </button>
         <h2 className="form-screen-title">{t.baslik}</h2>
         <span className="form-screen-header-spacer" />
@@ -149,7 +147,7 @@ export default function ListeEkleModal({ isOpen, onClose, onCreated }: ListeEkle
                 aria-pressed={sablon === s.ad}
                 onClick={() => sablonSec(s)}
               >
-                <span aria-hidden="true">{s.simge}</span> {s.ad}
+                <OyunSimgesi simge={s.simge} boyut={16} /> {s.ad}
               </button>
             ))}
           </div>

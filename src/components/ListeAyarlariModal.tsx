@@ -15,19 +15,14 @@ import KademeBolumu from './kademe/KademeBolumu';
 import { kademeliMi } from '@/lib/kademe';
 import { uyar, onayla } from '@/lib/pencere';
 import { messages } from '@/lib/i18n';
+import { Simge } from '@/components/Simge';
 
 const KaldirIkon = (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-    <path d="M5 5l14 14M19 5L5 19" />
-  </svg>
+  <Simge ad="kapat" boyut={15} />
 );
 
 const KapatIkon = (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
+  <Simge ad="kapat" boyut={15} />
 );
 
 /** Ek alanın kalıcı anahtarı; etiket değişse de değerler ona bağlı kalıyor. */

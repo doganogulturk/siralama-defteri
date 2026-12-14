@@ -8,13 +8,10 @@ import {
 import { hataMetni } from '@/lib/hata';
 import { uyar } from '@/lib/pencere';
 import { dilEtiketi, messages } from '@/lib/i18n';
+import { Simge } from '@/components/Simge';
 
 const KameraIkon = (
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 8h3.5L8 5.5h8L17.5 8H21v12H3z" />
-    <circle cx="12" cy="13.5" r="3.6" />
-  </svg>
+  <Simge ad="fotograf" boyut={26} />
 );
 
 interface DetailPaneProps {
@@ -77,10 +74,7 @@ export default function DetailPane({
             ? <span className="detail-rank">{t.birDahaAsla}</span>
             : <span className="detail-rank detail-rank-bekleyen">{t.denenmemis}</span>}
         <button type="button" className="detail-close" onClick={onClose} aria-label={t.secimiKaldir}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <Simge ad="kapat" boyut={14} />
         </button>
       </div>
 

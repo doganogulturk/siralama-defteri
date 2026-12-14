@@ -2,19 +2,14 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { messages } from '@/lib/i18n';
+import { Simge } from '@/components/Simge';
 
 const AraIkon = (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" />
-  </svg>
+  <Simge ad="arama" boyut={17} />
 );
 
 const KapatIkon = (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
+  <Simge ad="kapat" boyut={15} />
 );
 
 interface AramaKutusuProps {

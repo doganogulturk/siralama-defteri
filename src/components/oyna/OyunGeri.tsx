@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { MOBIL } from '@/lib/site';
+import { Simge } from '@/components/Simge';
 
 /** Bu sekmede site içinde sayfa değiştirildi mi (`GezintiIzi` yazıyor). */
 const IZ = 'siralama-defteri:ic-gezinti';
@@ -73,10 +74,7 @@ export default function OyunGeri({ etiket }: { etiket: string }) {
   };
   return (
     <Link href="/oyna" className="mobile-brand-back" aria-label={etiket} onClick={geri}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M15 5l-7 7 7 7" />
-      </svg>
+      <Simge ad="geri" boyut={20} />
     </Link>
   );
 }

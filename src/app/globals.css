@@ -3003,6 +3003,7 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .paylas-secenek:disabled { cursor: progress; }
 /* Kör sıralat kısa listede kapalı: soluk ve altında on kayda ne kadar kaldığını gösteren çubuk. */
 .paylas-secenek:disabled:has(.paylas-secenek-cubuk) { cursor: not-allowed; opacity: 0.7; }
+.paylas-menu-not { margin: 2px 4px 0; font-size: 0.82rem; line-height: 1.4; color: var(--mute); }
 .paylas-secenek-cubuk { display: block; height: 4px; margin-top: 6px; border-radius: var(--pill); background: var(--tint); overflow: hidden; }
 .paylas-secenek-cubuk span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .paylas-secenek strong { font-weight: 600; }
@@ -3319,9 +3320,18 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 /* Kör Sıralama ekranında giriş yapmış kullanıcının kendi listeleri: kapak, ad, Gönder. */
 .kor-kendi-bolum { display: flex; flex-direction: column; margin-top: 28px; }
 .kor-kendi-bolum h2 { margin-top: 0; }
-.kor-kendi-gonder { min-height: 44px; padding: 0 18px; flex-shrink: 0; }
+.kor-kendi-gonder { flex-shrink: 0; min-height: 34px; padding: 0 14px; border-radius: var(--pill); background: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--accent-ink); font-size: 0.86rem; font-weight: 700; transition: scale var(--t) var(--ease); }
+.kor-kendi-gonder:active { scale: 0.94; }
+/* "Listelerini kör sıralat": defterin satırlarıyla aynı gruplu kart (.pt-satirlar). */
+.kor-kendi-satirlar { display: grid; overflow: hidden; border-radius: 24px; background: var(--kart); box-shadow: var(--hair), var(--shadow-sm); list-style: none; }
+.kor-kendi-satir { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 9px 13px; }
+.kor-kendi-satir + .kor-kendi-satir::before { content: ""; position: absolute; top: 0; right: 0; left: 63px; height: 1px; background: var(--line); }
+.kor-kendi-foto { flex-shrink: 0; width: 38px; height: 38px; padding: 3px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(25 35 60 / 0.05); font-size: 0.9rem; }
+.kor-kendi-foto:not(:has(img)) { background: var(--surface-2); color: var(--mute); }
+.kor-kendi-metin { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.kor-kendi-metin strong { overflow: hidden; font-size: 0.98rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.kor-kendi-metin em { font-size: 0.8rem; font-style: normal; color: var(--mute); }
 .kor-kendi-daha { align-self: flex-start; padding: 12px 4px; font-size: 0.84rem; font-weight: 600; color: var(--accent-ink); }
-.kor-kendi-ac { flex-shrink: 0; padding: 0 6px; font-size: 0.82rem; font-weight: 600; color: var(--accent-ink); text-decoration: none; }
 
 /* Sayılar kartı boydan boya: simge solda, ad ve alt satır yanında; zemini oyunun renginde hafif. */
 .kor-secim li.is-sayilar { grid-column: 1 / -1; }
@@ -4359,7 +4369,7 @@ body:has(.mobil-menu) .kor-sayfa { padding-bottom: calc(110px + env(safe-area-in
 }
 .bugun-hap:active { scale: 0.96; }
 .bugun-hap:focus-visible { border-radius: var(--pill); outline-offset: -2px; }
-.bugun-hap > span { font-size: 1.1rem; }
+.bugun-hap > svg { flex-shrink: 0; color: color-mix(in oklab, var(--kor) 80%, var(--ink)); }
 .bugun-hap b { font-weight: 700; color: color-mix(in oklab, var(--kor) 50%, var(--ink)); font-variant-numeric: tabular-nums; }
 
 /* Oyna sayfası: ana ekranın başlığı, şeridi ve kartları; giriş yapmamış ziyaretçinin çağrısı. */
@@ -4409,10 +4419,10 @@ body:has(.mobil-menu) .kor-sayfa { padding-bottom: calc(110px + env(safe-area-in
 }
 .mod-sekme:active { scale: 0.96; }
 .mod-sekme:focus-visible { border-radius: var(--pill); outline-offset: -2px; }
-.mod-sekme span { font-size: 1.1rem; }
+.mod-sekme svg { flex-shrink: 0; }
 .mod-sekme.is-secili { background: var(--koyu-parlak); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), var(--shadow-sm); color: var(--koyu-parlak-ink); }
 /* Katalog kartı ana ekranın kartı; solda fotoğraf yerine listenin renginde simge. */
-.raf-simge { display: grid; flex-shrink: 0; place-items: center; width: 52px; height: 52px; border-radius: 17px; background: color-mix(in oklab, var(--kor) 14%, var(--surface)); font-size: 1.6rem; }
+.raf-simge { display: grid; flex-shrink: 0; place-items: center; width: 52px; height: 52px; border-radius: 17px; background: color-mix(in oklab, var(--kor) 14%, var(--surface)); color: color-mix(in oklab, var(--kor) 80%, var(--ink)); font-size: 1.6rem; }
 .raf-ekle.is-sus { pointer-events: none; }
 .raf-kart:has(.raf-ac:active) .raf-ekle.is-sus { scale: 0.9; }
 .raf-ilk-uc.is-ornek li:first-child { color: inherit; font-weight: inherit; }
@@ -4553,7 +4563,7 @@ button.tier-madde:hover { box-shadow: 0 0 0 1px var(--faint); }
   text-transform: uppercase;
   color: var(--kor);
 }
-.os-bas span { font-size: 1.1rem; letter-spacing: 0; }
+.os-bas svg { flex-shrink: 0; }
 .os-govde { position: relative; display: flex; flex-direction: column; gap: 5px; }
 
 /* Gelen kartlar üst üste aynı yerde: biri düşüp kaybolunca öbürü geliyor. */

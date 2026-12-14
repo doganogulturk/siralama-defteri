@@ -13,6 +13,7 @@ import { DIL_PARAMETRE, sozluk, type Mesajlar } from '@/lib/i18n';
 import { sunucuDili } from '@/lib/i18n/sunucu';
 import { kademeGruplari, kademeTonu, kademeliMi } from '@/lib/kademe';
 import { kiyasAdresi } from '@/lib/site';
+import { Simge } from '@/components/Simge';
 
 /** Canlı: sahibi sıralamayı değiştirdikçe bağlantı da değişsin, önbellekte kalmasın. */
 export const dynamic = 'force-dynamic';
@@ -65,10 +66,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 }
 
 const AslaIkon = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
+  <Simge ad="kapat" boyut={16} />
 );
 
 /**
@@ -151,10 +149,7 @@ export default async function PaylasimSayfasi({ params, searchParams }: Props) {
       <header className="paylasim-bar">
         {/* iOS'ta donanım geri tuşu yok: her ekranda görünür bir geri yolu. */}
         <Link href="/" className="mobile-brand-back" aria-label={p.anaSayfa}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
+          <Simge ad="geri" boyut={20} />
         </Link>
         <Link href="/" className="paylasim-marka" aria-label={p.markaAnaSayfa}>
           <Marka />

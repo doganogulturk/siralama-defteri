@@ -136,7 +136,7 @@ export const DOGRU_SIRA_LISTELERI: DogruSiraTanimi[] = [
     ],
   },
   {
-    slug: 'il-nufusu', simge: '🏙️', renk: '#c2410c', yon: 'azalan', bicim: 'kisi', ayrim: { oran: 0.05 },
+    slug: 'il-nufusu', simge: '👥', renk: '#c2410c', yon: 'azalan', bicim: 'kisi', ayrim: { oran: 0.05 },
     metin: {
       tr: { ad: 'İllerin nüfusu', soru: 'En kalabalıktan en aza sırala.', ust: 'En kalabalık', alt: 'En az', kaynak: 'TÜİK Adrese Dayalı Nüfus Kayıt Sistemi · 31 Aralık 2025' },
       en: { ad: 'Turkish provinces by population', soru: 'Order from most to least populous.', ust: 'Most populous', alt: 'Least', kaynak: 'TurkStat Address Based Population Registration System · 31 December 2025' },

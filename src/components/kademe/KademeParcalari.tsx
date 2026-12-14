@@ -8,6 +8,7 @@ import { Item, Kademe, brandInitials } from '@/types/item';
 import { KademeGrubu, kademeSirasi, kademeTonu } from '@/lib/kademe';
 import { messages } from '@/lib/i18n';
 import Sheet from '@/components/Sheet';
+import { Simge } from '@/components/Simge';
 
 /*
  * Kademelerin (tier list) liste ekranındaki parçaları: rozet, dikey listedeki ayırıcı,
@@ -160,10 +161,7 @@ export function KademeSecici({ item, kademeler, onSec, onAyrinti, onClose }: {
     <Sheet onClose={onClose} className="form-screen-short" label={m.kademe.seciciBaslik(item.ad)}>
       <header className="form-screen-header">
         <button type="button" className="form-screen-back" onClick={onClose} aria-label={m.genel.kapat}>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <Simge ad="kapat" boyut={15} />
         </button>
         <h2 className="form-screen-title">{item.ad}</h2>
         <span className="form-screen-header-spacer" />

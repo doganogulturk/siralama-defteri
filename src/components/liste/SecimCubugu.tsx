@@ -7,6 +7,7 @@ import {
   AslaIkon, DenedimIkon, GeriAlIkon, GeriIkon, KategoriIkon, SilIkon,
 } from './Ikonlar';
 import { messages } from '@/lib/i18n';
+import { Simge } from '@/components/Simge';
 
 /**
  * Seçim modunda ekleme düğmesinin yerini alan işlem çubuğu. Mobilde ekranın dibinde
@@ -41,10 +42,7 @@ export default function SecimCubugu({ s, sekme, kategoriler }: {
           {hepsiSecili ? t.temizle : t.tumunuSec}
         </button>
         <button type="button" className="secim-kapat" onClick={kapat} aria-label={t.bitir}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <Simge ad="kapat" boyut={14} />
         </button>
       </div>
       {/* Karışık seçimde "Bir daha asla" yalnızca sıralamadakileri taşıyor — söylenmeli. */}

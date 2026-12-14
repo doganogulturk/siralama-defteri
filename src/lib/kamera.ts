@@ -89,7 +89,22 @@ export const KAMERA_GENISLIKLERI = [
   { ad: 'genis', deger: 1 },
 ] as const;
 export type KameraGenisligi = (typeof KAMERA_GENISLIKLERI)[number]['ad'];
-export const KAMERA_GENISLIGI_VARSAYILAN: KameraGenisligi = 'orta';
+/**
+ * Varsayılan Geniş: kameranın görüntüsünün tamamı, hiç yakınlaştırmadan (Aralık 2026; önce
+ * Orta'ydı ve 4:3 görüntüyü kırpıp yüzü büyütüyordu). Yakın ve Orta isteyene seçenek.
+ */
+export const KAMERA_GENISLIGI_VARSAYILAN: KameraGenisligi = 'genis';
+
+/**
+ * Kameradan istenen görüntü. Boyutlar sensörün kendi (yatay) yönünde yazılıyor: telefon
+ * tarayıcıları görüntüyü cihazın yönüne çeviriyor, dikey tutulan telefonda 720×1280 ya da
+ * 960×1280 dikey kare geliyor. Önceki istek (720×1280, dikey) sensörde karşılığı olmayan bir
+ * boyuttu; tarayıcı en yakın olarak 640×480'i seçip yatay ya da düşük çözünürlüklü görüntü
+ * veriyordu. 1280×960: 4:3 sensörün tamamı (en geniş açı) varsa o, yoksa 1280×720.
+ */
+export const KAMERA_ISTEGI: MediaTrackConstraints = {
+  facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 }, frameRate: { ideal: 30 },
+};
 
 /**
  * Kaynağın hedefe çizimi, `genislik` (0–1) kadar uzaklaştırılmış: ölçek doldurmakla

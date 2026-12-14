@@ -19,6 +19,7 @@ import KorKamera, { KameraDugmesi, useKameraVar } from './KorKamera';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
+import { OyunSimgesi } from '@/components/Simge';
 
 type Asama = 'giris' | 'oyun' | 'sonuc';
 
@@ -142,7 +143,7 @@ export default function TierOyun({ slug, kor, tohum: adresTohumu, arkadas }: {
         <OyunGeri etiket={m.kor.listeler} />
         <span className="kor-bar-ad">
           <em>{kor ? t.korAd : t.ad}</em>
-          {asama !== 'giris' && <strong>{liste.simge} {liste.ad}</strong>}
+          {asama !== 'giris' && <strong><OyunSimgesi simge={liste.simge} boyut={18} /> {liste.ad}</strong>}
         </span>
         <span className="kor-bar-sayac" aria-live="polite">{asama === 'oyun' && kor ? `${adim + 1}/10` : ''}</span>
       </header>
@@ -248,7 +249,7 @@ export default function TierOyun({ slug, kor, tohum: adresTohumu, arkadas }: {
       {kor && kamera && asama !== 'giris' && gelis.length > 0 && (
         <KorKamera
           key={kameraAnahtari}
-          etiket={`${liste.simge} ${liste.ad}`}
+          etiket={liste.ad}
           oyunEtiketi={t.korEtiket}
           renk={liste.renk}
           kayitlar={gelis.map(i => ({ ad: ad(i) }))}

@@ -10,12 +10,10 @@ import { siraliSiralama } from '@/lib/siralama';
 import { onayla, uyar } from '@/lib/pencere';
 import { messages } from '@/lib/i18n';
 import { KademeRozet } from './KademeParcalari';
+import { Simge } from '@/components/Simge';
 
 const KaldirIkon = (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-    <path d="M5 5l14 14M19 5L5 19" />
-  </svg>
+  <Simge ad="kapat" boyut={15} />
 );
 
 /** Sıra ve kademe yazımı: kademeler açılırken, dağıtılırken ve silinirken. */

@@ -17,6 +17,7 @@ import { uyar } from '@/lib/pencere';
 import { messages } from '@/lib/i18n';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
 import { maddeDurumu, type YerOzellikleri } from '@/lib/olcum-olaylar';
+import { Simge } from '@/components/Simge';
 
 /**
  * 'siralama' — denenmiş kayıt (varsayılan akış)
@@ -49,25 +50,15 @@ interface ItemFormProps {
 }
 
 const KameraIkon = (
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 8h3.5L8 5.5h8L17.5 8H21v12H3z" />
-    <circle cx="12" cy="13.5" r="3.6" />
-  </svg>
+  <Simge ad="fotograf" boyut={26} />
 );
 
 const KapatIkon = (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
+  <Simge ad="kapat" boyut={15} />
 );
 
 const SilIkon = (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
-  </svg>
+  <Simge ad="sil" boyut={18} />
 );
 
 export default function ItemForm({

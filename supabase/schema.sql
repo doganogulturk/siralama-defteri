@@ -614,7 +614,8 @@ create table if not exists do_siralama_defteri.olaylar (
   platform text not null check (platform in ('ios', 'android', 'web')),
   cihaz_tipi text not null check (cihaz_tipi in ('telefon', 'tablet', 'masaustu')),
   surum text not null check (char_length(surum) between 1 and 20),
-  dil text not null check (dil in ('tr', 'en')),
+  -- Arayüz dili: src/lib/i18n/diller.ts'teki DILLER ile aynı (src/lib/olcum.test.ts denetler).
+  dil text not null check (dil in ('tr', 'en', 'de', 'es', 'fr', 'it', 'pt', 'ja', 'ko')),
   -- Geliştiricinin kendi denemeleri; özete ve analize girmez.
   gelistirici boolean not null default false,
   -- Olayın cihazdaki zamanı (cihazda bekleyip sonra gönderilen olay da kendi zamanını taşır) ve sunucuya varışı.

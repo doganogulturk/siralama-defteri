@@ -3,7 +3,7 @@ import { ADET, dogruSiraListesi, maddeleriSec, puanla } from '@/lib/dogru-sira';
 import { tarihYaz, tohumGecerli, tohumTarihi, yerlesimCoz } from '@/lib/sayilar';
 import { DIL_PARAMETRE, sozluk } from '@/lib/i18n';
 import { baglantiDili } from '@/lib/i18n/sunucu';
-import { RENK, yaziTipleri } from '@/lib/gorsel-sunucu';
+import { RENK, yaziTipleri, gorselUzunluk } from '@/lib/gorsel-sunucu';
 import { GorselLogo, acikTon } from '@/lib/gorsel-parcalari';
 
 /*
@@ -72,7 +72,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ liste:
       </div>
     </div>
   );
-  const adBoyu = (taban: number) => (liste.ad.length > 22 ? taban * 0.62 : liste.ad.length > 14 ? taban * 0.78 : taban);
+  const adBoyu = (taban: number) => (gorselUzunluk(liste.ad) > 22 ? taban * 0.62 : gorselUzunluk(liste.ad) > 14 ? taban * 0.78 : taban);
 
   if (kart) {
     return new ImageResponse(

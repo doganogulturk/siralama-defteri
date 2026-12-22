@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { SAYILAR_RENK, gununTohumu, puanla as sayiPuanla, sayilariUret, yerlesimCoz } from '@/lib/sayilar';
 import { dogruSiraListesi, gununListesi, maddeleriSec, puanla, yuzde } from '@/lib/dogru-sira';
 import type { Mod } from './ModGecisi';
+import type { Dil } from '@/lib/i18n';
 import { useDilim, useMesajlar } from '@/lib/i18n/DilBaglami';
 import { OyunSimgesi } from '@/components/Simge';
 
@@ -31,11 +32,11 @@ interface Gunun {
  * Bugünün tohumu ve bu cihazda oynanmış sonuçlar. Tarayıcıda hesaplanıyor (ilk çizimde
  * null): sayfa sunucuda da çiziliyor, gece yarısı iki taraf farklı gün görebilirdi.
  */
-function useGunun(): Gunun | null {
+function useGunun(dil: Dil): Gunun | null {
   const [gunun, setGunun] = useState<Gunun | null>(null);
   useEffect(() => {
     const tohum = gununTohumu();
-    const slug = gununListesi(tohum)!;
+    const slug = gununListesi(tohum, dil)!;
     let sayilarPuani: number | null = null;
     let dogruSiraUyumu: number | null = null;
     let islemlerUyumu: number | null = null;
@@ -49,7 +50,7 @@ function useGunun(): Gunun | null {
     } catch { /* depolama kapalı */ }
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setGunun({ tohum, dogruSiraSlug: slug, sayilarPuani, dogruSiraUyumu, islemlerUyumu });
-  }, []);
+  }, [dil]);
   return gunun;
 }
 
@@ -57,7 +58,7 @@ function useGunun(): Gunun | null {
 export function BugunSeridi() {
   const dil = useDilim();
   const m = useMesajlar();
-  const gunun = useGunun();
+  const gunun = useGunun(dil);
   // Yükseklik yer tutuyor: haplar gelince listeler aşağı sıçramasın.
   if (!gunun) return <div className="bugun-seridi" aria-hidden="true" />;
   const ds = dogruSiraListesi(gunun.dogruSiraSlug, dil)!;

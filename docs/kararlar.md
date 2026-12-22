@@ -2,6 +2,7 @@
 
 Bunlar iş değil, bilinçli kararlar. Birini değiştirmeden önce gerekçesini oku.
 
+- **Dokuz dil; uygulamanın içindeki ad her dilde Sıralama Defteri** *(22 Aralık 2026, sahibinin kararı)* — mağazadaki ad ve simgenin altındaki ad Türkçe dışında Blind Ranking (aranan söz o), içerideki marka değişmedi. Yasal metinler Türkçe ve İngilizce kaldı. Felemenkçe ve Lehçe eklenmedi: oralarda İngilizce sayfa görünüyor.
 - **Porselen; kareli kâğıt, teller ve serif bırakıldı** *(7 Aralık 2026, sahibinin kararı)* — dokunma ve ödül hissi güçlensin diye Hedef'in malzemesi alındı. Zemin önce sıcak tutulmuştu; sahibi Hedef'e daha çok benzesin istedi, zemin ve nötrler Hedef'in serin grisine geçti. Vurgu turuncu kaldı (marka), dönem renkleri alınmadı (rengi fotoğraflar taşıyor).
 - **Defter ana odak, Oyna ikinci planda** *(26 Kasım 2026)* — uygulama "sevdiğin şeyleri sırala, arkadaşlarınla kıyasla" etrafında gelişiyor. Oyna olduğu gibi kalıyor, yeni oyun ve mod eklenmiyor. İki uygulamaya bölmek bilinçli olarak seçilmedi: en özgün akış (sırala → arkadaşına kör sıralat → kıyasla) iki dünyanın arasında, tek kişiyle iki mağaza kaydı da ağır.
 - **Paylaşım ayrı bir adım değil** *(14 Aralık 2026, sahibinin kararı)* — kör sıralatmak ya da bağlantı göndermek isteyene "önce paylaşımı aç" denmiyor: seçenek paylaşımı o an açıyor. Kişiye sistemin iç adımını göstermemek için. Bağlantıyı alanın sıralamayı göreceği, paylaşım kapalıyken menünün ve Oyna bölümünün altında tek satırla söyleniyor; kapatmak liste ayarlarında.

@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { brandInitials } from '@/types/item';
 import { PaylasilanKayit, sahibinSiralamasi } from '@/lib/paylasim';
-import { DIL_PARAMETRE, sozluk } from '@/lib/i18n';
+import { DIL_PARAMETRE, sozluk, type Dil } from '@/lib/i18n';
 import { baglantiDili } from '@/lib/i18n/sunucu';
 import { paylasilanListe } from '@/lib/paylasim-sunucu';
 import { RENK, fotoVerisi, yaziTipleri } from '@/lib/gorsel-sunucu';
@@ -18,7 +18,7 @@ import { RENK, fotoVerisi, yaziTipleri } from '@/lib/gorsel-sunucu';
 export const dynamic = 'force-dynamic';
 const size = { width: 1200, height: 630 };
 
-function Basamak({ kayit, sira, foto }: { kayit: PaylasilanKayit; sira: number; foto: string | null }) {
+function Basamak({ kayit, sira, foto, dil }: { kayit: PaylasilanKayit; sira: number; foto: string | null; dil: Dil }) {
   const sampiyon = sira === 1;
   return (
     <div
@@ -62,7 +62,7 @@ function Basamak({ kayit, sira, foto }: { kayit: PaylasilanKayit; sira: number; 
             fontSize: 30,
           }}
         >
-          {brandInitials(kayit.ad)}
+          {brandInitials(kayit.ad, dil)}
         </div>
       )}
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
@@ -152,7 +152,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ kod: s
         {/* Sağ: ilk üç */}
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 18, flex: 1, minWidth: 0 }}>
           {ilkUc.length > 0 ? (
-            ilkUc.map((k, i) => <Basamak key={k.id} kayit={k} sira={i + 1} foto={fotolar[i]} />)
+            ilkUc.map((k, i) => <Basamak dil={dil} key={k.id} kayit={k} sira={i + 1} foto={fotolar[i]} />)
           ) : (
             <div style={{ display: 'flex', fontSize: 36, color: RENK.soluk }}>{t.paylasimSayfasi.siralamaYok}</div>
           )}

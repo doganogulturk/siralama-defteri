@@ -22,6 +22,7 @@ import { useAuth } from '@/hooks/useAuth';
 import ModGecisi from './oyna/ModGecisi';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { useDegerlendirmeAni } from '@/hooks/useDegerlendirmeAni';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
 import { OyunSimgesi, Simge } from '@/components/Simge';
 
@@ -69,6 +70,7 @@ export default function DogruSiraOyun({ slug, tohum: adresTohumu, arkadas }: {
   }, [adresTohumu, arkadas, slug]);
 
   const secim = useMemo(() => (tohum ? maddeleriSec(slug, tohum) : []), [slug, tohum]);
+  useDegerlendirmeAni(asama, asama === 'sonuc' && puanla(liste, secim, dizilis).uyum >= 50);
 
   const basla = (yeni: string) => {
     titret('dokunus');

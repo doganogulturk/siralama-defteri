@@ -1,5 +1,5 @@
 import { sonGirisSaglayicisi } from './auth';
-import { simdikiDil } from './i18n';
+import { simdikiDil, type Dil } from './i18n';
 import { type GirisDurumu, type Olay, type OlayOzellikleri } from './olcum-olaylar';
 import { MOBIL } from './site';
 import { supabase } from './supabase';
@@ -38,7 +38,7 @@ export type Bekleyen = {
   ozellikler: object;
   zaman: string;
   oturum_id: string;
-  dil: 'tr' | 'en';
+  dil: Dil;
 };
 
 export type Oturum = { id: string; son: number };

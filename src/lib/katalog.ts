@@ -2,6 +2,7 @@ import { korListeleri, type KorListe } from './kor';
 import { ADET, dogruDizi, dogruSiraListeleri, maddeleriSec, type DogruSiraListe } from './dogru-sira';
 import { uretec } from './sayilar';
 import type { Dil } from './i18n';
+import { DOGRU_SIRA_LISTELERI } from './dogru-sira-listeler';
 
 /*
  * Oyunların ortak kataloğu: "neyi sıralıyorsun". Modlar ("nasıl sıralıyorsun": Kör Sıralama,
@@ -39,6 +40,20 @@ export const katalog = (dil: Dil): KatalogListe[] => [
   ...korListeleri(dil).map(zevkten),
   ...dogruSiraListeleri(dil).map(dogrudan),
 ];
+
+/** Türkçe dışındaki dillerde Oyna'nın sırası: önce herkesin tanıdığı listeler; burada olmayanlar (Türk mutfağı, Türkiye) sonda. */
+const EVRENSEL_SIRA = [
+  'pizza-malzemeleri', 'dondurma-cesitleri', 'film-turleri', 'dunya-yemekleri', 'super-gucler', 'dunya-sehirleri', 'meyveler', 'sporlar', 'gunun-anlari',
+  'ulke-nufusu', 'ulke-yuzolcumu', 'gunes-sistemi', 'daglar', 'elementler', 'olimpiyatlar',
+];
+const YEREL = new Set(DOGRU_SIRA_LISTELERI.filter(l => l.yerel).map(l => l.slug));
+
+/** Oyna'da görünen katalog. Türkçede hepsi; öbür dillerde Türkiye'ye özgü bilgi listeleri (`yerel`) yok, sıra evrensel. */
+export function gorunenKatalog(dil: Dil): KatalogListe[] {
+  if (dil === 'tr') return katalog(dil);
+  const yer = (l: KatalogListe) => { const i = EVRENSEL_SIRA.indexOf(l.slug); return i < 0 ? EVRENSEL_SIRA.length : i; };
+  return katalog(dil).filter(l => !YEREL.has(l.slug)).sort((a, b) => yer(a) - yer(b));
+}
 
 export const katalogListesi = (slug: string, dil: Dil): KatalogListe | null =>
   katalog(dil).find(l => l.slug === slug) ?? null;

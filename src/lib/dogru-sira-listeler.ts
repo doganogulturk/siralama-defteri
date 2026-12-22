@@ -1,4 +1,3 @@
-import type { Dil } from './i18n';
 import { ISLEM_HAVUZU } from './islemler';
 
 /*
@@ -39,7 +38,10 @@ export interface DogruSiraTanimi {
    * olabilir (56 = 7 × 8 = 93 − 37), günün listesi dönüşüne girmiyor; kendi günlük kartı var.
    */
   uretilmis?: true;
-  metin: Record<Dil, {
+  /** Türkiye'ye özgü: öbür dillerde Oyna'da ve günün listesinde yok, doğrudan bağlantısı her dilde açılıyor. */
+  yerel?: true;
+  /** Türkçe ve İngilizce; öbür diller `i18n/icerik/`de. */
+  metin: Record<'tr' | 'en', {
     ad: string;
     /** Oyunun sorusu: "En kalabalıktan en aza sırala". */
     soru: string;
@@ -136,7 +138,7 @@ export const DOGRU_SIRA_LISTELERI: DogruSiraTanimi[] = [
     ],
   },
   {
-    slug: 'il-nufusu', simge: '👥', renk: '#c2410c', yon: 'azalan', bicim: 'kisi', ayrim: { oran: 0.05 },
+    slug: 'il-nufusu', simge: '👥', renk: '#c2410c', yon: 'azalan', bicim: 'kisi', ayrim: { oran: 0.05 }, yerel: true,
     metin: {
       tr: { ad: 'İllerin nüfusu', soru: 'En kalabalıktan en aza sırala.', ust: 'En kalabalık', alt: 'En az', kaynak: 'TÜİK Adrese Dayalı Nüfus Kayıt Sistemi · 31 Aralık 2025' },
       en: { ad: 'Turkish provinces by population', soru: 'Order from most to least populous.', ust: 'Most populous', alt: 'Least', kaynak: 'TurkStat Address Based Population Registration System · 31 December 2025' },
@@ -203,7 +205,7 @@ export const DOGRU_SIRA_LISTELERI: DogruSiraTanimi[] = [
     ],
   },
   {
-    slug: 'padisahlar', simge: '👑', renk: '#9f1239', yon: 'artan', bicim: 'yil', ayrim: { fark: 1 },
+    slug: 'padisahlar', simge: '👑', renk: '#9f1239', yon: 'artan', bicim: 'yil', ayrim: { fark: 1 }, yerel: true,
     metin: {
       tr: { ad: 'Osmanlı padişahları', soru: 'Tahta çıkış sırasına göre, ilkten sona sırala.', ust: 'İlk', alt: 'Son', kaynak: 'Tahta çıkış yılları' },
       en: { ad: 'Ottoman sultans', soru: 'Order by accession, first to last.', ust: 'First', alt: 'Last', kaynak: 'Years of accession' },
@@ -317,7 +319,34 @@ export const DOGRU_SIRA_LISTELERI: DogruSiraTanimi[] = [
     ],
   },
   {
-    // Üretilen liste (`lib/islemler.ts`): dört işlem, sonuçlar 10–100. Adlar iki dilde aynı.
+    // Yalnızca bir kez ev sahibi olmuş şehirler: tarihi tartışmasız olsun (Paris, Londra, Los Angeles, Atina, Tokyo yok).
+    slug: 'olimpiyatlar', simge: '🏅', renk: '#b45309', yon: 'artan', bicim: 'yil', ayrim: { fark: 1 },
+    metin: {
+      tr: { ad: 'Yaz Olimpiyatları', soru: 'Ev sahibi şehirleri eskiden yeniye sırala.', ust: 'En eski', alt: 'En yeni', kaynak: 'Ev sahipliği yılları' },
+      en: { ad: 'Summer Olympics', soru: 'Order the host cities from oldest to newest.', ust: 'Oldest', alt: 'Newest', kaynak: 'Years of the Games' },
+    },
+    maddeler: [
+      m('St. Louis', 'St. Louis', 1904),
+      m('Anvers', 'Antwerp', 1920),
+      m('Amsterdam', 'Amsterdam', 1928),
+      m('Berlin', 'Berlin', 1936),
+      m('Helsinki', 'Helsinki', 1952),
+      m('Melbourne', 'Melbourne', 1956),
+      m('Roma', 'Rome', 1960),
+      m('Meksiko', 'Mexico City', 1968),
+      m('Münih', 'Munich', 1972),
+      m('Montreal', 'Montreal', 1976),
+      m('Moskova', 'Moscow', 1980),
+      m('Seul', 'Seoul', 1988),
+      m('Barselona', 'Barcelona', 1992),
+      m('Atlanta', 'Atlanta', 1996),
+      m('Sidney', 'Sydney', 2000),
+      m('Pekin', 'Beijing', 2008),
+      m('Rio de Janeiro', 'Rio de Janeiro', 2016),
+    ],
+  },
+  {
+    // Üretilen liste (`lib/islemler.ts`): dört işlem, sonuçlar 10–100. Adlar her dilde aynı.
     slug: 'islemler', simge: '🧮', renk: '#9333ea', yon: 'artan', bicim: 'sayi', ayrim: { fark: 1 }, uretilmis: true,
     metin: {
       tr: { ad: 'İşlemler', soru: 'Sonuca göre en küçükten en büyüğe sırala.', ust: 'En küçük', alt: 'En büyük', kaynak: 'Dört işlem · sonuçlar 10–100 arası, bölmeler tam' },

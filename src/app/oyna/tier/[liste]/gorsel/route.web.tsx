@@ -5,7 +5,7 @@ import { klasikRenk } from '@/lib/kademe';
 import { tohumGecerli } from '@/lib/sayilar';
 import { DIL_PARAMETRE, sozluk } from '@/lib/i18n';
 import { baglantiDili } from '@/lib/i18n/sunucu';
-import { RENK, yaziTipleri } from '@/lib/gorsel-sunucu';
+import { RENK, yaziTipleri, gorselUzunluk } from '@/lib/gorsel-sunucu';
 import { GorselLogo } from '@/lib/gorsel-parcalari';
 
 /*
@@ -80,7 +80,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ liste:
       {kor ? t.korEtiket : t.etiket}
     </div>
   );
-  const adBoyu = (taban: number) => (liste.ad.length > 22 ? taban * 0.62 : liste.ad.length > 14 ? taban * 0.78 : taban);
+  const adBoyu = (taban: number) => (gorselUzunluk(liste.ad) > 22 ? taban * 0.62 : gorselUzunluk(liste.ad) > 14 ? taban * 0.78 : taban);
 
   if (kart) {
     return new ImageResponse(

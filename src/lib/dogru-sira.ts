@@ -1,6 +1,7 @@
 import { DOGRU_SIRA_LISTELERI, type Bicim, type DogruSiraTanimi } from './dogru-sira-listeler';
 import { gunlukMu, tohumTarihi, uretec } from './sayilar';
 import { dilEtiketi, type Dil } from './i18n';
+import { ICERIK } from './i18n/icerik';
 
 /*
  * Doğru Sıra: doğru cevabı olan sıralamalar (ülkelerin nüfusu, padişahlar…). Listenin
@@ -31,11 +32,14 @@ export interface DogruSiraListe {
   maddeler: { ad: string; deger: number }[];
 }
 
-const cevir = (t: DogruSiraTanimi, dil: Dil): DogruSiraListe => ({
-  slug: t.slug, simge: t.simge, renk: t.renk, yon: t.yon, bicim: t.bicim,
-  ...t.metin[dil],
-  maddeler: t.maddeler.map(x => ({ ad: x[dil], deger: x.deger })),
-});
+const cevir = (t: DogruSiraTanimi, dil: Dil): DogruSiraListe => {
+  const ortak = { slug: t.slug, simge: t.simge, renk: t.renk, yon: t.yon, bicim: t.bicim };
+  if (dil === 'tr' || dil === 'en') {
+    return { ...ortak, ...t.metin[dil], maddeler: t.maddeler.map(x => ({ ad: x[dil], deger: x.deger })) };
+  }
+  const { maddeler: adlar, ...metin } = ICERIK[dil].dogruSira[t.slug];
+  return { ...ortak, ...metin, maddeler: t.maddeler.map((x, i) => ({ ad: adlar[i] ?? x.en, deger: x.deger })) };
+};
 
 export const dogruSiraListeleri = (dil: Dil) => DOGRU_SIRA_LISTELERI.map(t => cevir(t, dil));
 
@@ -116,44 +120,57 @@ export function puanla(liste: Pick<DogruSiraListe, 'yon' | 'maddeler'>, secim: n
 
 /**
  * Günün listesi: günler listeler arasında sırayla dönüyor; o gün herkes aynı listeyi aynı
- * maddelerle oynuyor (tohum günün tarihi). Tarih günlük tohumdan, yoksa null.
+ * maddelerle oynuyor (tohum günün tarihi). Tarih günlük tohumdan, yoksa null. Türkiye'ye özgü listenin (iller,
+ * padişahlar) gününde öbür diller evrensel bir listeyi oynuyor; bir önceki ve sonraki günün listesi olmayanlardan.
  */
-export function gununListesi(tohum: string): string | null {
+export function gununListesi(tohum: string, dil: Dil): string | null {
   const tarih = gunlukMu(tohum) ? tohumTarihi(tohum) : null;
   if (!tarih) return null;
   const gun = Math.floor(Date.parse(`${tarih}T00:00:00Z`) / 86_400_000);
   // Üretilen listeler (İşlemler) dönüşte yok: kendi günlük kartları var. Süzmek dönüşü
   // değiştirmiyor, çünkü onlar dizinin sonunda.
   const donus = DOGRU_SIRA_LISTELERI.filter(l => !l.uretilmis);
-  return donus[gun % donus.length].slug;
+  const n = donus.length;
+  const bugun = donus[gun % n];
+  if (dil === 'tr' || !bugun.yerel) return bugun.slug;
+  const yedekler = donus.filter(l => !l.yerel && l !== donus[(gun + 1) % n] && l !== donus[(gun + n - 1) % n]);
+  return yedekler[Math.floor(gun / n) % yedekler.length].slug;
 }
 
-/** Yüzde: Türkçede işaret önde ("%82"), İngilizcede arkada ("82%"). */
-export const yuzde = (u: number, dil: Dil) => (dil === 'tr' ? `%${u}` : `${u}%`);
+/** Yüzde: Türkçede işaret önde ("%82"); Almanca, Fransızca ve İspanyolcada arada bölünmez boşluk ("82 %"); öbürlerinde "82%". */
+export const yuzde = (u: number, dil: Dil) =>
+  (dil === 'tr' ? `%${u}` : dil === 'de' || dil === 'fr' || dil === 'es' ? `${u}\u00a0%` : `${u}%`);
 
-const KELIME: Record<Dil, { milyar: string; milyon: string; bin: string }> = {
-  tr: { milyar: 'milyar', milyon: 'milyon', bin: 'bin' },
-  en: { milyar: 'billion', milyon: 'million', bin: 'thousand' },
-};
+/** Büyük sayının okunur hâli, dilin kendi kelimeleriyle: "1,45 milyar", "87,5 million", "14億5090万". */
+function kisaSayi(n: number, kesir: number, dil: Dil): string {
+  if (dil === 'ja' || dil === 'ko') {
+    // Doğu Asya'da basamaklar on binde bir bölünüyor (万 / 만, 億 / 억).
+    const [on_bin, yuz_milyon] = dil === 'ja' ? ['万', '億'] : ['만', '억'];
+    const toplam = Math.round(n / 1e4);
+    const buyuk = Math.floor(toplam / 1e4);
+    const kucuk = toplam % 1e4;
+    return [buyuk && `${buyuk}${yuz_milyon}`, kucuk && `${kucuk}${on_bin}`].filter(Boolean).join(dil === 'ko' ? ' ' : '');
+  }
+  return new Intl.NumberFormat(dilEtiketi(dil), { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: kesir }).format(n);
+}
+/** "57,9 millions de km": Latin dillerinde milyondan sonra birimden önce edat. */
+const BIRIM_ARASI: Partial<Record<Dil, string>> = { fr: ' de ', es: ' de ', pt: ' de ', it: ' di ', ja: '', ko: ' ' };
 
 /** Değerin okunur hâli: "1,45 milyar", "87,5 milyon", "823 bin", "8.849 m", "778,5 milyon km". */
 export function degerYaz(bicim: Bicim, deger: number, dil: Dil): string {
   const s = (n: number, kesir = 0) =>
     n.toLocaleString(dilEtiketi(dil), { minimumFractionDigits: 0, maximumFractionDigits: kesir });
-  const k = KELIME[dil];
+  const arasi = BIRIM_ARASI[dil] ?? ' ';
   switch (bicim) {
     case 'kisi':
-      if (deger >= 1e9) return `${s(deger / 1e9, 2)} ${k.milyar}`;
-      if (deger >= 1e8) return `${s(deger / 1e6)} ${k.milyon}`;
-      if (deger >= 1e6) return `${s(deger / 1e6, 1)} ${k.milyon}`;
-      if (deger >= 1e3) return `${s(deger / 1e3)} ${k.bin}`;
-      return s(deger);
+      if (deger < (dil === 'ja' || dil === 'ko' ? 1e4 : 1e3)) return s(deger);
+      return kisaSayi(deger, deger >= 1e9 ? 2 : deger >= 1e8 || deger < 1e6 ? 0 : 1, dil);
     case 'km2':
-      return deger >= 1e6 ? `${s(deger / 1e6, 1)} ${k.milyon} km²` : `${s(deger)} km²`;
+      return deger >= 1e6 ? `${kisaSayi(deger, 1, dil)}${arasi}km²` : `${s(deger)} km²`;
     case 'metre':
       return `${s(deger)} m`;
     case 'milyonKm':
-      return deger >= 1000 ? `${s(deger / 1000, 2)} ${k.milyar} km` : `${s(deger, 1)} ${k.milyon} km`;
+      return `${kisaSayi(deger * 1e6, deger >= 1000 ? 2 : 1, dil)}${arasi}km`;
     case 'yil':
       return String(deger);
     default:

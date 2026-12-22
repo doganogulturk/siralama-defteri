@@ -178,6 +178,10 @@ body {
   padding-right: env(safe-area-inset-right);
 }
 body { padding-top: var(--guvenli-ust); }
+/* Korecede satır yalnızca boşlukta bölünür (hecelerin ortasında değil). Japoncada küçük kana ve noktalama satır başına düşmez. */
+:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ja) body { line-break: strict; }
+:lang(ja) p, :lang(ja) li, :lang(ja) h1, :lang(ja) h2 { text-wrap: pretty; }
 /* Ana ekran ve Oyna: tepesi açık, aşağı doğru koyulaşan zemin (yapışkan başlıklı ekranlarda düz). */
 body:has(.mobil-menu, .app-ana, .duzen, .kor) { background: linear-gradient(180deg, var(--bg-ust), var(--bg) 70vh) no-repeat var(--bg); }
 html:has(.mobil-menu, .app-ana, .duzen, .kor)::before { background: var(--bg-ust); }
@@ -558,7 +562,7 @@ a { color: var(--accent-ink); }
   font: 500 0.75rem var(--sans);
 }
 /* Telefonda kategorilerin altında: arama kutusu satırı dolduruyor, yanında Paylaş hapı. */
-.mobile-arama { display: flex; gap: 8px; padding: 10px 0 4px; }
+.mobile-arama { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 4px; }
 /* Telefonda sabit başlığın altındaki, sayfayla kayan kısım: kategori şeridi ve arama satırı. */
 .mobil-arac { padding-bottom: 6px; }
 .mobile-arama .arama { flex: 1; min-width: 0; }
@@ -1051,7 +1055,8 @@ a { color: var(--accent-ink); }
 .raf-ekle:active { scale: 0.9; }
 .raf-ekle:focus-visible { border-radius: 50%; }
 .raf-metin { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
-.raf-metin strong { overflow: hidden; font-family: var(--baslik); letter-spacing: -0.03em; font-size: 1.13rem; font-weight: 800; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+/* Dolgu: taşma gizlenince "g" ve "ş" gibi harflerin kuyruğu kesilmesin. */
+.raf-metin strong { overflow: hidden; font-family: var(--baslik); letter-spacing: -0.03em; font-size: 1.13rem; font-weight: 800; line-height: 1.15; padding-block: 2px 3px; margin-block: -2px -3px; text-overflow: ellipsis; white-space: nowrap; }
 .raf-metin em { font-style: normal; font-size: 0.82rem; color: var(--mute); }
 
 /* Hazır listeler: hiç listesi olmayan kullanıcının ana ekranı (components/defter/HazirListeler.tsx).
@@ -2530,6 +2535,8 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .hakkinda-bas h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
 .hakkinda-surum { font-size: 0.9rem; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
 .hakkinda-gelistirici { max-width: 300px; font-size: 0.8rem; color: var(--mute); }
+.hakkinda-degerlendir { margin: 20px 0 28px; }
+.hakkinda-degerlendir .profil-satir { width: 100%; text-align: left; }
 .surumler { display: flex; flex-direction: column; margin-top: 12px; list-style: none; }
 .surum { display: grid; grid-template-columns: 72px 1fr; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--line); }
 .surum-bas { display: flex; flex-direction: column; gap: 2px; }
@@ -2540,7 +2547,25 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .surum li { font-size: 0.93rem; line-height: 1.55; color: var(--soft); }
 .tn-don { justify-content: center; text-decoration: none; }
 
-/* Dil seçici: Türkçe / English. Giriş ekranının üst çubuğunda, Profil'de, yasal sayfalarda ve Hakkında'da. */
+/* Dil seçici: cihazın seçim listesini açan hap. Misafirin Oyna ekranında, Profil'de ve yasal sayfalarda. */
+.dil-liste { position: relative; display: inline-flex; flex: none; align-items: center; border-radius: var(--pill); background: var(--tint); }
+.dil-liste select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 36px;
+  padding: 6px 32px 6px 14px;
+  border: 0;
+  border-radius: var(--pill);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dil-liste svg { position: absolute; right: 12px; color: var(--mute); pointer-events: none; }
+
+/* Parçalı seçici: tema ve istatistik (Profil). */
 .dil-secici {
   display: inline-flex;
   flex: none;
@@ -4281,6 +4306,11 @@ body:has(.mobil-menu) .kor-sayfa { padding-bottom: calc(110px + env(safe-area-in
 .mobile-arama .sira-tier { margin-left: auto; }
 .mobile-arama:has(.arama):has(.sira-tier) .mobile-paylas { width: 40px; padding: 0; justify-content: center; }
 .mobile-arama:has(.arama):has(.sira-tier) .mobile-paylas span { display: none; }
+/* Uzun düğme adları olan dillerde Paylaş hep simge: Sıra / Tier, Seç ve Paylaş telefonda yan yana sığmıyor. */
+:is(:lang(de), :lang(es), :lang(fr), :lang(it), :lang(pt)) .mobile-arama:has(.sira-tier) .mobile-paylas { width: 40px; padding: 0; justify-content: center; }
+:is(:lang(de), :lang(es), :lang(fr), :lang(it), :lang(pt)) .mobile-arama:has(.sira-tier) .mobile-paylas span { display: none; }
+:is(:lang(es), :lang(pt)) .mobile-arama .sira-tier button { padding: 0 8px; }
+:is(:lang(es), :lang(pt)) .mobile-arama .secim-ac { padding: 0 11px; }
 @media (prefers-reduced-motion: no-preference) {
   .arama { animation: arama-acil 0.18s var(--ease); }
   @keyframes arama-acil { from { opacity: 0.4; clip-path: inset(0 0 0 calc(100% - 40px) round 999px); } }
@@ -4986,6 +5016,8 @@ button.tier-madde:hover { box-shadow: 0 0 0 1px var(--faint); }
     width: 100%; max-width: none; height: 100%; min-height: 0; overflow-y: auto; scrollbar-width: thin;
     padding-top: 32px; padding-inline: max(24px, calc((100% - 688px) / 2));
   }
+  /* Burada sayfa kendi içinde kayıyor ve güvenli alanın altından başlıyor; bir daha eklenince iPad'de çubuk liste adının üstüne iniyordu. */
+  .pt-ust { top: 0; }
   .pt-ekle { right: 48px; }
   .form-screen.pt-akis { width: 520px; height: min(820px, 92dvh); border-radius: var(--r-xl); }
 }

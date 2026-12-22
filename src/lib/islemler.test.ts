@@ -45,7 +45,7 @@ describe('İşlemler havuzu', () => {
       expect(new Set(secim.map(i => l.maddeler[i].deger)).size).toBe(10);
     }
     for (let g = 1; g <= 60; g++) {
-      expect(gununListesi(`g202611${String(g % 28 + 1).padStart(2, '0')}`)).not.toBe('islemler');
+      expect(gununListesi(`g202611${String(g % 28 + 1).padStart(2, '0')}`, 'tr')).not.toBe('islemler');
     }
   });
 });

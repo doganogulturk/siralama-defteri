@@ -90,7 +90,11 @@ export const OYUN = {
   dizi: c('M5 6.5h14A2 2 0 0 1 21 8.5v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM8.5 2.5l3.5 4 3.5-4'),
   kitap: c('M12 6.5c-2-1.6-4.7-2-8-2v13.5c3.3 0 6 .4 8 2 2-1.6 4.7-2 8-2V4.5c-3.3 0-6 .4-8 2zM12 6.5v13.5'),
   restoran: c('M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1.2-3.5 3.7-3.5 7 0 1.7.9 3 3.5 3'),
+  kase: c('M3.5 12h17c0 4-3.5 7-8.5 7s-8.5-3-8.5-7zM8.5 21h7', 'M9.5 9.5L20 5M9 7L18.5 2.5'),
   // Yerler, doğa, tarih, bilim
+  konum: c('M12 21.5c4-4.6 6.5-7.9 6.5-11.5a6.5 6.5 0 0 0-13 0c0 3.6 2.5 6.9 6.5 11.5z', daire(12, 10, 2.3)),
+  simsek: c('M13 2.5L5 13.5h6l-1 8 8.5-11.5h-6z'),
+  madalya: c(daire(12, 15.5, 5.5), 'M9.3 10.6L5.5 3h4L12 8.5 14.5 3h4l-3.8 7.6'),
   kisiler: c(daire(9, 8, 3.3), 'M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6', 'M15.5 4.9a3.3 3.3 0 0 1 0 6.2M17.5 14.3c2 .8 3.5 2.9 3.5 5.7'),
   sehir: c('M3 21h18M5 21V9h5v12M10 21V4h6v17M16 21v-9h3v9'),
   top: c(daire(12, 12, 9), 'M12 8.5l3.3 2.4-1.3 3.9h-4l-1.3-3.9zM12 8.5V3.5M15.3 10.9l4.4-1.4M14 14.8l2.7 3.8M10 14.8l-2.7 3.8M8.7 10.9L4.3 9.5'),
@@ -112,6 +116,7 @@ const EMOJI: Record<string, OyunSimgeAdi> = {
   '🫖': 'cay', '🫧': 'madenSuyu', '🧃': 'gazoz', '🧋': 'kahveBardagi', '🍪': 'biskuvi', '🧇': 'gofret',
   '🍔': 'burger', '🍕': 'pizza', '🧀': 'peynir', '🎬': 'film', '📺': 'dizi', '📚': 'kitap', '🍽': 'restoran', '☕': 'kahve', '🥤': 'bardak', '🥛': 'sut', '🥔': 'patates', '🍫': 'cikolata', '🍦': 'dondurma',
   '🏙': 'sehir', '⚽': 'top', '🌅': 'gundogumu', '🌍': 'dunya', '🗺': 'harita', '🏔': 'dag',
+  '🍜': 'kase', '📍': 'konum', '⚡': 'simsek', '🏅': 'madalya',
   '👑': 'tac', '📜': 'parsomen', '⚗': 'deney', '🪐': 'gezegen',
 };
 

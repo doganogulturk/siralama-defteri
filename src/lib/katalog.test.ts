@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { gercekYerler, katalog, katalogListesi, oyunSecimi, tohumGerekli } from './katalog';
+import { DILLER } from './i18n/diller';
+import { gercekYerler, gorunenKatalog, katalog, katalogListesi, oyunSecimi, tohumGerekli } from './katalog';
 import {
   KOR_TIER_SINIR, ayniKademe, dogruKademeler, tierCoz, tierGruplari, tierYaz, yakinKademe,
 } from './tier-oyun';
@@ -38,15 +39,30 @@ describe('katalog', () => {
     expect(gorulen.size).toBe(corba.havuz.length);
   });
 
-  it('zevk listelerinde havuz otuz, iki dilde aynı uzunlukta ve tekrarsız', () => {
-    const tr = katalog('tr').filter(l => !l.dogru);
-    const en = katalog('en').filter(l => !l.dogru);
-    tr.forEach((l, i) => {
-      expect(l.havuz, l.slug).toHaveLength(30);
-      expect(en[i].havuz, l.slug).toHaveLength(30);
-      expect(new Set(l.havuz).size, l.slug).toBe(30);
-      expect(new Set(en[i].havuz).size, l.slug).toBe(30);
-    });
+  it('zevk listelerinde havuz otuz: her dilde aynı listeler, aynı sıra, tekrarsız ve dolu', () => {
+    const slugler = katalog('tr').map(l => l.slug);
+    for (const dil of DILLER) {
+      const k = katalog(dil);
+      expect(k.map(l => l.slug), dil).toEqual(slugler);
+      for (const l of k.filter(x => !x.dogru)) {
+        expect(l.havuz, `${dil} ${l.slug}`).toHaveLength(30);
+        expect(new Set(l.havuz).size, `${dil} ${l.slug}`).toBe(30);
+        expect(l.havuz.every(a => a.trim().length > 0), `${dil} ${l.slug}`).toBe(true);
+        expect(l.ad, `${dil} ${l.slug}`).toBeTruthy();
+      }
+    }
+  });
+
+  it('oyun ekranı: Türkçede her liste; öbür dillerde evrenseller önde, yalnız Türkiye’yi bilenlerin listeleri yok', () => {
+    expect(gorunenKatalog('tr').map(l => l.slug)).toEqual(katalog('tr').map(l => l.slug));
+    for (const dil of DILLER.filter(d => d !== 'tr')) {
+      const g = gorunenKatalog(dil).map(l => l.slug);
+      expect(new Set(g).size).toBe(g.length);
+      expect(g, dil).not.toContain('il-nufusu');
+      expect(g, dil).not.toContain('padisahlar');
+      expect(g.indexOf('pizza-malzemeleri'), dil).toBeLessThan(g.indexOf('corbalar'));
+      expect(g.length, dil).toBe(katalog(dil).length - 2);
+    }
   });
 
   it('gerçek yerler: doğru cevabı olan listede bir permütasyon, zevk listesinde yok', () => {

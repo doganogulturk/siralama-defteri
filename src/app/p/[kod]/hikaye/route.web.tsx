@@ -1,10 +1,10 @@
 import { ImageResponse } from 'next/og';
 import { brandInitials } from '@/types/item';
 import { PaylasilanKayit, iyelik } from '@/lib/paylasim';
-import { DIL_PARAMETRE, sozluk } from '@/lib/i18n';
+import { DIL_PARAMETRE, sozluk, type Dil } from '@/lib/i18n';
 import { baglantiDili } from '@/lib/i18n/sunucu';
 import { paylasilanListe } from '@/lib/paylasim-sunucu';
-import { RENK, fotoVerisi, yaziTipleri } from '@/lib/gorsel-sunucu';
+import { RENK, fotoVerisi, yaziTipleri, gorselUzunluk } from '@/lib/gorsel-sunucu';
 import { GorselLogo as Logo } from '@/lib/gorsel-parcalari';
 import { kademeliMi } from '@/lib/kademe';
 import { KademeHikayesi } from '@/lib/kademe-gorsel';
@@ -22,8 +22,8 @@ export const dynamic = 'force-dynamic';
 const GENISLIK = 1080;
 const YUKSEKLIK = 1920;
 
-function Kutu({ kayit, foto, boyut, yaricap }: {
-  kayit: PaylasilanKayit; foto: string | null; boyut: number; yaricap: number;
+function Kutu({ kayit, foto, boyut, yaricap, dil }: {
+  kayit: PaylasilanKayit; foto: string | null; boyut: number; yaricap: number; dil: Dil;
 }) {
   return foto ? (
     // eslint-disable-next-line jsx-a11y/alt-text, @next/next/no-img-element
@@ -41,7 +41,7 @@ function Kutu({ kayit, foto, boyut, yaricap }: {
         background: RENK.yuzey2, color: RENK.soluk, fontSize: boyut * 0.3,
       }}
     >
-      {brandInitials(kayit.ad)}
+      {brandInitials(kayit.ad, dil)}
     </div>
   );
 }
@@ -68,7 +68,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ kod: s
   const [sampiyon, ...kalanlar] = ilkBes;
   const t = sozluk(dil);
   const sahip = t.paylasimSayfasi.storySahibi(liste.sahip ? iyelik(liste.sahip.split(' ')[0], dil) : null);
-  const adBoyu = liste.ad.length > 16 ? 120 : liste.ad.length > 10 ? 150 : 190;
+  const adBoyu = gorselUzunluk(liste.ad) > 16 ? 120 : gorselUzunluk(liste.ad) > 10 ? 150 : 190;
 
   return new ImageResponse(
     (
@@ -99,7 +99,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ kod: s
               borderRadius: 44, background: RENK.vurguYikama, border: '3px solid #f3c3ad',
             }}
           >
-            <Kutu kayit={sampiyon} foto={fotolar[0]} boyut={260} yaricap={30} />
+            <Kutu kayit={sampiyon} foto={fotolar[0]} boyut={260} yaricap={30} dil={dil} />
             <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
               <div style={{ fontFamily: 'Instrument Serif', fontSize: 150, lineHeight: 0.8, color: RENK.vurgu }}>1</div>
               <div style={{ fontSize: 30, color: RENK.vurgu, marginTop: 14, letterSpacing: 4 }}>{t.paylasimSayfasi.sampiyonEtiket}</div>
@@ -130,7 +130,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ kod: s
               >
                 {i + 2}
               </div>
-              <Kutu kayit={k} foto={fotolar[i + 1]} boyut={96} yaricap={18} />
+              <Kutu kayit={k} foto={fotolar[i + 1]} boyut={96} yaricap={18} dil={dil} />
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 46, ...tekSatir }}>{k.ad}</div>
                 {k.alt_ad && <div style={{ fontSize: 30, color: RENK.soluk, ...tekSatir }}>{k.alt_ad}</div>}

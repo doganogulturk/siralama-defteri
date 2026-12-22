@@ -1,10 +1,13 @@
 import type { Dil } from './i18n';
 
-/** Bir sürüm: numarası, çıktığı ay ve öne çıkan değişiklikleri, iki dilde. */
+/** Dile göre metin: Türkçesi ve İngilizcesi hep var, öbür diller o dil geldikten sonraki sürümlerde (1.5'ten beri). */
+type Cevrili<T> = Record<'tr' | 'en', T> & Partial<Record<Dil, T>>;
+
+/** Bir sürüm: numarası, çıktığı ay ve öne çıkan değişiklikleri. */
 export interface Surum {
   surum: string;
-  tarih: Record<Dil, string>;
-  maddeler: Record<Dil, string[]>;
+  tarih: Cevrili<string>;
+  maddeler: Cevrili<string[]>;
 }
 
 /**
@@ -13,6 +16,69 @@ export interface Surum {
  * 1.0 öncesi numaralar sonradan, commit geçmişindeki dönemlerden verildi; o zamanlar yalnızca web vardı.
  */
 export const SURUMLER: Surum[] = [
+  {
+    surum: '1.5',
+    tarih: {
+      tr: 'Aralık 2026',
+      en: 'December 2026',
+      de: 'Dezember 2026',
+      es: 'Diciembre de 2026',
+      fr: 'Décembre 2026',
+      it: 'Dicembre 2026',
+      pt: 'Dezembro de 2026',
+      ja: '2026年12月',
+      ko: '2026년 12월',
+    },
+    maddeler: {
+      tr: [
+        'Yedi yeni dil: Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Japonca ve Korece. Profil\'den değiştirebilirsin.',
+        'Yeni listeler: pizza malzemeleri, dondurma çeşitleri, film türleri, süper güçler ve daha fazlası.',
+        'Hakkında sayfasından uygulamayı App Store\'da değerlendirebilirsin.',
+        'Telefonu Türkçe olmayanlarda simgenin altındaki ad artık Blind Ranking.',
+      ],
+      en: [
+        'Seven new languages: German, French, Spanish, Italian, Portuguese, Japanese and Korean. Change it in Profile.',
+        'New lists: pizza toppings, ice cream flavors, movie genres, superpowers and more. Ready-made lists now fit every country.',
+        'You can rate the app on the App Store from the About page.',
+        'The name under the icon is now Blind Ranking; inside, it is still Sıralama Defteri.',
+      ],
+      de: [
+        'Die App gibt es jetzt auf Deutsch.',
+        'Neue Listen: Pizzabeläge, Eissorten, Filmgenres, Superkräfte und mehr.',
+        'Auf der Seite „Über“ kannst du die App im App Store bewerten.',
+      ],
+      es: [
+        'La app ya está en español.',
+        'Listas nuevas: ingredientes de pizza, sabores de helado, géneros de cine, superpoderes y más.',
+        'Desde la página «Acerca de» puedes valorar la app en el App Store.',
+      ],
+      fr: [
+        'L’app est maintenant disponible en français.',
+        'Nouvelles listes : garnitures de pizza, parfums de glace, genres de films, super-pouvoirs et plus encore.',
+        'Depuis la page « À propos », tu peux noter l’app sur l’App Store.',
+      ],
+      it: [
+        'L’app ora è disponibile in italiano.',
+        'Nuove liste: ingredienti per la pizza, gusti di gelato, generi di film, superpoteri e altro ancora.',
+        'Dalla pagina Informazioni puoi valutare l’app sull’App Store.',
+      ],
+      pt: [
+        'O app agora está disponível em português.',
+        'Novas listas: ingredientes de pizza, sabores de sorvete, gêneros de filmes, superpoderes e mais.',
+        'Na página Sobre, você pode avaliar o app na App Store.',
+      ],
+      ja: [
+        '日本語に対応しました。',
+        '新しいリスト：ピザの具、アイスの味、映画のジャンル、超能力など。',
+        '「このアプリについて」からApp Storeで評価できます。',
+      ],
+      ko: [
+        '이제 한국어로 사용할 수 있어요.',
+        '새 리스트: 피자 토핑, 아이스크림 맛, 영화 장르, 초능력 등.',
+        '‘앱 정보’에서 App Store 평가를 남길 수 있어요.',
+      ],
+    },
+  },
   {
     surum: '1.4',
     tarih: { tr: 'Aralık 2026', en: 'December 2026' },
@@ -165,6 +231,14 @@ export const SURUMLER: Surum[] = [
 
 /** Şu anki sürüm: geçmişin en üstündeki. */
 export const GUNCEL_SURUM = SURUMLER[0].surum;
+
+/** Bir dilde gösterilecek sürümler: o dil gelmeden önceki sürümler yok. */
+export const surumGecmisi = (dil: Dil) =>
+  SURUMLER.flatMap(({ surum, tarih, maddeler }) => {
+    const t = tarih[dil];
+    const m = maddeler[dil];
+    return t && m ? [{ surum, tarih: t, maddeler: m }] : [];
+  });
 
 /** "1.10" > "1.9": sürümleri sayı sayı karşılaştırır. */
 export function surumKarsilastir(a: string, b: string): number {

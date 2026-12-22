@@ -86,8 +86,11 @@ export const paylasimBasligi = (liste: Pick<PaylasilanListe, 'ad' | 'sahip'>, di
 /** İngilizce iyelik: "Doğan" → "Doğan's", "James" → "James'". */
 export const englishPossessive = (ad: string) => (/s$/i.test(ad) ? `${ad}'` : `${ad}'s`);
 
-/** Adın iyelik hâli, dile göre: "Doğan'ın" ya da "Doğan's". */
-export const iyelik = (ad: string, dil: Dil = simdikiDil()) => (dil === 'en' ? englishPossessive(ad) : tamlayan(ad));
+/**
+ * Adın iyelik hâli, dile göre: "Doğan'ın", "Doğan's". Öbür dillerde ad yalın kalıyor; ilgeci ya da eki cümlenin
+ * kendisi veriyor ("Rangliste von Doğan", "Doğanさんのランキング").
+ */
+export const iyelik = (ad: string, dil: Dil = simdikiDil()) => (dil === 'tr' ? tamlayan(ad) : dil === 'en' ? englishPossessive(ad) : ad);
 
 /** "Doğan'ın sıralaması" / "Doğan's ranking"; sahip bilinmiyorsa "Bir sıralama". */
 export const sahibinSiralamasi = (sahip: string | null, dil: Dil = simdikiDil()) => {

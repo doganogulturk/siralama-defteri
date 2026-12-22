@@ -1,7 +1,7 @@
 import { Kademe, brandInitials } from '@/types/item';
 import { PaylasilanKayit, PaylasilanListe, iyelik } from './paylasim';
 import { sozluk, type Dil } from './i18n';
-import { RENK, fotoVerisi } from './gorsel-sunucu';
+import { RENK, fotoVerisi, gorselUzunluk } from './gorsel-sunucu';
 import { GorselLogo } from './gorsel-parcalari';
 import { kademeGorselYerlesimi, kademeGruplari, klasikRenk } from './kademe';
 
@@ -28,7 +28,7 @@ const ICERIK_GENISLIK = 1080 - KENAR * 2 - ETIKET - 2;
 const etiketBoyu = (etiket: string, satir: number) =>
   Math.min(satir * 0.62, etiket.length <= 2 ? 96 : Math.max(30, 96 - (etiket.length - 2) * 14));
 
-function Kutucuk({ kayit, foto, kutu }: { kayit: PaylasilanKayit; foto: string | null; kutu: number }) {
+function Kutucuk({ kayit, foto, kutu, dil }: { kayit: PaylasilanKayit; foto: string | null; kutu: number; dil: Dil }) {
   if (foto) {
     // eslint-disable-next-line jsx-a11y/alt-text, @next/next/no-img-element
     return <img src={foto} width={kutu} height={kutu} style={{ borderRadius: 12, objectFit: 'cover' }} />;
@@ -44,7 +44,7 @@ function Kutucuk({ kayit, foto, kutu }: { kayit: PaylasilanKayit; foto: string |
         textAlign: 'center', overflow: 'hidden',
       }}
     >
-      {kucuk ? brandInitials(kayit.ad) : kayit.ad}
+      {kucuk ? brandInitials(kayit.ad, dil) : kayit.ad}
     </div>
   );
 }
@@ -64,7 +64,7 @@ export async function KademeHikayesi({ liste, kademeler, dil, site }: {
   const fotolar = new Map(await Promise.all(
     gosterilenler.flat().map(async k => [k.id, await fotoVerisi(k.fotograf_url)] as const)));
   const sahip = t.paylasimSayfasi.storySahibi(liste.sahip ? iyelik(liste.sahip.split(' ')[0], dil) : null);
-  const adBoyu = liste.ad.length > 18 ? 76 : liste.ad.length > 11 ? 96 : 120;
+  const adBoyu = gorselUzunluk(liste.ad) > 18 ? 76 : gorselUzunluk(liste.ad) > 11 ? 96 : 120;
 
   return (
     <div
@@ -105,7 +105,7 @@ export async function KademeHikayesi({ liste, kademeler, dil, site }: {
                   border: `${CERCEVE}px solid ${RENK.cizgi}`, borderLeft: 'none',
                 }}
               >
-                {gosterilenler[i].map(k => <Kutucuk key={k.id} kayit={k} foto={fotolar.get(k.id) ?? null} kutu={yer.kutu} />)}
+                {gosterilenler[i].map(k => <Kutucuk key={k.id} kayit={k} foto={fotolar.get(k.id) ?? null} kutu={yer.kutu} dil={dil} />)}
                 {yer.gizlenen[i] > 0 && (
                   <div
                     style={{

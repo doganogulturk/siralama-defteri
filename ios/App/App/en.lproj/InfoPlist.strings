@@ -1,4 +1,5 @@
-/* iOS izin pencerelerinin İngilizce metinleri (Info.plist'teki anahtarlar). */
+/* Simgenin altındaki ad (App Store'daki İngilizce adla uyumlu olmalı) ve izin pencerelerinin İngilizce metinleri (Info.plist'teki anahtarlar). */
+"CFBundleDisplayName" = "Blind Ranking";
 "NSCameraUsageDescription" = "The camera is used for Blind Ranking with camera and for taking photos of your entries.";
 "NSMicrophoneUsageDescription" = "The microphone records your voice in the Blind Ranking with camera video.";
 "NSPhotoLibraryAddUsageDescription" = "Lets you save your game videos and share images to your photo library.";

@@ -17,6 +17,7 @@ import { useAuth } from '@/hooks/useAuth';
 import KorKamera, { KameraDugmesi, useKameraVar } from './KorKamera';
 import { paylasimKoku, paylasimSayfasi, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { useDegerlendirmeAni } from '@/hooks/useDegerlendirmeAni';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
 
 type Asama = 'giris' | 'oyun' | 'sonuc';
@@ -56,6 +57,7 @@ export default function KorListeOyun({ kod, listeAdi, sahip, kayitlar, arkadas }
   const [kameraAnahtari, setKameraAnahtari] = useState(0);
   const kameraVar = useKameraVar();
   useOyunOlcumu(asama, { mod: 'kor_liste', kamera, arkadas: !!arkadas });
+  useDegerlendirmeAni(asama, !kamera);
   const dil = useDilim();
   const kimin = sahip ? iyelik(sahip, dil) : null;
   const arkadasUyumu = useMemo(() => (arkadas ? korUyum(arkadas) : null), [arkadas]);

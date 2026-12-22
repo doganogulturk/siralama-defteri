@@ -5,16 +5,18 @@ Boyut 6,3 inç (iPhone 18 Pro): 1206x2622. Tasarım 1320x2868 ızgarasında yap�
 
 Kullanım: python3 scripts/magaza/ciz.py [dil ...]
   build/magaza/ham/<dil>/<ekran>.png  ->  build/magaza/slayt/<dil>/<ekran>.png  (+ build/magaza/slayt/<dil>-pafta.png)
-Ham ekranlar simülatörden `xcrun simctl io <cihaz> screenshot` ile alınır (docs/magaza.md).
+Ham ekranlar `node scripts/magaza/cek.mjs` ile çekilir (Türkçeninkiler 1.4'te simülatörden alındı; docs/magaza.md).
+Slaytın adındaki sayı mağazadaki sırasıdır.
 """
 import html
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
 
-from metinler import METIN, SIRA
+from metinler import METIN, sira
 
 BURASI = Path(__file__).parent
 KOK = BURASI.parent.parent
@@ -35,7 +37,7 @@ html {{ zoom: {zoom}; }}
 html, body {{ overflow: hidden; }}
 body {{
   width: {DW}px; height: {DH}px; position: relative;
-  font-family: Manrope, sans-serif;
+  font-family: Manrope, {yazi}, sans-serif;
   background:
     radial-gradient(1000px 820px at 92% -6%, rgba(240, 112, 63, 0.20), transparent 70%),
     radial-gradient(900px 760px at -12% 34%, rgba(255, 255, 255, 0.95), transparent 70%),
@@ -65,25 +67,29 @@ SIGDIR = """<script>
   // Uzun başlık kutuya sığana kadar küçülür.
   const h = document.querySelector("h1"), t = document.getElementById("baslik");
   let boy = 118;
-  while ((t.offsetHeight > h.clientHeight || t.scrollWidth > h.clientWidth) && boy > 56) {
+  while ((t.offsetHeight > h.clientHeight || [...h.querySelectorAll("em")].some((e) => e.offsetWidth > h.clientWidth)) && boy > 56) {
     boy -= 2; h.style.fontSize = boy + "px";
   }
 </script></body></html>"""
 
 
+# Manrope'ta olmayan harfler için, uygulamadaki gibi cihazın yazı tipi.
+YAZI = {"ja": '"Hiragino Sans"', "ko": '"Apple SD Gothic Neo"'}
+
+
 def baslik_html(metin: str) -> str:
-    return html.escape(metin).replace("[", "<em>").replace("]", "</em>")
+    return html.escape(metin).replace("[", "<em>").replace("]", "</em>").replace("|", "<wbr>")
 
 
-def ciz(dil: str, ekran: str) -> Path:
+def ciz(dil: str, ekran: str, no: int) -> Path:
     ham = HAM / dil / f"{ekran}.png"
     sayfa = BURASI / f"_slayt-{dil}-{ekran}.html"
     govde = (
         f'<h1><span id="baslik">{baslik_html(METIN[dil][ekran])}</span></h1>\n'
         f'<div class="telefon"><img src="{ham.as_uri()}"></div>'
     )
-    sayfa.write_text(BAS.format(dil=dil, zoom=W / DW, DW=DW, DH=DH) + govde + SIGDIR, encoding="utf-8")
-    cikti = CIKTI / dil / f"{ekran}.png"
+    sayfa.write_text(BAS.format(dil=dil, yazi=YAZI.get(dil, "sans-serif"), zoom=W / DW, DW=DW, DH=DH) + govde + SIGDIR, encoding="utf-8")
+    cikti = CIKTI / dil / f"{no:02d}{ekran[2:]}.png"
     cikti.parent.mkdir(parents=True, exist_ok=True)
     try:
         subprocess.run(
@@ -113,11 +119,17 @@ def pafta(dil: str) -> Path:
     return cikti
 
 
+def hepsi(dil: str) -> None:
+    for eski in (CIKTI / dil).glob("*.png"):
+        eski.unlink()  # Sıra değişince eski numaralı slayt kalmasın.
+    var = [e for e in sira(dil) if (HAM / dil / f"{e}.png").exists()]
+    if len(var) < len(sira(dil)):
+        print(f"{dil}: {len(sira(dil)) - len(var)} ham ekran eksik")
+    for no, ekran in enumerate(var, 1):
+        ciz(dil, ekran, no)
+    print(pafta(dil))
+
+
 if __name__ == "__main__":
-    for dil in sys.argv[1:] or list(METIN):
-        for ekran in SIRA:
-            if not (HAM / dil / f"{ekran}.png").exists():
-                print(f"atlandı (ham yok): {dil}/{ekran}")
-                continue
-            ciz(dil, ekran)
-        print(pafta(dil))
+    with ThreadPoolExecutor(4) as havuz:
+        list(havuz.map(hepsi, sys.argv[1:] or list(METIN)))

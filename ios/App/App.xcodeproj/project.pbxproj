@@ -20,6 +20,7 @@
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		C1BBE3A43FB34F07F85CCE78 /* UygulamaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C38D8900D54E6D3D76B363E /* UygulamaViewController.swift */; };
 		DDD6C4E70E5365DB9C09D789 /* AppleGirisi.swift in Sources */ = {isa = PBXBuildFile; fileRef = E48D7824C03E3730C9168873 /* AppleGirisi.swift */; };
+		A7D3E1C05B8F4E2196C40D12 /* Degerlendirme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B81F6A2D7C934E50A3E7F419 /* Degerlendirme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -39,7 +40,15 @@
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		E48D7824C03E3730C9168873 /* AppleGirisi.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppleGirisi.swift; sourceTree = "<group>"; };
+		B81F6A2D7C934E50A3E7F419 /* Degerlendirme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Degerlendirme.swift; sourceTree = "<group>"; };
 		F04EB7ACCD92320152AF981A /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9FC11A0C88345695C590651B /* de */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		0DE3C15D2246F528E70B6BE5 /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AF49B7BDE0BA8CA5B27F790F /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		23CA448823E82107F5DB8BF3 /* it */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E7B211764F3BFFBB6EAE85D8 /* pt-BR */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C7D29425449E6BEB37372F5D /* ja */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2A7EE6C22C2D488B5221575B /* ko */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,6 +94,7 @@
 				5DA1C0DE2F00000100000002 /* PrivacyInfo.xcprivacy */,
 				50B271D01FEDC1A000F3C39B /* public */,
 				E48D7824C03E3730C9168873 /* AppleGirisi.swift */,
+				B81F6A2D7C934E50A3E7F419 /* Degerlendirme.swift */,
 				1C38D8900D54E6D3D76B363E /* UygulamaViewController.swift */,
 				2DDB8B18CE8C5C8971DC0B14 /* App.entitlements */,
 				68515DB12D8CAE1EED23A514 /* InfoPlist.strings */,
@@ -139,6 +149,13 @@
 				en,
 				Base,
 				tr,
+				de,
+				es,
+				fr,
+				it,
+				"pt-BR",
+				ja,
+				ko,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
@@ -179,6 +196,7 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 				DDD6C4E70E5365DB9C09D789 /* AppleGirisi.swift in Sources */,
+				A7D3E1C05B8F4E2196C40D12 /* Degerlendirme.swift in Sources */,
 				C1BBE3A43FB34F07F85CCE78 /* UygulamaViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -207,6 +225,13 @@
 			children = (
 				16EBE5250A773214C0FFA228 /* tr */,
 				F04EB7ACCD92320152AF981A /* en */,
+				9FC11A0C88345695C590651B /* de */,
+				0DE3C15D2246F528E70B6BE5 /* es */,
+				AF49B7BDE0BA8CA5B27F790F /* fr */,
+				23CA448823E82107F5DB8BF3 /* it */,
+				E7B211764F3BFFBB6EAE85D8 /* pt-BR */,
+				C7D29425449E6BEB37372F5D /* ja */,
+				2A7EE6C22C2D488B5221575B /* ko */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -338,7 +363,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4;
+				MARKETING_VERSION = 1.5;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.siralamadefteri.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -362,7 +387,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4;
+				MARKETING_VERSION = 1.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.siralamadefteri.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";

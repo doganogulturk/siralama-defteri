@@ -1,3 +1,5 @@
+import { dilEtiketi, type Dil } from '@/lib/i18n';
+
 /** Listeye özel ek alanın tipi. Yeni tip eklenirse forma ve filtreye de eklenmeli. */
 export type AlanTipi = 'bool' | 'metin';
 
@@ -96,11 +98,11 @@ export const filtreAlanlari = (alanlar: AlanTanimi[]): AlanTanimi[] =>
 export const kategoriBul = (kategoriler: Kategori[], id?: string | null): Kategori | undefined =>
   id ? kategoriler.find(k => k.id === id) : undefined;
 
-/** Fotoğrafsız kaydın yedek görseli: adın ilk iki kelimesinin baş harfleri. */
-export const brandInitials = (ad: string | null | undefined) => {
+/** Fotoğrafsız kaydın yedek görseli: adın ilk iki kelimesinin baş harfleri. Büyük harf dilin kuralıyla (i → İ yalnızca Türkçede). */
+export const brandInitials = (ad: string | null | undefined, dil?: Dil) => {
   const words = (ad || '').trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return '?';
-  return words.slice(0, 2).map(w => w[0]?.toLocaleUpperCase('tr') ?? '').join('') || '?';
+  return words.slice(0, 2).map(w => w[0]?.toLocaleUpperCase(dilEtiketi(dil)) ?? '').join('') || '?';
 };
 
 /** Kayda ait ilk dolu metin alanı — satırın altındaki ince açıklama. */

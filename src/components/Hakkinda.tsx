@@ -3,11 +3,14 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import MetinCubugu from '@/components/MetinCubugu';
+import { Simge } from '@/components/Simge';
 import { Eposta } from '@/components/yasal/YasalSayfa';
 import { VERI_SORUMLUSU, yasalSayfalar } from '@/lib/iletisim';
-import { GUNCEL_SURUM, SURUMLER } from '@/lib/surumler';
+import { GUNCEL_SURUM, surumGecmisi } from '@/lib/surumler';
 import { useDilim, useMesajlar } from '@/lib/i18n/DilBaglami';
+import { yorumSayfasiniAc } from '@/lib/degerlendirme';
 import { gelistiriciIsaretiniDegistir } from '@/lib/olcum';
+import { MOBIL } from '@/lib/site';
 
 /**
  * Hakkında: simge, ad ve sürüm; uygulamayı kimin geliştirdiği, iletişim ve sürüm geçmişi (`lib/surumler.ts`).
@@ -44,16 +47,28 @@ export default function Hakkinda() {
           <p>{m.iletisim} <Eposta /></p>
         </article>
 
+        {MOBIL && (
+          <div className="profil-satirlar hakkinda-degerlendir">
+            <button type="button" className="profil-satir" onClick={() => { void yorumSayfasiniAc(); }}>
+              <span>
+                <strong>{m.degerlendir}</strong>
+                <small>{m.degerlendirAlt}</small>
+              </span>
+              <Simge ad="ileri" boyut={16} />
+            </button>
+          </div>
+        )}
+
         <h2>{m.surumGecmisi}</h2>
         <ol className="surumler">
-          {SURUMLER.map(s => (
+          {surumGecmisi(dil).map(s => (
             <li key={s.surum} className="surum">
               <div className="surum-bas">
                 <strong>{s.surum}</strong>
-                <span>{s.tarih[dil]}</span>
+                <span>{s.tarih}</span>
               </div>
               <ul>
-                {s.maddeler[dil].map(madde => <li key={madde}>{madde}</li>)}
+                {s.maddeler.map(madde => <li key={madde}>{madde}</li>)}
               </ul>
             </li>
           ))}

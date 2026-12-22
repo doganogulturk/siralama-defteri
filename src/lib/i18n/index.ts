@@ -1,11 +1,19 @@
+import { de } from './de';
+import { DIL_ETIKETLERI, dilMi, etikettenDil, type Dil } from './diller';
 import { en } from './en';
+import { es } from './es';
+import { fr } from './fr';
+import { it } from './it';
+import { ja } from './ja';
+import { ko } from './ko';
+import { pt } from './pt';
 import { tr, type Mesajlar } from './tr';
 
 /**
- * Arayüz dili: Türkçe ya da İngilizce. İlk açılışta seçim yoksa önce bağlantıdaki dil (`?l=en`: paylaşanın
- * dili), sonra cihazın dili (Türkçeyse Türkçe, değilse İngilizce); Profil'den ya da giriş ekranından
- * seçilirse o hatırlanır. Metinler iki sözlükte (tr.ts, en.ts); İngilizce sözlük Türkçeyle aynı yapıda olmak
- * zorunda olduğu için eksik çeviri derlemede yakalanır.
+ * Arayüz dili: dokuz dil (`diller.ts`). İlk açılışta seçim yoksa önce bağlantıdaki dil (`?l=en`: paylaşanın
+ * dili), sonra cihazın dili (desteklenmiyorsa İngilizce); Profil'den ya da giriş ekranından seçilirse o
+ * hatırlanır. Her dilin metinleri kendi sözlüğünde (tr.ts, en.ts, de.ts…); hepsi Türkçeyle aynı yapıda olmak
+ * zorunda olduğu için eksik çeviri derlemede yakalanır. Oyun listeleri ve şablonlar ayrı: `icerik/`.
  *
  * Bu modül React'e dokunmuyor, sunucu bileşenleri de içe aktarabiliyor; bağlam ve kancalar `DilBaglami.tsx`'te.
  *
@@ -14,8 +22,8 @@ import { tr, type Mesajlar } from './tr';
  * Sunucuda da çizilen istemci bileşenleri metni bağlamdan okur (`DilBaglami.tsx` → `useMesajlar`); yalnızca
  * tarayıcıda çalışan kod `messages()`tan. Sunucu bileşenleri ve görseller `sozluk(dil)` kullanır.
  */
-export type Dil = 'tr' | 'en';
-export type { Mesajlar };
+export { DILLER, DIL_ADLARI, dilMi, etikettenDil } from './diller';
+export type { Dil, Mesajlar };
 
 export const DIL_DEPO = 'siralama-defteri:dil';
 /** Sunucunun okuduğu çerez: localStorage'daki seçimin aynısı. */
@@ -23,9 +31,7 @@ export const DIL_CEREZ = 'sd-dil';
 /** Bağlantıdaki dil: paylaşım bağlantıları paylaşanın dilini taşır. */
 export const DIL_PARAMETRE = 'l';
 
-const SOZLUKLER: Record<Dil, Mesajlar> = { tr, en };
-
-export const dilMi = (d: unknown): d is Dil => d === 'tr' || d === 'en';
+const SOZLUKLER: Record<Dil, Mesajlar> = { tr, en, de, es, fr, it, pt, ja, ko };
 
 /** Sunucu bileşenleri ve görseller için: modül durumuna dokunmadan bir dilin metinleri. */
 export function sozluk(dil: Dil): Mesajlar {
@@ -60,8 +66,7 @@ function diliBul(): Dil {
   if (dilMi(cerez)) return cerez;
   const baglanti = new URLSearchParams(window.location.search).get(DIL_PARAMETRE);
   if (dilMi(baglanti)) return baglanti;
-  const cihaz = (navigator.languages?.[0] ?? navigator.language ?? 'tr').toLowerCase();
-  return cihaz.startsWith('tr') ? 'tr' : 'en';
+  return etikettenDil(navigator.languages?.[0] ?? navigator.language ?? 'tr');
 }
 
 /** Kişinin dili (seçimi, bağlantı ya da cihaz); `DilKoku` buna abone oluyor. */
@@ -113,5 +118,5 @@ export function messages(): Mesajlar {
 
 /** Tarih, sayı ve büyük harf dönüşümleri için dil etiketi. */
 export function dilEtiketi(dil: Dil = simdiki): string {
-  return dil === 'en' ? 'en-GB' : 'tr-TR';
+  return DIL_ETIKETLERI[dil];
 }

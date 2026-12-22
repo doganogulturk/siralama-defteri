@@ -4,8 +4,9 @@ import { type Mesajlar } from './tr';
 const kayit = (n: number) => `${n} ${n === 1 ? 'item' : 'items'}`;
 
 /**
- * İngilizce metinler. Yapı Türkçe sözlükle (tr.ts) aynı olmak zorunda; eksik ya da fazla bir anahtar derlemede
- * hata verir. Uygulamanın adı her dilde "Sıralama Defteri".
+ * İngilizce metinler; dili desteklenmeyen herkes de bunları görüyor, örnekler o yüzden her ülkede tanınan şeyler.
+ * Yapı Türkçe sözlükle (tr.ts) aynı olmak zorunda; eksik ya da fazla bir anahtar derlemede hata verir. Uygulamanın
+ * adı her dilde "Sıralama Defteri".
  */
 export const en: Mesajlar = {
   marka: 'Sıralama Defteri',
@@ -21,8 +22,6 @@ export const en: Mesajlar = {
   },
   dil: {
     baslik: 'Language',
-    tr: 'Türkçe',
-    en: 'English',
   },
   giris: {
     googleIle: 'Continue with Google',
@@ -41,15 +40,15 @@ export const en: Mesajlar = {
     birDahaAsla: 'Never again',
     deste: [
       { ad: 'Cola', kategoriler: ['Regular', 'Sugar-free'], sira: ['Glass bottle', 'Can', 'Plastic bottle'], asla: 'Cherry cola' },
-      { ad: 'Coffees', kategoriler: ['Hot', 'Iced'], sira: ['Turkish coffee', 'Americano', 'Espresso'], asla: 'Instant coffee' },
-      { ad: 'Döner', kategoriler: ['Meat', 'Chicken'], sira: ['Yaprak döner', 'İskender', 'Dürüm döner'], asla: 'Minced döner' },
-      { ad: 'Desserts', kategoriler: ['Traditional', 'Modern'], sira: ['Baklava', 'Kadayıf', 'Rice pudding'], asla: 'Cold baklava' },
-      { ad: 'Tea', kategoriler: ['Black', 'Herbal'], sira: ['Rabbit’s blood', 'Samovar', 'Linden'], asla: 'Tea bag' },
-      { ad: 'Lahmacun', kategoriler: ['Spicy', 'Mild'], sira: ['Urfa style', 'Antep style', 'Cypriot style'], asla: 'Frozen' },
+      { ad: 'Coffees', kategoriler: ['Hot', 'Iced'], sira: ['Cappuccino', 'Flat white', 'Espresso'], asla: 'Instant coffee' },
+      { ad: 'Pizza', kategoriler: ['Classic', 'Special'], sira: ['Margherita', 'Pepperoni', 'Quattro formaggi'], asla: 'Hawaiian' },
+      { ad: 'Desserts', kategoriler: ['Cakes', 'Creamy'], sira: ['Tiramisu', 'Cheesecake', 'Brownie'], asla: 'Fruitcake' },
+      { ad: 'Movies', kategoriler: ['Cinema', 'At home'], sira: ['Sci-fi', 'Thriller', 'Comedy'], asla: 'Slasher' },
+      { ad: 'Burgers', kategoriler: ['Beef', 'Chicken'], sira: ['Smash burger', 'Cheeseburger', 'Crispy chicken'], asla: 'Frozen' },
     ],
-    kiyas: { sen: 'You', arkadas: 'Ayşe', senin: 'Yaprak', onun: 'İskender', etiket: 'Same taste' },
-    korSahne: ['Ezogelin', 'Lentil', 'Yayla', 'Tarhana'],
-    korTierSahne: ['Rice pudding', 'Baklava', 'Künefe', 'Kazandibi'],
+    kiyas: { sen: 'You', arkadas: 'Mia', senin: 'Margherita', onun: 'Pepperoni', etiket: 'Same taste' },
+    korSahne: ['Pistachio', 'Chocolate', 'Vanilla', 'Lemon'],
+    korTierSahne: ['Brownie', 'Tiramisu', 'Cheesecake', 'Apple pie'],
     adimMetinleri: [
       {
         etiket: 'Sıralama Defteri',
@@ -69,7 +68,7 @@ export const en: Mesajlar = {
       {
         etiket: 'Blind Tiers',
         baslik: ['Rank it ', 'blind.', ''],
-        metin: '…or from S to D. Dozens of lists from soups to cities, no sign-in needed.',
+        metin: '…or from S to D. Dozens of lists from pizza toppings to superpowers, no sign-in needed.',
       },
       {
         etiket: 'Share',
@@ -104,6 +103,8 @@ export const en: Mesajlar = {
     gelistiren: (ad: string) => `Sıralama Defteri is developed by ${ad}.`,
     tanim: 'Rank everything you try in your own lists, compare with friends, and enjoy ranking through games.',
     iletisim: 'For feedback, suggestions and bug reports:',
+    degerlendir: 'Rate the app',
+    degerlendirAlt: 'Leave a rating or review on the App Store',
     surumGecmisi: 'Version history',
     gelistiriciCihazi: (acik: boolean): string =>
       acik ? 'Developer device: usage on this device is left out of the statistics.' : 'Developer flag removed.',
@@ -332,7 +333,7 @@ export const en: Mesajlar = {
     baslik: 'New List',
     sablonla: 'Start from a template',
     listeAdi: 'List Name *',
-    listeAdiIpucu: 'Cola, Döner, Turkish Coffee…',
+    listeAdiIpucu: 'Cola, Pizza, Movies…',
     kategoriler: 'Categories',
     kategoriyiCikar: (ad: string) => `Remove the ${ad} category`,
     birDaha: 'One more…',
@@ -702,7 +703,7 @@ Doritos, Nacho`,
     siraya: (n: number) => `Put in slot ${n}`,
     puanEtiketi: (p: number) =>
       p === 10 ? 'Perfect!' : p >= 8 ? 'Great' : p >= 6 ? 'Good' : p >= 4 ? 'Not bad' : 'Next time',
-    puanMetni: (p: number) => `${p} of the ten numbers are exactly in place. Marked ones are in the wrong place.`,
+    puanMetni: (p: number) => `${p} of the ten numbers ${p === 1 ? 'is' : 'are'} exactly in place. Marked ones are in the wrong place.`,
     kusursuzMetni: 'All ten numbers are in order.',
     dogrusu: (n: number) => `should be ${n}`,
     yanlis: 'Out of order',
@@ -741,7 +742,7 @@ Doritos, Nacho`,
     asagi: (ad: string) => `${ad}: move down`,
     puanEtiketi: (u: number): string =>
       u === 100 ? 'Perfect!' : u >= 85 ? 'Great' : u >= 70 ? 'Good' : u >= 50 ? 'Not bad' : 'Next time',
-    puanMetni: (n: number) => `${n} of the ten are exactly in place; 10 points each.`,
+    puanMetni: (n: number) => `${n} of the ten ${n === 1 ? 'is' : 'are'} exactly in place; 10 points each.`,
     gercekSira: 'True order',
     sen: (n: number) => `you: ${n}`,
     yerinde: 'Exactly in place',
@@ -834,6 +835,7 @@ Doritos, Nacho`,
     sonGuncelleme: (tarih: string) => `Last updated: ${tarih}`,
     ceviriNotu: 'This is a courtesy translation; the Turkish text is authoritative.',
     turkceOku: 'Read the Turkish text',
+    yalnizIngilizce: '',
   },
   sayfaBasliklari: {
     '/': 'Sıralama Defteri',

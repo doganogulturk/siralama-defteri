@@ -14,6 +14,7 @@ import { titret } from '@/lib/his';
 import { useAuth } from '@/hooks/useAuth';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { useDegerlendirmeAni } from '@/hooks/useDegerlendirmeAni';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
 import { OyunSimgesi } from '@/components/Simge';
 
@@ -51,6 +52,7 @@ export default function SayiOyun({ tohum: adresTohumu, arkadas }: { tohum: strin
   const [yeniYuva, setYeniYuva] = useState<number | null>(null);
   const [kilit, setKilit] = useState(false);
   useOyunOlcumu(asama, { mod: 'sayilar', kamera: false, arkadas: !!arkadas, gunluk: !!tohum && gunlukMu(tohum) });
+  useDegerlendirmeAni(asama, asama === 'sonuc' && puanla(yuvalar as number[]).puan * 2 >= ADET);
 
   useEffect(() => {
     const g = gununTohumu();

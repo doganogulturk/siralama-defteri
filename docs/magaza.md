@@ -2,7 +2,7 @@
 
 App Store Connect'e girilen metinler ve ayarlar; mağaza sayfası değişince burası da güncellenir.
 Uygulama: Sıralama Defteri, Apple ID `6832872445`, bundle `com.siralamadefteri.app`, SKU `siralama-defteri-ios`.
-Ana dil Türkçe, ikinci dil İngilizce (U.S.). Sınırlar Apple'ın: ad ve alt başlık 30, tanıtım metni 170,
+Ana dil Türkçe, ikinci dil İngilizce (U.S.); 1.5'le gelen dillerin metinleri `docs/magaza/` klasöründe. Sınırlar Apple'ın: ad ve alt başlık 30, tanıtım metni 170,
 anahtar kelimeler 100 (virgülle, boşluksuz), açıklama 4000 karakter.
 
 ## Türkçe
@@ -87,7 +87,98 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
-## 1.4 güncellemesi *(14 Aralık 2026'da incelemeye gönderildi)*
+## 1.5 güncellemesi *(hazır, onay bekliyor; 22 Aralık 2026)*
+
+Bulunabilirlik ve dil sürümü (1.4.1 olarak hazırlananlar da bunun içinde): ad, alt başlık, anahtar kelimeler ve tanıtım metni; İngilizcede açıklamanın sırası. Yedi yeni dil: Almanca, İspanyolca, Fransızca, İtalyanca, Portekizce (Brezilya), Japonca, Korece; altı yeni hazır liste. App Store puan isteği (`lib/degerlendirme.ts`) ve Hakkında'da "Uygulamayı değerlendir"; sitede App Store bandı. Türkçe açıklama ve Türkçe ekran görüntüleri değişmiyor.
+
+**Yeni dillerin metinleri:** `docs/magaza/<yerelleştirme>.md` (ad, alt başlık, anahtar kelimeler, tanıtım metni, açıklama, yenilikler). İspanyolca iki yerelleştirme (es-ES, es-MX), anahtar kelimeleri farklı. Sınırlar `python3 scripts/magaza/metin-denetle.py` ile denetlenir. Çevirileri Claude yazdı, anadili olan biri okumadı.
+
+**Ekran görüntüleri:** sekiz dilde yeni (İngilizce dahil), örnek verilerle: `node scripts/magaza/cek.mjs` uygulama paketini başsız Chrome'da çekiyor (`sahte-sunucu.mjs` Supabase'in yerine geçiyor, `ornek-veri.mjs` uydurma kişiler ve listeler), `python3 scripts/magaza/ciz.py` slaytları çiziyor (`build/magaza/slayt/<dil>/`). Kimsenin hesabı kullanılmıyor. Türkçe dışında sıra oyunla başlıyor (Kör Sıralama, Tier, podyum…), çünkü arama sonucunda ilk üç görsel görünüyor ve ad "Blind Ranking". Uyarı: çekim için alınan derleme örnek sunucuya bakar; mağaza arşivinden önce `npm run mobil` yeniden çalıştırılmalı. 1.4'ün görselleri `build/magaza/eski-1.4`.
+
+**Yayından önce:** `supabase/2026-12-diller.sql` çalıştırılmalı (kullanım istatistikleri yeni dilleri kabul etsin).
+
+**Neden** *(22 Aralık 2026 ölçümü; App Store'un açık arama servisi, telefondakinden biraz farklı olabilir)*: 21 Kasım – 20 Aralık arasında 281 gösterim, 16 sayfa görüntüleme, 4 ilk indirme.
+
+| Arama | Biz | İlk 15'te en çok 25 puanı olan |
+|---|---|---|
+| TR "tier list" | 143. | 12 (ortanca 3 puan) |
+| TR "tier list maker" | yok | 14 |
+| TR "kör sıralama" / "kör sıralama oyunu" | 41. / 10. | 5 / 12 |
+| TR "günlük sıralama oyunu" | 80. | 13 |
+| ABD "blind ranking" / "tier list maker" | 156. / yok | 8 / 5 |
+| DE, FR, ES, IT, GB "blind ranking" | 94, 77, 71, 70, 88 | 10, 12, 11, 11, 9 |
+| DE, FR, ES, IT, GB "tier list maker" | hiçbirinde yok | 11, 10, 14, 13, 9 |
+
+App Store'un "tier" için ilk önerileri: ABD'de "tier list maker", Türkiye'de "tiermaker" (rakibin adı, kullanılmadı) ve "tier list". "Sıralama oyunu" aramasında renk ve ürün sıralama bulmacaları çıkıyor, hedeflenmedi.
+
+| Alan | Türkçe | English (U.S. ve U.K.) |
+|---|---|---|
+| Ad | Sıralama Defteri: Tier List | Blind Ranking: Tier List Maker |
+| Alt başlık | Kör sıralama oyunu ve listeler | Rank anything, a game a day |
+| Anahtar kelimeler | `tierlist,maker,listesi,yapma,blind,ranking,günlük,arkadaş,yemek,film,puanlama,favori,top,10,ikilem` | `tierlist,ranker,rate,top,10,favorites,friends,compare,movies,food,filter,camera,challenge,daily` |
+
+İngilizce ad başka uygulamadaysa yedek: `Blind Ranking & Tier List`.
+
+**Simgenin altındaki ad:** Türkçede "Sıralama Defteri", diğer dillerde "Blind Ranking" (`ios/App/App/*.lproj/InfoPlist.strings`). Mağazadaki adla cihazdaki ad benzemezse Apple 2.3.8'den geri çevirebiliyor. Uygulamanın içindeki marka her dilde Sıralama Defteri. `CFBundleDevelopmentRegion` artık `en`: uygulamanın desteklemediği dildeki telefonda izin pencereleri de arayüz gibi İngilizce.
+
+**Ana dil (Primary Language):** Türkçe. Bu yüzden Türkçe ve İngilizce yerelleştirmesi olmayan ülkelerde (Almanya, Fransa, Hollanda'da denetlendi) mağaza sayfası Türkçe görünüyor. Öneri: 1.5 açılınca App Information'da English (U.S.) yapmak; Türkiye'de sayfa Türkçe kalır.
+
+**Tanıtım metni:** Kör sırala, tier list yap, doğru sırayı bul: her gün yeni bir sıralama oyunu. Kendi listelerini de kur, "Hangisi daha iyi?" sorularıyla sırala, arkadaşınla karşılaştır.
+
+**Promotional text:** Rank blind, make tier lists and play a new ranking game every day. Keep your own lists too: add anything, answer "Which is better?" and compare with friends.
+
+**Description** *(yalnızca İngilizce; oyunlar önde)*:
+```
+Rank anything: blind, in tiers, or one "Which is better?" at a time.
+
+Play a new ranking game every day, and keep your own lists of everything you try: coffees, movies, desserts, cities you've visited… Inside the app you'll see its original name, Sıralama Defteri, Turkish for "ranking notebook".
+
+BLIND RANKING AND TIER LISTS
+• Blind Ranking: items arrive one by one, and once placed they stay put.
+• Tiers and Blind Tiers: sort dozens of ready-made lists, from pizza toppings to superpowers, into S to D.
+• Play with the camera: items appear above your head while you record a video with sound. The video stays on your device.
+
+A GAME EVERY DAY
+• Today's Numbers, Today's True Order, Today's Arithmetic: everyone plays the same game.
+• Each item in exactly the right spot scores 10.
+
+MAKE YOUR OWN LISTS
+• Start a list of anything; a name is all it takes.
+• Tried something new? Snap a photo, type its name, and find its place in a few taps with "Which is better?".
+• Your list opens with a podium: the top three up front, and a new champion takes the crown.
+• Turn any list into a tier list, add categories, and drag to rearrange.
+• Save what you haven't tried to Later. What you didn't like sits below the "Never again" line.
+
+WITH FRIENDS
+• Send your list as a link and let your friend make their own ranking.
+• See together how far your tastes match and where you differ most.
+• Let a friend rank your list blind: how close will they get to your order?
+
+Games need no sign-in. To build your own lists, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
+```
+
+**Bu sürümdeki yenilikler:**
+```
+• Yedi yeni dil: Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Japonca ve Korece.
+• Yeni listeler: pizza malzemeleri, dondurma çeşitleri, film türleri, süper güçler ve daha fazlası.
+• Hakkında sayfasından uygulamayı App Store'da değerlendirebilirsin.
+• Telefonu Türkçe olmayanlarda simgenin altındaki ad artık Blind Ranking.
+```
+
+**What's New:**
+```
+• Seven new languages: German, French, Spanish, Italian, Portuguese, Japanese and Korean.
+• New lists: pizza toppings, ice cream flavors, movie genres, superpowers and more.
+• You can now rate the app on the App Store from the About page.
+• The name under the icon is now Blind Ranking; inside, it is still Sıralama Defteri.
+```
+
+**İnceleme notunun başına:**
+```
+WHAT'S NEW IN 1.5: The app is now available in nine languages (added German, French, Spanish, Italian, Brazilian Portuguese, Japanese and Korean) with a few new ready-made lists. The non-Turkish App Store name is now "Blind Ranking: Tier List Maker" (localized in Japanese and Korean) and the name under the icon on non-Turkish devices is "Blind Ranking"; Turkish devices keep "Sıralama Defteri". Blind Ranking and Tier lists are existing features (Play tab, and Tier in a list's edit mode). Inside the app the header still shows the original brand name, Sıralama Defteri ("Ranking Notebook"). The app now uses Apple's standard rating prompt (StoreKit) after a finished game or a ranked item, on the second day of use at the earliest, and the About page has a "Rate the app" link. The legal pages are in Turkish and English; other languages show the English text with a note.
+```
+
+## 1.4 güncellemesi *(yayında; 14 Aralık 2026'da incelemeye gönderildi)*
 
 Hazır listeler, liste içinden kör sıralatma, dikey kamera, yeni simgeler ve sakin düğmeler. Ekran görüntüleri yenilendi: Hedef'in mağaza görsellerinin dilinde (başlıklı, çerçeveli; `scripts/magaza/`), Türkçe ve İngilizce, yalnızca iPhone (iPad görselleri eski tasarımda kaldı, sahibinin kararı).
 
@@ -278,7 +369,7 @@ Ekran kaydı 1.0'ınki: hesap silme adımı artık "Hesabım" penceresi değil P
 | Gizlilik politikası | https://siralama-defteri.vercel.app/gizlilik |
 | Destek adresi | https://siralama-defteri.vercel.app/hesap-silme (iletişim ve hesap silme bilgisi) |
 | Telif | 2026 Doğan Oğultürk |
-| Ekran görüntüleri | 1.4'ten beri başlıklı slaytlar: `build/magaza/slayt/tr` ve `build/magaza/slayt/en` (6,3", 1206×2622), `python3 scripts/magaza/ciz.py` ile; nasıl çekildiği 1.4 güncellemesinde. iPad için hâlâ eski `build/magaza/ipad` (13", 2064×2752). `build/` depoda değil. |
+| Ekran görüntüleri | 1.4'ten beri başlıklı slaytlar: `build/magaza/slayt/<dil>` (6,3", 1206×2622), `python3 scripts/magaza/ciz.py` ile; nasıl çekildiği 1.5 güncellemesinde (Türkçeninki 1.4'te). iPad için hâlâ eski `build/magaza/ipad` (13", 2064×2752). `build/` depoda değil. |
 
 **Gizlilik etiketi (App Privacy):** izleme (tracking) yok. Toplanan veriler kullanıcının kimliğine bağlı, yalnızca uygulamanın çalışması için (App Functionality):
 - İletişim bilgisi: ad, e-posta adresi (Google / Apple girişinden)

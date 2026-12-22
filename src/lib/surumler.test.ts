@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { GUNCEL_SURUM, SURUMLER, surumKarsilastir } from './surumler';
+import { DILLER } from './i18n/diller';
+import { GUNCEL_SURUM, SURUMLER, surumGecmisi, surumKarsilastir } from './surumler';
 
 describe('surumKarsilastir', () => {
   it('sayı sayı karşılaştırır', () => {
@@ -22,6 +23,19 @@ describe('SURUMLER', () => {
       expect(s.maddeler.tr.length).toBeGreaterThan(0);
       expect(s.maddeler.en.length).toBe(s.maddeler.tr.length);
       expect(s.tarih.tr && s.tarih.en).toBeTruthy();
+    }
+  });
+
+  it('sonradan eklenen diller: güncel sürüm her dilde yazılı, asıl listeden uzun değil', () => {
+    for (const dil of DILLER) {
+      const gecmis = surumGecmisi(dil);
+      expect(gecmis[0]?.surum, dil).toBe(GUNCEL_SURUM);
+      for (const s of gecmis) {
+        const asil = SURUMLER.find(x => x.surum === s.surum)!;
+        expect(s.maddeler.length, `${dil} ${s.surum}`).toBeGreaterThan(0);
+        expect(s.maddeler.length, `${dil} ${s.surum}`).toBeLessThanOrEqual(asil.maddeler.tr.length);
+        expect(s.tarih, `${dil} ${s.surum}`).toBeTruthy();
+      }
     }
   });
 });

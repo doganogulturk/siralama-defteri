@@ -9,7 +9,7 @@ import {
   PaylasilanKayit, PaylasilanListe, guvenliFoto, paylasimBasligi, sahibinSiralamasi,
 } from '@/lib/paylasim';
 import { paylasilanListe } from '@/lib/paylasim-sunucu';
-import { DIL_PARAMETRE, sozluk, type Mesajlar } from '@/lib/i18n';
+import { DIL_PARAMETRE, sozluk, type Dil, type Mesajlar } from '@/lib/i18n';
 import { sunucuDili } from '@/lib/i18n/sunucu';
 import { kademeGruplari, kademeTonu, kademeliMi } from '@/lib/kademe';
 import { kiyasAdresi } from '@/lib/site';
@@ -73,13 +73,14 @@ const AslaIkon = (
  * Sıralama ekranındaki satırın salt okunur hâli: aynı sınıflar, ama dokunma,
  * sürükleme ve seçim yok. Kategori, rozetlerin başında renkli bir hap.
  */
-function Satir({ kayit, sira, alanlar, kategori, t }: {
+function Satir({ kayit, sira, alanlar, kategori, t, dil }: {
   kayit: PaylasilanKayit;
   /** Sıralamadaki yeri; "Bir daha asla" bölümünde 0. */
   sira: number;
   alanlar: AlanTanimi[];
   kategori?: { ad: string; renk: string };
   t: Mesajlar;
+  dil: Dil;
 }) {
   const asla = kayit.asla;
   const alt = altBilgi(kayit, alanlar);
@@ -96,7 +97,7 @@ function Satir({ kayit, sira, alanlar, kategori, t }: {
 
       {foto
         ? <img src={foto} className="row-thumb" alt="" loading="lazy" />
-        : <span className="row-thumb row-thumb-fallback">{brandInitials(kayit.ad)}</span>}
+        : <span className="row-thumb row-thumb-fallback">{brandInitials(kayit.ad, dil)}</span>}
 
       <span className="row-text">
         <span className="row-name">
@@ -137,6 +138,7 @@ export default async function PaylasimSayfasi({ params, searchParams }: Props) {
     <Satir
       key={k.id}
       kayit={k}
+      dil={dil}
       sira={sira}
       alanlar={liste.alanlar ?? []}
       kategori={k.category_id ? kategoriler.get(k.category_id) : undefined}

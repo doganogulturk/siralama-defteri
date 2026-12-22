@@ -17,6 +17,7 @@ import KorKamera, { KameraDugmesi, useKameraVar } from './KorKamera';
 import ModGecisi from './oyna/ModGecisi';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { useDegerlendirmeAni } from '@/hooks/useDegerlendirmeAni';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
 import { OyunSimgesi } from '@/components/Simge';
 
@@ -72,6 +73,7 @@ export default function KorOyun({ slug, tohum: adresTohumu, arkadas }: {
   const [kameraAnahtari, setKameraAnahtari] = useState(0);
   const kameraVar = useKameraVar();
   useOyunOlcumu(asama, { mod: 'kor', liste: slug, kamera, arkadas: !!arkadas });
+  useDegerlendirmeAni(asama, !kamera);
 
   /** `yeni`: tekrar oynarken tohum gereken listede yeni on madde (arkadaşın bağlantısında aynı on madde kalıyor). */
   const basla = (yeni = false) => {

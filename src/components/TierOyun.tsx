@@ -18,6 +18,7 @@ import ModGecisi from './oyna/ModGecisi';
 import KorKamera, { KameraDugmesi, useKameraVar } from './KorKamera';
 import { paylasimKoku, sunucuAdresi } from '@/lib/site';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
+import { useDegerlendirmeAni } from '@/hooks/useDegerlendirmeAni';
 import { useOyunOlcumu } from '@/hooks/useOyunOlcumu';
 import { OyunSimgesi } from '@/components/Simge';
 
@@ -75,6 +76,7 @@ export default function TierOyun({ slug, kor, tohum: adresTohumu, arkadas }: {
   const [kameraAnahtari, setKameraAnahtari] = useState(0);
   const kameraVar = useKameraVar();
   useOyunOlcumu(asama, { mod: kor ? 'kor_tier' : 'tier', liste: slug, kamera, arkadas: !!arkadas });
+  useDegerlendirmeAni(asama, !kamera);
 
   const basla = (yeni = false) => {
     titret('dokunus');

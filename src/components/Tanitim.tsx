@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Marka from './Marka';
 import OyunSahnesi from './oyna/OyunSahnesi';
-import { messages } from '@/lib/i18n';
+import { messages, simdikiDil } from '@/lib/i18n';
 
 /*
  * Oturumsuz açılış: tek ekranlık, kaydırılabilir tanıtım. Beş adım yatayda yan yana
@@ -120,7 +120,9 @@ function BugunSahnesi() {
 
 function KorSahnesi() {
   const m = messages();
-  return <OyunSahnesi tur="kor" renk="#c2410c" simge="🍲" etiket={m.kor.ad} maddeler={m.tanitim.korSahne} />;
+  // Türkçede örnek çorbalar, öbür dillerde dondurma çeşitleri (sözlükteki korSahne ile aynı konu).
+  const [simge, renk] = simdikiDil() === 'tr' ? ['🍲', '#c2410c'] : ['🍦', '#be185d'];
+  return <OyunSahnesi tur="kor" renk={renk} simge={simge} etiket={m.kor.ad} maddeler={m.tanitim.korSahne} />;
 }
 
 function KorTierSahnesi() {
@@ -136,7 +138,7 @@ function KarsilastirSahnesi() {
       <span className="tn-kisi"><b style={{ '--f': '#b8742f' } as React.CSSProperties} /><em>{k.sen}</em><strong>{k.senin}</strong></span>
       <span className="tn-halka">
         <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" className="tn-halka-iz" /><circle cx="60" cy="60" r="52" className="tn-halka-dolu" /></svg>
-        <strong>%72</strong>
+        <strong>{messages().kiyas.yuzde(72)}</strong>
       </span>
       <span className="tn-kisi"><b style={{ '--f': '#8a4b22' } as React.CSSProperties} /><em>{k.arkadas}</em><strong>{k.onun}</strong></span>
       <span className="tn-etiket">{k.etiket}</span>

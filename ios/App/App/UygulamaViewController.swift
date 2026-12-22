@@ -7,6 +7,7 @@ class UygulamaViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppleGirisiPlugin())
         bridge?.registerPluginInstance(TemaPlugin())
+        bridge?.registerPluginInstance(DegerlendirmePlugin())
 
         // Profil'de elle seçilen tema (bir önceki açılıştan): durum çubuğu ve aşağıdaki zemin onu izlesin.
         overrideUserInterfaceStyle = TemaPlugin.kayitliStil()

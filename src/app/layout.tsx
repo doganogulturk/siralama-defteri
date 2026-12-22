@@ -12,6 +12,7 @@ import TemaKoku from "@/components/TemaKoku";
 import { temaOzniteligi } from "@/lib/tema";
 import { istekTemasi } from "@/lib/tema-sunucu";
 import { istekDili } from "@/lib/i18n/sunucu";
+import { APP_STORE_ID, MOBIL } from "@/lib/site";
 
 /*
  * Yazı tipleri derleme anında indirilip uygulamayla birlikte sunuluyor: tarayıcı
@@ -40,6 +41,8 @@ export const metadata: Metadata = {
   description: "Denediklerini kendi listelerinde sırala: kola, döner, kahve — ne istersen.",
   // iOS'ta ana ekrana eklenince tarayıcı çubuğu olmadan açılsın (manifest: app/manifest.ts).
   appleWebApp: { capable: true, title: "Sıralama", statusBarStyle: "default" },
+  // iPhone'da Safari'nin üstünde App Store bandı (yalnızca sitede).
+  ...(MOBIL ? {} : { itunes: { appId: APP_STORE_ID } }),
 };
 
 /*

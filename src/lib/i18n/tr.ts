@@ -1,5 +1,5 @@
 /**
- * Türkçe metinler. Yapı İngilizce sözlüğün (en.ts) şablonudur: buraya eklenen her metin en.ts'te de olmak
+ * Türkçe metinler. Yapı öbür sözlüklerin (en.ts, de.ts…) şablonudur: buraya eklenen her metin hepsinde olmak
  * zorundadır. Değişken içeren metinler fonksiyondur.
  */
 export const tr = {
@@ -16,8 +16,6 @@ export const tr = {
   },
   dil: {
     baslik: 'Dil',
-    tr: 'Türkçe',
-    en: 'English',
   },
   giris: {
     googleIle: 'Google ile devam et',
@@ -103,6 +101,8 @@ export const tr = {
     gelistiren: (ad: string) => `Sıralama Defteri, ${ad} tarafından geliştirildi.`,
     tanim: 'Denediğin her şeyi kendi listelerinde sırala, arkadaşlarınla karşılaştır, oyunlarla sıralamanın tadını çıkar.',
     iletisim: 'Görüş, öneri ve hata bildirimleri için:',
+    degerlendir: 'Uygulamayı değerlendir',
+    degerlendirAlt: 'App Store’da puan ver ya da yorum yaz',
     surumGecmisi: 'Sürüm geçmişi',
     gelistiriciCihazi: (acik: boolean): string =>
       acik ? 'Geliştirici cihazı: bu cihazdaki kullanım istatistiklere girmez.' : 'Geliştirici işareti kaldırıldı.',
@@ -850,6 +850,8 @@ Doritos, Nacho`,
     /** Yalnızca bilgi amaçlı çevirilerde (KVKK'nın İngilizcesi) görünür. */
     ceviriNotu: 'Bu metin bilgi amaçlı bir çeviridir; esas metin Türkçedir.',
     turkceOku: 'Türkçe metni oku',
+    /** Türkçe ve İngilizce dışındaki dillerde: sayfanın metni neden İngilizce. O ikisinde boş. */
+    yalnizIngilizce: '',
   },
   /** Sekmede görünen başlıklar; statik sayfaların metadata başlığı derlemede Türkçe sabitleniyor. */
   sayfaBasliklari: {

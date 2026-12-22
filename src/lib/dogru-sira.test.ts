@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { DOGRU_SIRA_LISTELERI } from './dogru-sira-listeler';
+import { DILLER } from './i18n/diller';
 import {
   ADET, ayriMi, degerYaz, dogruDizi, dogruSiraListesi, gununListesi, maddeleriSec, puanla,
 } from './dogru-sira';
 import { gununTohumu } from './sayilar';
 
 describe('listelerin verisi', () => {
-  it('slug benzersiz, iki dilde de ad ve kaynak var', () => {
+  it('slug benzersiz, her dilde ad, soru, uçlar ve kaynak var', () => {
     expect(new Set(DOGRU_SIRA_LISTELERI.map(l => l.slug)).size).toBe(DOGRU_SIRA_LISTELERI.length);
     for (const l of DOGRU_SIRA_LISTELERI) {
-      for (const dil of ['tr', 'en'] as const) {
-        expect(l.metin[dil].ad && l.metin[dil].soru && l.metin[dil].kaynak).toBeTruthy();
+      for (const dil of DILLER) {
+        const c = dogruSiraListesi(l.slug, dil)!;
+        expect(c.ad && c.soru && c.ust && c.alt && c.kaynak, `${dil} ${l.slug}`).toBeTruthy();
       }
     }
   });
@@ -20,8 +22,11 @@ describe('listelerin verisi', () => {
       expect(l.maddeler.length, l.slug).toBeGreaterThanOrEqual(ADET);
       // Üretilen listede aynı sonuç birden çok işlemde; eşitler aynı oyuna `ayrim` yüzünden girmiyor.
       if (!l.uretilmis) expect(new Set(l.maddeler.map(x => x.deger)).size, l.slug).toBe(l.maddeler.length);
-      expect(new Set(l.maddeler.map(x => x.tr)).size, l.slug).toBe(l.maddeler.length);
-      expect(new Set(l.maddeler.map(x => x.en)).size, l.slug).toBe(l.maddeler.length);
+      for (const dil of DILLER) {
+        const adlar = dogruSiraListesi(l.slug, dil)!.maddeler.map(x => x.ad);
+        expect(new Set(adlar).size, `${dil} ${l.slug}`).toBe(l.maddeler.length);
+        expect(adlar.every(a => a.trim().length > 0), `${dil} ${l.slug}`).toBe(true);
+      }
     }
   });
 });
@@ -89,12 +94,24 @@ describe('dogruDizi ve puanla', () => {
 
 describe('gununListesi', () => {
   it('günler listeler arasında dönüyor; serbest tohumda yok', () => {
-    const a = gununListesi('g20261102');
-    const b = gununListesi('g20261103');
+    const a = gununListesi('g20261102', 'tr');
+    const b = gununListesi('g20261103', 'tr');
     expect(a).toBeTruthy();
     expect(a).not.toBe(b);
-    expect(gununListesi('rabc123')).toBeNull();
-    expect(gununListesi(gununTohumu())).toBeTruthy();
+    expect(gununListesi('rabc123', 'tr')).toBeNull();
+    expect(gununListesi(gununTohumu(), 'tr')).toBeTruthy();
+  });
+
+  it('Türkiye’ye özgü liste yalnızca Türkçede günün listesi; öbür günlerde bütün diller aynı listede', () => {
+    const yerel = new Set(DOGRU_SIRA_LISTELERI.filter(l => l.yerel).map(l => l.slug));
+    for (let g = 1; g <= 60; g++) {
+      const tohum = `g2026${g > 30 ? 12 : 11}${String(((g - 1) % 30) + 1).padStart(2, '0')}`;
+      const tr = gununListesi(tohum, 'tr')!;
+      const baska = DILLER.filter(d => d !== 'tr').map(d => gununListesi(tohum, d)!);
+      expect(new Set(baska).size, tohum).toBe(1);
+      expect(yerel.has(baska[0]), tohum).toBe(false);
+      if (!yerel.has(tr)) expect(baska[0], tohum).toBe(tr);
+    }
   });
 });
 
@@ -111,5 +128,16 @@ describe('degerYaz', () => {
     expect(degerYaz('milyonKm', 4515, 'tr')).toBe('4,52 milyar km');
     expect(degerYaz('yil', 1453, 'tr')).toBe('1453');
     expect(degerYaz('kisi', 64_000_000, 'en')).toBe('64 million');
+  });
+
+  it('öbür dillerde o dilin sayı ve kısaltma düzeni', () => {
+    const duz = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ');
+    expect(duz(degerYaz('kisi', 84_600_000, 'de'))).toBe('84,6 Millionen');
+    expect(duz(degerYaz('kisi', 84_600_000, 'fr'))).toBe('84,6 millions');
+    expect(duz(degerYaz('milyonKm', 778.5, 'fr'))).toMatch(/ de km$/);
+    expect(duz(degerYaz('kisi', 123_800_000, 'ja'))).toBe('1億2380万');
+    expect(duz(degerYaz('kisi', 51_700_000, 'ko'))).toBe('5170만');
+    expect(degerYaz('metre', 8849, 'pt')).toBe('8.849 m');
+    for (const dil of DILLER) expect(degerYaz('yil', 1453, dil)).toBe('1453');
   });
 });

@@ -1,4 +1,6 @@
 import { simdikiDil, type Dil } from './i18n';
+import { ICERIK } from './i18n/icerik';
+import type { EvrenselSablon, SablonCevirileri } from './i18n/icerik/tur';
 import { topluAyristir } from './toplu';
 
 /**
@@ -8,8 +10,7 @@ import { topluAyristir } from './toplu';
  * denememiş olabilir, denedikçe sıralamaya alır. Form doldurulduktan sonra her şey
  * değiştirilebilir — şablon yalnızca başlangıç.
  *
- * Her dilin kendi metni var: kategori adları toplu metnin başlıklarında da geçtiği
- * için ikisi birlikte çevriliyor. Marka adları iki dilde aynı.
+ * İki set var: Türkçede Türkiye'nin markaları (`TURKCE`), öbür dillerde her ülkede bulunanlar (`EVRENSEL`).
  */
 /** Şablonun grubu: boş ana ekrandaki "Hazır listeler" bu sırayla bölünüyor. */
 export type SablonGrubu = 'icecek' | 'atistirmalik' | 'yemek' | 'fikir';
@@ -27,7 +28,7 @@ export interface Sablon {
 }
 
 type SablonMetni = Omit<Sablon, 'simge' | 'kimlik' | 'grup'>;
-type SablonVerisi = { kimlik: string; grup: SablonGrubu; simge: string } & Record<Dil, SablonMetni>;
+type SablonVerisi = { kimlik: string; grup: SablonGrubu; simge: string } & { tr: SablonMetni };
 
 /*
  * Ölçüt: türü denemiş herkesin aşağı yukarı aynı seçenekleri tanıdığı listeler (markalar, çeşitler).
@@ -35,7 +36,7 @@ type SablonVerisi = { kimlik: string; grup: SablonGrubu; simge: string } & Recor
  * yiyecekten ibaret olmadığını gösteriyorlar. Alkol bilerek yok (Aralık 2026 kararı).
  * Grup içinde sıra ekrandaki sıra.
  */
-const SABLON_VERISI: SablonVerisi[] = [
+const TURKCE: SablonVerisi[] = [
   {
     kimlik: 'kola', grup: 'icecek', simge: '🥤',
     tr: {
@@ -51,33 +52,10 @@ Coca-Cola, Zero Sugar
 Coca-Cola, Light
 Pepsi, Max`,
     },
-    en: {
-      ad: 'Cola',
-      kategoriler: ['Regular', 'Sugar-free'],
-      metin: `Regular:
-Coca-Cola
-Pepsi
-Cola Turka
-
-Sugar-free:
-Coca-Cola, Zero Sugar
-Coca-Cola, Light
-Pepsi, Max`,
-    },
   },
   {
     kimlik: 'ayran', grup: 'icecek', simge: '🥛',
     tr: {
-      ad: 'Ayran',
-      kategoriler: [],
-      metin: `Sütaş
-Pınar
-Eker
-Torku
-Yörükoğlu
-Tikveşli`,
-    },
-    en: {
       ad: 'Ayran',
       kategoriler: [],
       metin: `Sütaş
@@ -99,24 +77,10 @@ Selamlique
 Tchibo
 Osmanlı Kahvecisi`,
     },
-    en: {
-      ad: 'Turkish Coffee',
-      kategoriler: [],
-      metin: `Kurukahveci Mehmet Efendi
-Kahve Dünyası
-Selamlique
-Tchibo
-Osmanlı Kahvecisi`,
-    },
   },
   {
     kimlik: 'maden-suyu', grup: 'icecek', simge: '🫧',
     tr: { ad: 'Maden Suyu', kategoriler: [], metin: `Beypazarı
-Kızılay
-Uludağ
-Akmina
-Freşa` },
-    en: { ad: 'Mineral Water', kategoriler: [], metin: `Beypazarı
 Kızılay
 Uludağ
 Akmina
@@ -129,11 +93,6 @@ Freşa` },
 Niğde Gazozu
 Sprite
 7UP` },
-    en: { ad: 'Lemon Soda', kategoriler: [], metin: `Uludağ
-Çamlıca
-Niğde Gazozu
-Sprite
-7UP` },
   },
   {
     kimlik: 'cay', grup: 'icecek', simge: '🫖',
@@ -142,21 +101,10 @@ Sprite
 Doğuş, Karadeniz
 Lipton, Yellow Label
 Ofçay` },
-    en: { ad: 'Black Tea', kategoriler: [], metin: `Çaykur, Rize Turist
-Çaykur, Tiryaki
-Doğuş, Karadeniz
-Lipton, Yellow Label
-Ofçay` },
   },
   {
     kimlik: 'kahve-zincirleri', grup: 'icecek', simge: '🧋',
     tr: { ad: 'Kahve Zincirleri', kategoriler: [], metin: `Starbucks
-Kahve Dünyası
-Espressolab
-Caribou Coffee
-Gloria Jean's Coffees
-Coffy` },
-    en: { ad: 'Coffee Chains', kategoriler: [], metin: `Starbucks
 Kahve Dünyası
 Espressolab
 Caribou Coffee
@@ -177,18 +125,6 @@ Mısır:
 Doritos, Nacho
 Cheetos`,
     },
-    en: {
-      ad: 'Crisps',
-      kategoriler: ['Potato', 'Corn'],
-      metin: `Potato:
-Lay's, Classic
-Ruffles, Originals
-Pringles, Original
-
-Corn:
-Doritos, Nacho
-Cheetos`,
-    },
   },
   {
     kimlik: 'cikolata', grup: 'atistirmalik', simge: '🍫',
@@ -202,19 +138,6 @@ Nestlé
 Torku
 
 Bitter:
-Ülker, Bitter
-Lindt, Excellence`,
-    },
-    en: {
-      ad: 'Chocolate',
-      kategoriler: ['Milk', 'Dark'],
-      metin: `Milk:
-Milka
-Ülker
-Nestlé
-Torku
-
-Dark:
 Ülker, Bitter
 Lindt, Excellence`,
     },
@@ -235,20 +158,6 @@ Limon
 Çilek
 Vişne`,
     },
-    en: {
-      ad: 'Ice Cream',
-      kategoriler: ['Creamy', 'Fruity'],
-      metin: `Creamy:
-Kaymak
-Chocolate
-Pistachio
-Caramel
-
-Fruity:
-Lemon
-Strawberry
-Sour cherry`,
-    },
   },
   {
     kimlik: 'biskuvi', grup: 'atistirmalik', simge: '🍪',
@@ -258,20 +167,10 @@ Sour cherry`,
 Eti, Form
 Ülker, Halley
 Ülker, Pötibör` },
-    en: { ad: 'Biscuits', kategoriler: [], metin: `Eti, Burçak
-Ülker, Hanımeller
-Ülker, Biskrem
-Eti, Form
-Ülker, Halley
-Ülker, Pötibör` },
   },
   {
     kimlik: 'gofret', grup: 'atistirmalik', simge: '🧇',
     tr: { ad: 'Gofret', kategoriler: [], metin: `Ülker, Çikolatalı Gofret
-Ülker, Dido
-Nestlé, KitKat
-Loacker` },
-    en: { ad: 'Wafers', kategoriler: [], metin: `Ülker, Çikolatalı Gofret
 Ülker, Dido
 Nestlé, KitKat
 Loacker` },
@@ -292,20 +191,6 @@ Tavuk dürüm
 Tavuk pilav üstü
 Ekmek arası`,
     },
-    en: {
-      ad: 'Döner',
-      kategoriler: ['Meat', 'Chicken'],
-      metin: `Meat:
-Yaprak döner
-İskender
-Dürüm
-On rice
-
-Chicken:
-Chicken dürüm
-Chicken on rice
-In bread`,
-    },
   },
   {
     kimlik: 'burger-zincirleri', grup: 'yemek', simge: '🍔',
@@ -314,21 +199,10 @@ McDonald's
 Carl's Jr.
 Shake Shack
 Arby's` },
-    en: { ad: 'Burger Chains', kategoriler: [], metin: `Burger King
-McDonald's
-Carl's Jr.
-Shake Shack
-Arby's` },
   },
   {
     kimlik: 'pizza-zincirleri', grup: 'yemek', simge: '🍕',
     tr: { ad: 'Pizza Zincirleri', kategoriler: [], metin: `Domino's
-Pizza Hut
-Little Caesars
-Papa John's
-Sbarro
-Pasaport Pizza` },
-    en: { ad: 'Pizza Chains', kategoriler: [], metin: `Domino's
 Pizza Hut
 Little Caesars
 Papa John's
@@ -345,45 +219,81 @@ Tulum
 Örgü
 Hellim
 Lor` },
-    en: { ad: 'Cheese', kategoriler: [], metin: `White cheese
-Ezine
-Kashar
-Aged kashar
-Tulum
-Braided cheese
-Halloumi
-Lor` },
   },
   {
     kimlik: 'filmler', grup: 'fikir', simge: '🎬',
     tr: { ad: 'Filmler', kategoriler: [], metin: '' },
-    en: { ad: 'Movies', kategoriler: [], metin: '' },
   },
   {
     kimlik: 'diziler', grup: 'fikir', simge: '📺',
     tr: { ad: 'Diziler', kategoriler: ['Yerli', 'Yabancı'], metin: '' },
-    en: { ad: 'TV Series', kategoriler: ['Turkish', 'Foreign'], metin: '' },
   },
   {
     kimlik: 'kitaplar', grup: 'fikir', simge: '📚',
     tr: { ad: 'Kitaplar', kategoriler: [], metin: '' },
-    en: { ad: 'Books', kategoriler: [], metin: '' },
   },
   {
     kimlik: 'restoranlar', grup: 'fikir', simge: '🍽️',
     tr: { ad: 'Restoranlar', kategoriler: [], metin: '' },
-    en: { ad: 'Restaurants', kategoriler: [], metin: '' },
   },
   {
     kimlik: 'gezdigim-sehirler', grup: 'fikir', simge: '🏙️',
     tr: { ad: 'Gezdiğim Şehirler', kategoriler: ['Yurt içi', 'Yurt dışı'], metin: '' },
-    en: { ad: 'Cities I’ve Visited', kategoriler: ['Turkey', 'Abroad'], metin: '' },
   },
 ];
 
+/*
+ * Türkçe dışındaki dillerin ortak seti: her ülkede bulunan markalar ve türler. Adlar, kategoriler ve sıradan madde
+ * adları dilin kendi çevirisinde (İngilizce aşağıda, öbürleri `i18n/icerik/`); marka adları burada bir kez.
+ * Kimliği Türkçedekiyle aynı olan aynı konunun şablonu.
+ */
+const EVRENSEL: { kimlik: EvrenselSablon; grup: SablonGrubu; simge: string; maddeler?: string[][] }[] = [
+  { kimlik: 'kola', grup: 'icecek', simge: '🥤', maddeler: [['Coca-Cola', 'Pepsi', 'Dr Pepper'], ['Coca-Cola, Zero Sugar', 'Coca-Cola, Light', 'Pepsi, Max']] },
+  { kimlik: 'kahveler', grup: 'icecek', simge: '☕' },
+  { kimlik: 'kahve-zincirleri', grup: 'icecek', simge: '🧋', maddeler: [['Starbucks', 'Costa Coffee', 'Dunkin’', 'Tim Hortons', 'McCafé']] },
+  { kimlik: 'cips', grup: 'atistirmalik', simge: '🥔', maddeler: [['Lay’s', 'Ruffles', 'Pringles'], ['Doritos', 'Cheetos']] },
+  { kimlik: 'cikolata', grup: 'atistirmalik', simge: '🍫', maddeler: [['Milka', 'Lindt', 'Toblerone', 'Kinder'], ['Lindt, Excellence', 'Ritter Sport']] },
+  { kimlik: 'dondurma', grup: 'atistirmalik', simge: '🍦' },
+  { kimlik: 'burger-zincirleri', grup: 'yemek', simge: '🍔', maddeler: [['McDonald’s', 'Burger King', 'Five Guys', 'KFC', 'Shake Shack']] },
+  { kimlik: 'pizza-zincirleri', grup: 'yemek', simge: '🍕', maddeler: [['Domino’s', 'Pizza Hut', 'Papa Johns', 'Little Caesars']] },
+  { kimlik: 'peynir', grup: 'yemek', simge: '🧀' },
+  { kimlik: 'filmler', grup: 'fikir', simge: '🎬' },
+  { kimlik: 'diziler', grup: 'fikir', simge: '📺' },
+  { kimlik: 'kitaplar', grup: 'fikir', simge: '📚' },
+  { kimlik: 'restoranlar', grup: 'fikir', simge: '🍽️' },
+  { kimlik: 'gezdigim-sehirler', grup: 'fikir', simge: '🏙️' },
+];
+
+const INGILIZCE: SablonCevirileri = {
+  kola: { ad: 'Cola', kategoriler: ['Regular', 'Sugar-free'] },
+  kahveler: { ad: 'Coffees', maddeler: [['Espresso', 'Cappuccino', 'Latte', 'Americano', 'Flat white', 'Mocha', 'Iced coffee']] },
+  'kahve-zincirleri': { ad: 'Coffee Chains' },
+  cips: { ad: 'Chips', kategoriler: ['Potato', 'Corn'] },
+  cikolata: { ad: 'Chocolate', kategoriler: ['Milk', 'Dark'] },
+  dondurma: { ad: 'Ice Cream', kategoriler: ['Creamy', 'Fruity'], maddeler: [['Vanilla', 'Chocolate', 'Pistachio', 'Caramel'], ['Lemon', 'Strawberry', 'Mango']] },
+  'burger-zincirleri': { ad: 'Burger Chains' },
+  'pizza-zincirleri': { ad: 'Pizza Chains' },
+  peynir: { ad: 'Cheese', maddeler: [['Mozzarella', 'Cheddar', 'Gouda', 'Brie', 'Parmesan', 'Feta', 'Camembert', 'Gorgonzola']] },
+  filmler: { ad: 'Movies' },
+  diziler: { ad: 'TV Series', kategoriler: ['Comedy', 'Drama'] },
+  kitaplar: { ad: 'Books' },
+  restoranlar: { ad: 'Restaurants' },
+  'gezdigim-sehirler': { ad: 'Cities I’ve Visited', kategoriler: ['Home country', 'Abroad'] },
+};
+
+/** Kategorili maddelerden toplu giriş metni ("Regular:" başlığı, altında satırlar); kategorisizse düz satırlar. */
+const topluMetin = (kategoriler: string[], maddeler: string[][]) =>
+  maddeler.map((m, i) => (kategoriler[i] ? `${kategoriler[i]}:\n${m.join('\n')}` : m.join('\n'))).join('\n\n');
+
 /** Arayüz dilindeki şablonlar. */
 export function sablonlar(dil: Dil = simdikiDil()): Sablon[] {
-  return SABLON_VERISI.map(s => ({ kimlik: s.kimlik, grup: s.grup, simge: s.simge, ...s[dil] }));
+  if (dil === 'tr') return TURKCE.map(({ tr, ...s }) => ({ ...s, ...tr }));
+  const ceviri = dil === 'en' ? INGILIZCE : ICERIK[dil].sablonlar;
+  return EVRENSEL.map(({ maddeler = [], ...s }) => {
+    const c = ceviri[s.kimlik];
+    const kategoriler = c.kategoriler ?? [];
+    return { ...s, ad: c.ad, kategoriler, metin: topluMetin(kategoriler, c.maddeler ?? maddeler) };
+  });
 }
 
 /** Şablonlar gruplarıyla, grup sırasıyla; boş grup yok. */

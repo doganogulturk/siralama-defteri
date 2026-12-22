@@ -17,7 +17,7 @@ export default function MetinCubugu({ dilSecici = false }: { dilSecici?: boolean
       <Link href="/" className="paylasim-marka" aria-label={m.markaAnaSayfa}>
         <Marka />
       </Link>
-      {dilSecici && <DilSecici className="metin-dil" kisa />}
+      {dilSecici && <DilSecici className="metin-dil" />}
       <Link href="/" className="metin-don">{m.uygulamayaDon}</Link>
     </header>
   );

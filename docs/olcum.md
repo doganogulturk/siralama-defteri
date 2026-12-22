@@ -42,7 +42,7 @@ yeni ekle akışının işleyip işlemediği ve arkadaş döngüsünün dönüp 
   izlenir (`src/components/Olcum.tsx`). Webde Capacitor modülleri yüklenmez (`MOBIL`).
 
 Her olayda: `cihaz_id`, `oturum_id`, `olay`, `zaman` (cihaz saati), `platform` (`ios`/`android`/`web`), `cihaz_tipi`
-(`telefon`/`tablet`/`masaustu`), `surum` (`lib/surumler.ts` → `GUNCEL_SURUM`), `dil` (`tr`/`en`), `gelistirici`.
+(`telefon`/`tablet`/`masaustu`), `surum` (`lib/surumler.ts` → `GUNCEL_SURUM`), `dil` (`tr`, `en`, `de`, `es`, `fr`, `it`, `pt`, `ja`, `ko`), `gelistirici`.
 
 ## Olay sözlüğü (`src/lib/olcum-olaylar.ts`)
 

@@ -82,3 +82,9 @@ export async function yaziTipleri() {
     { name: 'Instrument Serif', data: serif, style: 'normal' as const, weight: 400 as const },
   ];
 }
+
+/** Çince, Japonca ve Korece harfler satırda, görsellerdeki dar başlık yazısının iki buçuk katı yer tutuyor. */
+const GENIS_HARF = /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uff60]/g;
+
+/** Görsellerdeki başlığın, yazı boyunu seçerken kullanılan uzunluğu. */
+export const gorselUzunluk = (ad: string) => ad.length + 1.5 * (ad.match(GENIS_HARF)?.length ?? 0);

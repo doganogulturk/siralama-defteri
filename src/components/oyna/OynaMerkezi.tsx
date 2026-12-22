@@ -6,7 +6,7 @@ import Marka from '../Marka';
 import Hesap from '../Hesap';
 import Foto from '../defter/Foto';
 import MobilMenu from '../MobilMenu';
-import { katalog } from '@/lib/katalog';
+import { gorunenKatalog } from '@/lib/katalog';
 import { SAYILAR_RENK } from '@/lib/sayilar';
 import { BugunSeridi, MOD_IDLERI, useModlar, type ModId } from './OyunKartlari';
 import DilSecici from '../DilSecici';
@@ -64,7 +64,7 @@ export default function OynaMerkezi({ misafir }: { misafir?: React.ReactNode }) 
     window.history.replaceState(window.history.state, '', adres);
   };
 
-  const tum = katalog(dil);
+  const tum = gorunenKatalog(dil);
   const zevkListeleri = tum.filter(l => !l.dogru);
   // İşlemler Sayılar'ın hemen yanında (ikisi de sayı oyunu), sonra veri listeleri.
   const dogruListeleri = tum.filter(l => l.dogru).sort((x, y) => Number(y.slug === 'islemler') - Number(x.slug === 'islemler'));

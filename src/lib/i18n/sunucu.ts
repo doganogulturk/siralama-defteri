@@ -1,5 +1,5 @@
 import { cookies, headers } from 'next/headers';
-import { DIL_CEREZ, dilMi, type Dil } from './index';
+import { DIL_CEREZ, dilMi, etikettenDil, type Dil } from './index';
 import { MOBIL } from '../site';
 
 /**
@@ -23,7 +23,7 @@ export function baglantiDili(baglanti?: string | string[] | null): Dil {
 
 /**
  * Bütün sayfanın ilk çizimdeki dili (kök layout → `DilKoku`): kişinin seçimi (çerez), yoksa tarayıcının
- * dili — istemcideki cihaz dili kuralıyla aynı (Türkçeyse Türkçe, değilse İngilizce). Başlık hiç yoksa
+ * dili — istemcideki cihaz dili kuralıyla aynı (`etikettenDil`; desteklenmiyorsa İngilizce). Başlık hiç yoksa
  * (botlar) Türkçe. Bağlantıdaki `?l=` burada görünmüyor; onu sayfalar kendisi okuyor (`sunucuDili`),
  * tarayıcı da hidrasyondan sonra uyguluyor.
  */
@@ -31,7 +31,7 @@ export async function istekDili(): Promise<Dil> {
   if (MOBIL) return 'tr';
   const cerez = (await cookies()).get(DIL_CEREZ)?.value;
   if (dilMi(cerez)) return cerez;
-  const ilk = (await headers()).get('accept-language')?.split(',')[0]?.trim().toLowerCase();
+  const ilk = (await headers()).get('accept-language')?.split(',')[0]?.trim();
   if (!ilk || ilk === '*') return 'tr';
-  return ilk.startsWith('tr') ? 'tr' : 'en';
+  return etikettenDil(ilk);
 }

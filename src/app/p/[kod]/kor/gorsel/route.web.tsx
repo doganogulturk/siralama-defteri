@@ -3,9 +3,9 @@ import { brandInitials } from '@/types/item';
 import { iyelik } from '@/lib/paylasim';
 import { paylasilanListe } from '@/lib/paylasim-sunucu';
 import { KorKayit, korKayitlari, korSonucCoz, korUyum } from '@/lib/kor-liste';
-import { DIL_PARAMETRE, sozluk } from '@/lib/i18n';
+import { DIL_PARAMETRE, sozluk, type Dil } from '@/lib/i18n';
 import { baglantiDili } from '@/lib/i18n/sunucu';
-import { RENK, fotoVerisi, yaziTipleri } from '@/lib/gorsel-sunucu';
+import { RENK, fotoVerisi, yaziTipleri, gorselUzunluk } from '@/lib/gorsel-sunucu';
 
 /*
  * Kendi listenin kör sıralamasının sonuç görseli. Sonuç adreste (`?s=`), hiçbir şey
@@ -36,7 +36,7 @@ function Logo({ boyut = 60 }: { boyut?: number }) {
   );
 }
 
-function Kutu({ kayit, foto, boyut }: { kayit: KorKayit; foto: string | null; boyut: number }) {
+function Kutu({ kayit, foto, boyut, dil }: { kayit: KorKayit; foto: string | null; boyut: number; dil: Dil }) {
   const yaricap = Math.round(boyut * 0.2);
   return foto ? (
     // eslint-disable-next-line jsx-a11y/alt-text, @next/next/no-img-element
@@ -48,7 +48,7 @@ function Kutu({ kayit, foto, boyut }: { kayit: KorKayit; foto: string | null; bo
         borderRadius: yaricap, background: RENK.yuzey2, color: RENK.soluk, fontSize: boyut * 0.3,
       }}
     >
-      {brandInitials(kayit.ad)}
+      {brandInitials(kayit.ad, dil)}
     </div>
   );
 }
@@ -62,8 +62,8 @@ function uyumAdi(uyum: number, adlar: readonly string[]) {
 }
 
 /** Bir sıra satırı: benim sıram, fotoğraf, ad ve sağda sahibinin sırası. */
-function Satir({ kayit, foto, sira, olcek }: {
-  kayit: KorKayit; foto: string | null; sira: number; olcek: number;
+function Satir({ kayit, foto, sira, olcek, dil }: {
+  kayit: KorKayit; foto: string | null; sira: number; olcek: number; dil: Dil;
 }) {
   return (
     <div
@@ -76,7 +76,7 @@ function Satir({ kayit, foto, sira, olcek }: {
       <div style={{ display: 'flex', justifyContent: 'center', width: 60 * olcek, fontFamily: 'Instrument Serif', fontSize: 62 * olcek, lineHeight: 1, color: RENK.vurgu }}>
         {String(sira)}
       </div>
-      <Kutu kayit={kayit} foto={foto} boyut={Math.round(76 * olcek)} />
+      <Kutu kayit={kayit} foto={foto} boyut={Math.round(76 * olcek)} dil={dil} />
       <div style={{ display: 'flex', flex: 1, minWidth: 0, fontSize: 40 * olcek, ...tekSatir }}>
         {kayit.alt_ad ? `${kayit.ad} ${kayit.alt_ad}` : kayit.ad}
       </div>
@@ -129,7 +129,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ kod: s
             <Logo boyut={48} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {etiket}
-              <div style={{ fontFamily: 'Instrument Serif', fontSize: liste.ad.length > 12 ? 78 : 100, lineHeight: 0.95 }}>{liste.ad}</div>
+              <div style={{ fontFamily: 'Instrument Serif', fontSize: gorselUzunluk(liste.ad) > 12 ? 78 : 100, lineHeight: 0.95 }}>{liste.ad}</div>
               {sahip && <div style={{ display: 'flex', fontSize: 28, color: RENK.soluk }}>{sahip}</div>}
             </div>
             {uyumKutusu(0.62) || <div style={{ display: 'flex', fontSize: 28, color: RENK.soluk }}>{t.kor.nasilSiralardin}</div>}
@@ -137,10 +137,10 @@ export async function GET(istek: Request, { params }: { params: Promise<{ kod: s
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 10, flex: 1, minWidth: 0 }}>
             {gosterilen.map((k, i) => (
               sira ? (
-                <Satir key={k.id} kayit={k} foto={fotolar[i]} sira={i + 1} olcek={0.82} />
+                <Satir dil={dil} key={k.id} kayit={k} foto={fotolar[i]} sira={i + 1} olcek={0.82} />
               ) : (
                 <div key={k.id} style={{ display: 'flex', alignItems: 'center', gap: 18, height: 86, padding: '0 20px', borderRadius: 22, background: RENK.yuzey, border: `2px solid ${RENK.cizgi}` }}>
-                  <Kutu kayit={k} foto={fotolar[i]} boyut={62} />
+                  <Kutu kayit={k} foto={fotolar[i]} boyut={62} dil={dil} />
                   <div style={{ display: 'flex', fontSize: 32, ...tekSatir }}>{k.ad}</div>
                   <div style={{ display: 'flex', marginLeft: 'auto', fontFamily: 'Instrument Serif', fontSize: 44, color: RENK.soluk }}>?</div>
                 </div>
@@ -164,7 +164,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ kod: s
         <Logo />
         <div style={{ display: 'flex', flexDirection: 'column', marginTop: 36 }}>
           {etiket}
-          <div style={{ fontFamily: 'Instrument Serif', fontSize: liste.ad.length > 12 ? 110 : 140, lineHeight: 0.92, letterSpacing: -2, marginTop: 6 }}>
+          <div style={{ fontFamily: 'Instrument Serif', fontSize: gorselUzunluk(liste.ad) > 12 ? 110 : 140, lineHeight: 0.92, letterSpacing: -2, marginTop: 6 }}>
             {liste.ad}
           </div>
           {sahip && <div style={{ display: 'flex', fontSize: 36, color: RENK.soluk, marginTop: 8 }}>{sahip}</div>}
@@ -174,7 +174,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ kod: s
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 26 }}>
           {gosterilen.map((k, i) => (
-            <Satir key={k.id} kayit={k} foto={fotolar[i]} sira={i + 1} olcek={0.9} />
+            <Satir dil={dil} key={k.id} kayit={k} foto={fotolar[i]} sira={i + 1} olcek={0.9} />
           ))}
         </div>
 

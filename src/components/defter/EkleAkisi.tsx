@@ -13,6 +13,7 @@ import { hataMetni } from '@/lib/hata';
 import { uyar } from '@/lib/pencere';
 import { SINIR } from '@/lib/sinirlar';
 import { messages } from '@/lib/i18n';
+import { isBitti } from '@/lib/degerlendirme';
 import { kaydet as olcumKaydet } from '@/lib/olcum';
 import { maddeDurumu, type YerOzellikleri } from '@/lib/olcum-olaylar';
 import Sheet from '../Sheet';
@@ -165,6 +166,12 @@ export default function EkleAkisi({
     setAd(''); setAltAd(''); setFoto(''); setTaslak(null); setSonuc(null); setElle(false);
     kaydedilenFoto.current = null;
     setAdim('kimlik');
+  };
+
+  /** Madde yerini buldu, "Bitti": puan isteği için iyi bir an (`lib/degerlendirme.ts`). */
+  const bitir = () => {
+    isBitti();
+    onKapat();
   };
 
   const orta = hangisiSiradaki(durum);
@@ -326,7 +333,7 @@ export default function EkleAkisi({
             )}
             <button type="button" className="acilir" onClick={() => onAyrinti(sonuc.item)}>{p.ayrintiEkle}</button>
             <div className="pt-akis-alt">
-              <button type="button" className="btn-quiet" onClick={onKapat}>{p.bitti}</button>
+              <button type="button" className="btn-quiet" onClick={bitir}>{p.bitti}</button>
               {!donusen && <button type="button" className="btn-primary" onClick={birDaha}>{p.birDaha}</button>}
             </div>
           </div>

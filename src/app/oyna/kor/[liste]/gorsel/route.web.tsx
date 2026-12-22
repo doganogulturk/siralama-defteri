@@ -4,7 +4,7 @@ import { korOyunListesi } from '@/lib/katalog';
 import { tohumGecerli } from '@/lib/sayilar';
 import { DIL_PARAMETRE, sozluk } from '@/lib/i18n';
 import { baglantiDili } from '@/lib/i18n/sunucu';
-import { RENK, yaziTipleri } from '@/lib/gorsel-sunucu';
+import { RENK, yaziTipleri, gorselUzunluk } from '@/lib/gorsel-sunucu';
 
 /*
  * Kör Sıralama sonucunun görseli. Sonuç adreste (`?s=`), hiçbir şey kaydedilmiyor.
@@ -64,7 +64,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ liste:
             <Logo boyut={52} />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {etiket}
-              <div style={{ fontFamily: 'Instrument Serif', fontSize: liste.ad.length > 12 ? 84 : 104, lineHeight: 0.95 }}>{liste.ad}</div>
+              <div style={{ fontFamily: 'Instrument Serif', fontSize: gorselUzunluk(liste.ad) > 12 ? 84 : 104, lineHeight: 0.95 }}>{liste.ad}</div>
               <div style={{ fontSize: 30, color: RENK.soluk }}>{sira ? t.nasilSiralardin : t.hicDegistirmeden}</div>
             </div>
           </div>
@@ -100,7 +100,7 @@ export async function GET(istek: Request, { params }: { params: Promise<{ liste:
         <Logo />
         <div style={{ display: 'flex', flexDirection: 'column', marginTop: 44 }}>
           {etiket}
-          <div style={{ fontFamily: 'Instrument Serif', fontSize: liste.ad.length > 12 ? 130 : 160, lineHeight: 0.92, letterSpacing: -2, marginTop: 6 }}>
+          <div style={{ fontFamily: 'Instrument Serif', fontSize: gorselUzunluk(liste.ad) > 12 ? 130 : 160, lineHeight: 0.92, letterSpacing: -2, marginTop: 6 }}>
             {liste.ad}
           </div>
         </div>

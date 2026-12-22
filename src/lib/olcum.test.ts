@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { DILLER } from './i18n/diller';
 import { type Bekleyen, girisYontemi, kaliciHataMi, KUYRUK_SINIRI, kuyrugaEkle, OTURUM_ZAMAN_ASIMI_MS, oturumSuruyor } from './olcum';
 import { OLAYLAR, maddeDurumu } from './olcum-olaylar';
 
@@ -15,6 +16,16 @@ describe('ölçüm', () => {
       const liste = sql.match(/olay text not null check \(olay in \(([^)]*)\)\)/)?.[1] ?? '';
       expect([...liste.matchAll(/'([a-z_]+)'/g)].map(m => m[1]).sort(), dosya).toEqual([...OLAYLAR].sort());
     }
+  });
+
+  it('sunucu uygulamanın bütün dillerini kabul ediyor; iOS paketi de aynı dilleri bildiriyor', () => {
+    const oku = (yol: string) => readFileSync(new URL(yol, import.meta.url), 'utf8');
+    const sema = oku('../../supabase/schema.sql').match(/dil text not null check \(dil in \(([^)]*)\)\)/)?.[1] ?? '';
+    expect([...sema.matchAll(/'([a-z]+)'/g)].map(m => m[1]).sort()).toEqual([...DILLER].sort());
+    const plist = oku('../../ios/App/App/Info.plist').match(/CFBundleLocalizations<\/key>\s*<array>([\s\S]*?)<\/array>/)?.[1] ?? '';
+    const paket = [...plist.matchAll(/<string>([\w-]+)<\/string>/g)].map(m => m[1]);
+    expect(paket.map(d => d.split('-')[0]).sort()).toEqual([...DILLER].sort());
+    for (const d of paket) expect(existsSync(new URL(`../../ios/App/App/${d}.lproj/InfoPlist.strings`, import.meta.url)), d).toBe(true);
   });
 
   it('oturum 30 dakikalık arayla sürer, sonra yenisi açılır', () => {

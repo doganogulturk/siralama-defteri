@@ -1,0 +1,6 @@
+/* Simgenin altındaki ad ve izin pencerelerinin metinleri: Japonca. Ad, App Store'daki adla uyumlu olmalı (docs/magaza.md). */
+"CFBundleDisplayName" = "Blind Ranking";
+"NSCameraUsageDescription" = "カメラは、カメラで遊ぶブラインドランキングと、項目の写真撮影に使います。";
+"NSMicrophoneUsageDescription" = "マイクは、カメラで遊ぶブラインドランキングの動画に声を録音するために使います。";
+"NSPhotoLibraryAddUsageDescription" = "プレイ動画や共有用の画像を写真ライブラリに保存するために使います。";
+"NSPhotoLibraryUsageDescription" = "項目に付ける写真を写真ライブラリから選ぶために使います。";

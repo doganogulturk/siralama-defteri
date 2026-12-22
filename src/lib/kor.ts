@@ -1,4 +1,5 @@
 import { simdikiDil, type Dil } from './i18n';
+import { ICERIK } from './i18n/icerik';
 
 /**
  * Kör Sıralama: hazır listeler ve sonuçların adrese yazılması. Oyun girişsiz
@@ -24,14 +25,14 @@ export interface KorListe {
 /**
  * Her dilin adları aynı sırada: sonuç kayıtların yerini taşıdığı için bir dilde oynanan
  * sonuç öbür dilde de aynı kayıtları gösterir. Yemek adları gibi özgün adlar İngilizcede de
- * Türkçe kalıyor; meyve, spor gibi sıradan adlar çevriliyor.
+ * Türkçe kalıyor; meyve, spor gibi sıradan adlar çevriliyor. Öbür dillerin adları `i18n/icerik/`de.
  */
-const KOR_VERISI: (Pick<KorListe, 'slug' | 'simge' | 'renk'> & Record<Dil, Pick<KorListe, 'ad' | 'kayitlar'>>)[] = [
+const KOR_VERISI: (Pick<KorListe, 'slug' | 'simge' | 'renk'> & Record<'tr' | 'en', Pick<KorListe, 'ad' | 'kayitlar'>>)[] = [
   {
     slug: 'corbalar', simge: '🍲', renk: '#c2410c',
     tr: { ad: 'Çorbalar', kayitlar: ['Mercimek', 'Ezogelin', 'Yayla', 'Tarhana', 'İşkembe', 'Domates', 'Tavuk suyu', 'Kelle paça', 'Düğün çorbası', 'Mantar',
       'Sebze', 'Brokoli', 'Balık çorbası', 'Toyga', 'Lebeniye', 'Analı kızlı', 'Beyran', 'Şehriye', 'Un çorbası', 'Patates', 'Pırasa', 'Kabak', 'Arabaşı', 'Bamya', 'Ayran aşı', 'Mahluta', 'Kesme çorba', 'Mısır', 'Yüksük', 'Ekşili köfte'] },
-    en: { ad: 'Soups', kayitlar: ['Lentil', 'Ezogelin', 'Yayla', 'Tarhana', 'İşkembe', 'Tomato', 'Chicken broth', 'Kelle paça', 'Wedding soup', 'Mushroom',
+    en: { ad: 'Turkish soups', kayitlar: ['Lentil', 'Ezogelin', 'Yayla', 'Tarhana', 'İşkembe', 'Tomato', 'Chicken broth', 'Kelle paça', 'Wedding soup', 'Mushroom',
       'Vegetable', 'Broccoli', 'Fish soup', 'Toyga', 'Lebeniye', 'Analı kızlı', 'Beyran', 'Vermicelli', 'Flour soup', 'Potato', 'Leek', 'Zucchini', 'Arabaşı', 'Okra', 'Ayran aşı', 'Mahluta', 'Kesme', 'Corn', 'Yüksük', 'Ekşili köfte'] },
   },
   {
@@ -45,21 +46,21 @@ const KOR_VERISI: (Pick<KorListe, 'slug' | 'simge' | 'renk'> & Record<Dil, Pick<
     slug: 'tatlilar', simge: '🍮', renk: '#b45309',
     tr: { ad: 'Tatlılar', kayitlar: ['Baklava', 'Künefe', 'Sütlaç', 'Kazandibi', 'Tavuk göğsü', 'Revani', 'Aşure', 'Kemalpaşa', 'Lokma', 'Kadayıf',
       'Profiterol', 'Trileçe', 'Sütlü nuriye', 'Şekerpare', 'Güllaç', 'Muhallebi', 'Keşkül', 'Kabak tatlısı', 'Ayva tatlısı', 'İrmik helvası', 'Tahin helvası', 'Katmer', 'Lokum', 'Höşmerim', 'Supangle', 'Tulumba', 'Dondurma', 'Kalburabastı', 'Pişmaniye', 'Cezerye'] },
-    en: { ad: 'Desserts', kayitlar: ['Baklava', 'Künefe', 'Rice pudding', 'Kazandibi', 'Tavuk göğsü', 'Revani', 'Aşure', 'Kemalpaşa', 'Lokma', 'Kadayıf',
+    en: { ad: 'Turkish desserts', kayitlar: ['Baklava', 'Künefe', 'Rice pudding', 'Kazandibi', 'Tavuk göğsü', 'Revani', 'Aşure', 'Kemalpaşa', 'Lokma', 'Kadayıf',
       'Profiterole', 'Trileçe', 'Sütlü nuriye', 'Şekerpare', 'Güllaç', 'Milk pudding', 'Keşkül', 'Candied pumpkin', 'Quince dessert', 'Semolina halva', 'Tahini halva', 'Katmer', 'Turkish delight', 'Höşmerim', 'Supangle', 'Tulumba', 'Ice cream', 'Kalburabastı', 'Pişmaniye', 'Cezerye'] },
   },
   {
     slug: 'kahvalti', simge: '🍳', renk: '#ca8a04',
     tr: { ad: 'Kahvaltılıklar', kayitlar: ['Menemen', 'Sucuklu yumurta', 'Simit', 'Bal kaymak', 'Beyaz peynir', 'Zeytin', 'Gözleme', 'Pişi', 'Çılbır', 'Poğaça',
       'Kaşar', 'Tulum peyniri', 'Domates salatalık', 'Reçel', 'Tahin pekmez', 'Pastırmalı yumurta', 'Haşlanmış yumurta', 'Sigara böreği', 'Su böreği', 'Açma', 'Kuymak', 'Patates kızartması', 'Acuka', 'Lor', 'Tereyağı', 'Kavurmalı yumurta', 'Omlet', 'Bazlama', 'Fındık ezmesi', 'Kızarmış ekmek'] },
-    en: { ad: 'Breakfast', kayitlar: ['Menemen', 'Sucuk & eggs', 'Simit', 'Honey & kaymak', 'White cheese', 'Olives', 'Gözleme', 'Pişi', 'Çılbır', 'Poğaça',
+    en: { ad: 'Turkish breakfast', kayitlar: ['Menemen', 'Sucuk & eggs', 'Simit', 'Honey & kaymak', 'White cheese', 'Olives', 'Gözleme', 'Pişi', 'Çılbır', 'Poğaça',
       'Kaşar cheese', 'Tulum cheese', 'Tomato & cucumber', 'Jam', 'Tahini & molasses', 'Eggs with pastırma', 'Boiled egg', 'Sigara böreği', 'Su böreği', 'Açma', 'Kuymak', 'French fries', 'Acuka', 'Lor cheese', 'Butter', 'Eggs with kavurma', 'Omelette', 'Bazlama', 'Hazelnut spread', 'Toast'] },
   },
   {
     slug: 'sokak-lezzetleri', simge: '🥙', renk: '#7c2d12',
     tr: { ad: 'Sokak lezzetleri', kayitlar: ['Midye dolma', 'Kokoreç', 'Tantuni', 'Çiğ köfte', 'Islak hamburger', 'Balık ekmek', 'Kumpir', 'Kestane', 'Haşlanmış mısır', 'Lahmacun',
       'Döner dürüm', 'Simit', 'Kumru', 'Boyoz', 'Nohutlu pilav', 'Tavuk pilav', 'Sucuk ekmek', 'Köfte ekmek', 'Midye tava', 'Çiğ börek', 'Kelle söğüş', 'Waffle', 'Pamuk şeker', 'Maraş dondurması', 'Közde mısır', 'Pide', 'Gözleme', 'Ayvalık tostu', 'Hamsi ekmek', 'Tavuk dürüm'] },
-    en: { ad: 'Street food', kayitlar: ['Stuffed mussels', 'Kokoreç', 'Tantuni', 'Çiğ köfte', 'Wet burger', 'Fish sandwich', 'Kumpir', 'Roasted chestnuts', 'Boiled corn', 'Lahmacun',
+    en: { ad: 'Turkish street food', kayitlar: ['Stuffed mussels', 'Kokoreç', 'Tantuni', 'Çiğ köfte', 'Wet burger', 'Fish sandwich', 'Kumpir', 'Roasted chestnuts', 'Boiled corn', 'Lahmacun',
       'Döner wrap', 'Simit', 'Kumru', 'Boyoz', 'Rice with chickpeas', 'Chicken & rice', 'Sucuk sandwich', 'Köfte sandwich', 'Fried mussels', 'Çiğ börek', 'Kelle söğüş', 'Waffle', 'Cotton candy', 'Maraş ice cream', 'Grilled corn', 'Pide', 'Gözleme', 'Ayvalık toast', 'Hamsi sandwich', 'Chicken wrap'] },
   },
   {
@@ -80,7 +81,7 @@ const KOR_VERISI: (Pick<KorListe, 'slug' | 'simge' | 'renk'> & Record<Dil, Pick<
     slug: 'sehirler', simge: '🏙️', renk: '#1d4ed8',
     tr: { ad: 'Şehirler', kayitlar: ['İstanbul', 'İzmir', 'Ankara', 'Antalya', 'Trabzon', 'Gaziantep', 'Mardin', 'Eskişehir', 'Çanakkale', 'Bursa',
       'Konya', 'Adana', 'Hatay', 'Muğla', 'Şanlıurfa', 'Diyarbakır', 'Erzurum', 'Kars', 'Rize', 'Amasya', 'Edirne', 'Kayseri', 'Samsun', 'Sinop', 'Van', 'Bolu', 'Denizli', 'Nevşehir', 'Aydın', 'Kastamonu'] },
-    en: { ad: 'Cities', kayitlar: ['İstanbul', 'İzmir', 'Ankara', 'Antalya', 'Trabzon', 'Gaziantep', 'Mardin', 'Eskişehir', 'Çanakkale', 'Bursa',
+    en: { ad: 'Turkish cities', kayitlar: ['İstanbul', 'İzmir', 'Ankara', 'Antalya', 'Trabzon', 'Gaziantep', 'Mardin', 'Eskişehir', 'Çanakkale', 'Bursa',
       'Konya', 'Adana', 'Hatay', 'Muğla', 'Şanlıurfa', 'Diyarbakır', 'Erzurum', 'Kars', 'Rize', 'Amasya', 'Edirne', 'Kayseri', 'Samsun', 'Sinop', 'Van', 'Bolu', 'Denizli', 'Nevşehir', 'Aydın', 'Kastamonu'] },
   },
   {
@@ -97,11 +98,41 @@ const KOR_VERISI: (Pick<KorListe, 'slug' | 'simge' | 'renk'> & Record<Dil, Pick<
     en: { ad: 'Moments of the day', kayitlar: ['Morning coffee', 'Afternoon nap', 'Sunset', 'Night walk', 'Sunday breakfast', 'Friday evening', 'First snow', 'Summer rain', 'Holiday morning', 'First day of vacation',
       'Waking before the alarm', 'Hot shower', 'Payday', 'When the package arrives', 'Evening by the sea', 'Fresh sheets', 'First swim of the year', 'Long road trip', 'Barbecue', 'Birthday morning', 'New Year’s Eve', 'First warm day of spring', 'Last day of school', 'Movie night', 'Concert', 'Coming home', 'Iftar table', 'Midnight snack', 'Autumn walk', 'By the fireplace'] },
   },
+  {
+    slug: 'pizza-malzemeleri', simge: '🍕', renk: '#b91c1c',
+    tr: { ad: 'Pizza malzemeleri', kayitlar: ['Mozzarella', 'Pepperoni', 'Mantar', 'Zeytin', 'Fesleğen', 'Mısır', 'Soğan', 'Biber', 'Ananas', 'Ton balığı', 'Kuru domates', 'Roka', 'Parmesan', 'Tavuk', 'Jalapeño', 'Patlıcan', 'Kabak', 'Ispanak', 'Enginar', 'Keçi peyniri', 'Gorgonzola', 'Yumurta', 'Kıyma', 'Karides', 'Kapari', 'Ançüez', 'Sarımsak', 'Kiraz domates', 'Sosis', 'Ricotta'] },
+    en: { ad: 'Pizza toppings', kayitlar: ['Mozzarella', 'Pepperoni', 'Mushrooms', 'Olives', 'Basil', 'Sweetcorn', 'Onion', 'Bell peppers', 'Pineapple', 'Tuna', 'Sun-dried tomatoes', 'Arugula', 'Parmesan', 'Chicken', 'Jalapeño', 'Eggplant', 'Zucchini', 'Spinach', 'Artichokes', 'Goat cheese', 'Gorgonzola', 'Egg', 'Ground beef', 'Shrimp', 'Capers', 'Anchovies', 'Garlic', 'Cherry tomatoes', 'Sausage', 'Ricotta'] },
+  },
+  {
+    slug: 'dondurma-cesitleri', simge: '🍦', renk: '#be185d',
+    tr: { ad: 'Dondurma çeşitleri', kayitlar: ['Vanilya', 'Çikolata', 'Çilek', 'Antep fıstığı', 'Limon', 'Karamel', 'Fındık', 'Hindistan cevizi', 'Mango', 'Naneli çikolata', 'Kurabiyeli', 'Kahve', 'Ahududu', 'Böğürtlen', 'Muz', 'Stracciatella', 'Yoğurt', 'Cheesecake', 'Kavun', 'Ceviz', 'Badem', 'Şeftali', 'Kiraz', 'Yaban mersini', 'Fıstık ezmesi', 'Tarçın', 'Matcha', 'Bal', 'Karpuz', 'Tuzlu karamel'] },
+    en: { ad: 'Ice cream flavors', kayitlar: ['Vanilla', 'Chocolate', 'Strawberry', 'Pistachio', 'Lemon', 'Caramel', 'Hazelnut', 'Coconut', 'Mango', 'Mint chocolate', 'Cookies & cream', 'Coffee', 'Raspberry', 'Blackberry', 'Banana', 'Stracciatella', 'Yogurt', 'Cheesecake', 'Melon', 'Walnut', 'Almond', 'Peach', 'Cherry', 'Blueberry', 'Peanut butter', 'Cinnamon', 'Matcha', 'Honey', 'Watermelon', 'Salted caramel'] },
+  },
+  {
+    slug: 'film-turleri', simge: '🎬', renk: '#1d4ed8',
+    tr: { ad: 'Film türleri', kayitlar: ['Aksiyon', 'Komedi', 'Dram', 'Korku', 'Bilim kurgu', 'Fantastik', 'Romantik', 'Animasyon', 'Gerilim', 'Macera', 'Suç', 'Gizem', 'Savaş', 'Western', 'Müzikal', 'Belgesel', 'Biyografi', 'Tarihî', 'Süper kahraman', 'Felaket', 'Casusluk', 'Spor', 'Aile', 'Soygun', 'Yol filmi', 'Dövüş sanatları', 'Zombi', 'Mahkeme', 'Romantik komedi', 'Gençlik'] },
+    en: { ad: 'Movie genres', kayitlar: ['Action', 'Comedy', 'Drama', 'Horror', 'Sci-fi', 'Fantasy', 'Romance', 'Animation', 'Thriller', 'Adventure', 'Crime', 'Mystery', 'War', 'Western', 'Musical', 'Documentary', 'Biography', 'Historical', 'Superhero', 'Disaster', 'Spy', 'Sports', 'Family', 'Heist', 'Road movie', 'Martial arts', 'Zombie', 'Courtroom', 'Romantic comedy', 'Teen'] },
+  },
+  {
+    slug: 'dunya-yemekleri', simge: '🍜', renk: '#c2410c',
+    tr: { ad: 'Dünya yemekleri', kayitlar: ['Pizza', 'Suşi', 'Hamburger', 'Makarna', 'Taco', 'Ramen', 'Köri', 'Falafel', 'Patates kızartması', 'Kebap', 'Paella', 'Lazanya', 'Risotto', 'Pho', 'Pad thai', 'Burrito', 'Kruvasan', 'Krep', 'Dim sum', 'Bibimbap', 'Humus', 'Gulaş', 'Fish and chips', 'Biftek', 'Sezar salata', 'Gyoza', 'Kimchi', 'Waffle', 'Nachos', 'Ceviche'] },
+    en: { ad: 'World foods', kayitlar: ['Pizza', 'Sushi', 'Burger', 'Pasta', 'Tacos', 'Ramen', 'Curry', 'Falafel', 'French fries', 'Kebab', 'Paella', 'Lasagna', 'Risotto', 'Pho', 'Pad thai', 'Burrito', 'Croissant', 'Crêpes', 'Dim sum', 'Bibimbap', 'Hummus', 'Goulash', 'Fish and chips', 'Steak', 'Caesar salad', 'Gyoza', 'Kimchi', 'Waffles', 'Nachos', 'Ceviche'] },
+  },
+  {
+    slug: 'super-gucler', simge: '⚡', renk: '#6d28d9',
+    tr: { ad: 'Süper güçler', kayitlar: ['Uçmak', 'Görünmezlik', 'Işınlanmak', 'Zamanda yolculuk', 'Zihin okumak', 'Süper hız', 'Olağanüstü kuvvet', 'Ölümsüzlük', 'Şekil değiştirmek', 'Telekinezi', 'Zamanı durdurmak', 'Geleceği görmek', 'Kendini iyileştirmek', 'Su altında nefes almak', 'Hayvanlarla konuşmak', 'Her dili konuşmak', 'Kendini kopyalamak', 'Duvarlardan geçmek', 'Röntgen görüşü', 'Ateşi yönetmek', 'Havayı yönetmek', 'Dev gibi büyümek', 'Karınca kadar küçülmek', 'Hiç uyumamak', 'Hiç unutmamak', 'Başkalarını iyileştirmek', 'Elektriği yönetmek', 'Buz üretmek', 'Hiç acıkmamak', 'Hep şanslı olmak'] },
+    en: { ad: 'Superpowers', kayitlar: ['Flying', 'Invisibility', 'Teleportation', 'Time travel', 'Mind reading', 'Super speed', 'Super strength', 'Immortality', 'Shapeshifting', 'Telekinesis', 'Stopping time', 'Seeing the future', 'Self-healing', 'Breathing underwater', 'Talking to animals', 'Speaking every language', 'Cloning yourself', 'Walking through walls', 'X-ray vision', 'Controlling fire', 'Controlling the weather', 'Growing giant', 'Shrinking to ant size', 'Never needing sleep', 'Never forgetting', 'Healing others', 'Controlling electricity', 'Making ice', 'Never getting hungry', 'Always being lucky'] },
+  },
+  {
+    slug: 'dunya-sehirleri', simge: '📍', renk: '#0e7490',
+    tr: { ad: 'Dünya şehirleri', kayitlar: ['Paris', 'Londra', 'New York', 'Tokyo', 'İstanbul', 'Roma', 'Barselona', 'Dubai', 'Amsterdam', 'Sidney', 'Berlin', 'Madrid', 'Lizbon', 'Viyana', 'Prag', 'Budapeşte', 'Atina', 'Venedik', 'Floransa', 'Los Angeles', 'Rio de Janeiro', 'Buenos Aires', 'Meksiko', 'Seul', 'Bangkok', 'Singapur', 'Hong Kong', 'Kahire', 'Marakeş', 'Cape Town'] },
+    en: { ad: 'World cities', kayitlar: ['Paris', 'London', 'New York', 'Tokyo', 'Istanbul', 'Rome', 'Barcelona', 'Dubai', 'Amsterdam', 'Sydney', 'Berlin', 'Madrid', 'Lisbon', 'Vienna', 'Prague', 'Budapest', 'Athens', 'Venice', 'Florence', 'Los Angeles', 'Rio de Janeiro', 'Buenos Aires', 'Mexico City', 'Seoul', 'Bangkok', 'Singapore', 'Hong Kong', 'Cairo', 'Marrakesh', 'Cape Town'] },
+  },
 ];
 
 /** Kör Sıralama listeleri, istenen dilde (varsayılan: arayüz dili). */
 export const korListeleri = (dil: Dil = simdikiDil()): KorListe[] =>
-  KOR_VERISI.map(({ tr, en, ...l }) => ({ ...l, ...(dil === 'en' ? en : tr) }));
+  KOR_VERISI.map(({ tr, en, ...l }) => ({ ...l, ...(dil === 'tr' ? tr : dil === 'en' ? en : ICERIK[dil].kor[l.slug]) }));
 
 export const korListesi = (slug: string, dil: Dil = simdikiDil()) => korListeleri(dil).find(l => l.slug === slug);
 

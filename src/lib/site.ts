@@ -10,6 +10,9 @@
 /** Uygulama paketi mi (statik dışa aktarma). Derlemede sabitleniyor. */
 export const MOBIL = process.env.NEXT_PUBLIC_MOBIL === '1';
 
+/** App Store'daki uygulamanın kimliği: sitedeki App Store bandı (kök düzen) ve "Uygulamayı değerlendir". */
+export const APP_STORE_ID = '6832872445';
+
 /** Herkese açık sitenin adresi: paylaşım bağlantıları, sunucu görselleri, uygulamadan açılan sayfalar. */
 export const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://siralama-defteri.vercel.app').replace(/\/$/, '');
 

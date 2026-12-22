@@ -1,0 +1,6 @@
+/* Simgenin altındaki ad ve izin pencerelerinin metinleri: Portekizce (Brezilya). Ad, App Store'daki adla uyumlu olmalı (docs/magaza.md). */
+"CFBundleDisplayName" = "Blind Ranking";
+"NSCameraUsageDescription" = "A câmera é usada para jogar Blind Ranking com câmera e para tirar fotos dos seus itens.";
+"NSMicrophoneUsageDescription" = "O microfone grava sua voz no vídeo do Blind Ranking com câmera.";
+"NSPhotoLibraryAddUsageDescription" = "Permite salvar seus vídeos de jogo e imagens para compartilhar na sua fototeca.";
+"NSPhotoLibraryUsageDescription" = "Permite escolher fotos da sua fototeca para os seus itens.";

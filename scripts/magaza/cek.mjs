@@ -5,6 +5,7 @@
  *   NEXT_PUBLIC_MOBIL=1 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54329 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=deneme npx next build
  *   node scripts/magaza/cek.mjs [dil,dil…]      # → build/magaza/ham/<dil>/
  *   python3 scripts/magaza/ciz.py [dil …]       # → build/magaza/slayt/<dil>/
+ *   CIHAZ=ipad node scripts/magaza/cek.mjs en   # → build/magaza/ipad/<dil>/ (13", 2064×2752; olduğu gibi yüklenir)
  *
  * Çekimden sonra `out/` örnek sunucuya bakıyor: mağaza derlemesinden önce `npm run mobil` yeniden çalıştırılmalı.
  */
@@ -17,6 +18,7 @@ import { KAPI, oturum, sunucu } from './sahte-sunucu.mjs';
 import { bekle, tarayiciAc } from './tarayici.mjs';
 
 const KOK = fileURLToPath(new URL('../../', import.meta.url));
+const IPAD = process.env.CIHAZ === 'ipad';
 const OUT = process.env.OUT ?? join(KOK, 'out');
 const diller = (process.argv[2] ?? 'en,de,es,fr,it,pt,ja,ko').split(',');
 const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.txt': 'text/plain', '.woff2': 'font/woff2', '.png': 'image/png' };
@@ -33,7 +35,10 @@ await new Promise(r => { sunucu.once('error', r); sunucu.listen(KAPI, '127.0.0.1
 const ADRES = `http://127.0.0.1:${dosyalar.address().port}`;
 
 const CUBUK = `data:image/png;base64,${readFileSync(new URL('./durum-cubugu.png', import.meta.url)).toString('base64')}`;
-const cubukKoy = `(() => { const i = new Image(); i.src = ${JSON.stringify(CUBUK)};
+const cubukKoy = IPAD ? `(() => { const d = document.createElement('div');
+  d.innerHTML = '<span>9:41</span><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.8" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".5"/></svg>';
+  d.style.cssText = 'position:fixed;inset:0 0 auto 0;height:24px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;font:600 12px -apple-system,sans-serif;color:#1a2133;z-index:2147483647;pointer-events:none';
+  (document.querySelector('dialog[open]') ?? document.body).append(d); document.activeElement?.blur(); })()` : `(() => { const i = new Image(); i.src = ${JSON.stringify(CUBUK)};
   i.style.cssText = 'position:fixed;inset:0 0 auto 0;width:100%;z-index:2147483647;pointer-events:none'; (document.querySelector('dialog[open]') ?? document.body).append(i); document.activeElement?.blur(); })()`;
 // Süren giriş animasyonu yarım çekilmesin (sonsuz olanlara ve kaydırmaya bağlılara dokunma).
 const bitir = `for (const a of document.getAnimations())
@@ -45,9 +50,9 @@ const yuva = n => `document.querySelectorAll('.kor-yuvalar button')[${n}]?.click
 
 const t = await tarayiciAc();
 const sonuc = await Promise.allSettled(diller.map(async dil => {
-  const klasor = join(KOK, 'build/magaza/ham', dil);
+  const klasor = join(KOK, IPAD ? 'build/magaza/ipad' : 'build/magaza/ham', dil);
   mkdirSync(klasor, { recursive: true });
-  const s = await t.sekme({ dil, depo: {
+  const s = await t.sekme({ dil, ...(IPAD && { en: 1032, boy: 1376, oran: 2, ust: 24, alt: 20 }), depo: {
     'siralama-defteri:dil': dil, 'siralama-defteri:tanitim-goruldu': '1', 'siralama-defteri:olcum': 'off',
     'sb-127-auth-token': JSON.stringify(oturum(dil)),
   } });

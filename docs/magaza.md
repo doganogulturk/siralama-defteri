@@ -87,7 +87,7 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
-## 1.5 güncellemesi *(hazır, onay bekliyor; 22 Aralık 2026)*
+## 1.5 güncellemesi *(22 Aralık 2026 15.35'te incelemeye gönderildi)*
 
 Bulunabilirlik ve dil sürümü (1.4.1 olarak hazırlananlar da bunun içinde): ad, alt başlık, anahtar kelimeler ve tanıtım metni; İngilizcede açıklamanın sırası. Yedi yeni dil: Almanca, İspanyolca, Fransızca, İtalyanca, Portekizce (Brezilya), Japonca, Korece; altı yeni hazır liste. App Store puan isteği (`lib/degerlendirme.ts`) ve Hakkında'da "Uygulamayı değerlendir"; sitede App Store bandı. Türkçe açıklama ve Türkçe ekran görüntüleri değişmiyor.
 
@@ -121,7 +121,11 @@ App Store'un "tier" için ilk önerileri: ABD'de "tier list maker", Türkiye'de 
 
 **Simgenin altındaki ad:** Türkçede "Sıralama Defteri", diğer dillerde "Blind Ranking" (`ios/App/App/*.lproj/InfoPlist.strings`). Mağazadaki adla cihazdaki ad benzemezse Apple 2.3.8'den geri çevirebiliyor. Uygulamanın içindeki marka her dilde Sıralama Defteri. `CFBundleDevelopmentRegion` artık `en`: uygulamanın desteklemediği dildeki telefonda izin pencereleri de arayüz gibi İngilizce.
 
-**Ana dil (Primary Language):** Türkçe. Bu yüzden Türkçe ve İngilizce yerelleştirmesi olmayan ülkelerde (Almanya, Fransa, Hollanda'da denetlendi) mağaza sayfası Türkçe görünüyor. Öneri: 1.5 açılınca App Information'da English (U.S.) yapmak; Türkiye'de sayfa Türkçe kalır.
+**Ana dil (Primary Language):** Türkçe. Bu yüzden Türkçe, İngilizce ya da yeni dillerden biri olmayan ülkelerde (Hollanda, Polonya…) sayfa Türkçe görünüyor. 1.5 gönderilirken English (U.S.) yapılmak istendi, App Store Connect kabul etmedi: ana dilin her sürümde, yayındaki 1.4 dahil, zorunlu bütün ekran görüntüleri olmalı; 1.4'te İngilizce iPad görseli yok. 1.5 yayınlanınca App Information'dan yeniden denenecek (1.5'te İngilizce iPad görselleri var).
+
+**iPad görselleri:** İngilizce (U.S.) için altı görsel (`CIHAZ=ipad node scripts/magaza/cek.mjs en`, sıra: kor, tier, liste, oyna, dogru-sira, ana). Öbür yerelleştirmeler ana dilinkini, şimdilik Türkçeyi gösteriyor.
+
+**App Store Connect'te yeni dil eklemek:** App Information'da her dilden sonra sayfa yenilenmeli (yoksa ad "already being used" hatası verir). Gizlilik politikası (App Privacy, elle yazarak) ve destek adresi yeni dillere kendiliğinden kopyalanmayabilir; göndermeden önce bakılmalı.
 
 **Tanıtım metni:** Kör sırala, tier list yap, doğru sırayı bul: her gün yeni bir sıralama oyunu. Kendi listelerini de kur, "Hangisi daha iyi?" sorularıyla sırala, arkadaşınla karşılaştır.
 
@@ -173,7 +177,7 @@ Games need no sign-in. To build your own lists, sign in with Apple or Google. Yo
 • The name under the icon is now Blind Ranking; inside, it is still Sıralama Defteri.
 ```
 
-**İnceleme notunun başına:**
+**İnceleme notunun başına** *(4.000 karakter sınırı yüzünden kısaltılarak girildi; 1.1–1.3'ü anlatan eski cümleler çıkarıldı)*:
 ```
 WHAT'S NEW IN 1.5: The app is now available in nine languages (added German, French, Spanish, Italian, Brazilian Portuguese, Japanese and Korean) with a few new ready-made lists. The non-Turkish App Store name is now "Blind Ranking: Tier List Maker" (localized in Japanese and Korean) and the name under the icon on non-Turkish devices is "Blind Ranking"; Turkish devices keep "Sıralama Defteri". Blind Ranking and Tier lists are existing features (Play tab, and Tier in a list's edit mode). Inside the app the header still shows the original brand name, Sıralama Defteri ("Ranking Notebook"). The app now uses Apple's standard rating prompt (StoreKit) after a finished game or a ranked item, on the second day of use at the earliest, and the About page has a "Rate the app" link. The legal pages are in Turkish and English; other languages show the English text with a note.
 ```

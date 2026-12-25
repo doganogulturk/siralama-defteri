@@ -102,6 +102,18 @@ export const ko: Mesajlar = {
     nasil: '이용 방법',
     nasilAlt: '소개 다시 보기',
   },
+  digerUygulamalar: {
+    baslik: '제가 만든 다른 앱',
+    alt: '무료이고 광고도 없어요.',
+    magazadaAc: (ad) => `${ad}: App Store에서 열기`,
+    sloganlar: {
+      harita: '지도로 푸는 지리 퀴즈',
+      sence: '숫자 맞히기 퀴즈',
+      mangala: '터키 전통 보드게임',
+      ringful: '매일, 매년 목표 관리',
+    },
+    sahne: { harita: '텍사스는 어디?', su: '물', bardak: '잔', spor: '운동' },
+  },
   hakkinda: {
     baslik: '앱 정보',
     surum: (surum) => `버전 ${surum}`,

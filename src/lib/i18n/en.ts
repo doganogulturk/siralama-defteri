@@ -97,6 +97,18 @@ export const en: Mesajlar = {
     nasil: 'How does it work?',
     nasilAlt: 'Watch the introduction again',
   },
+  digerUygulamalar: {
+    baslik: 'More apps by me',
+    alt: 'All free, no ads in any of them.',
+    magazadaAc: (ad) => `${ad}: open in the App Store`,
+    sloganlar: {
+      harita: 'Geography quiz on the map',
+      sence: 'Guess-the-number quiz',
+      mangala: 'Classic strategy board game',
+      ringful: 'Daily and yearly goal tracker',
+    },
+    sahne: { harita: 'Where is Texas?', su: 'Water', bardak: 'glasses', spor: 'Workout' },
+  },
   hakkinda: {
     baslik: 'About',
     surum: (surum: string) => `Version ${surum}`,

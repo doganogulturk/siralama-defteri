@@ -95,6 +95,18 @@ export const ja: Mesajlar = {
     nasil: '使い方',
     nasilAlt: '紹介をもう一度見る',
   },
+  digerUygulamalar: {
+    baslik: 'ほかのアプリ',
+    alt: 'すべて無料、広告もありません。',
+    magazadaAc: (ad) => `${ad}：App Storeで開く`,
+    sloganlar: {
+      harita: '地図でさがす地理クイズ',
+      sence: '数字を当てるクイズ',
+      mangala: 'トルコの伝統ボードゲーム',
+      ringful: '毎日と年間の目標管理',
+    },
+    sahne: { harita: 'テキサスはどこ？', su: '水', bardak: '杯', spor: '運動' },
+  },
   hakkinda: {
     baslik: 'このアプリについて',
     surum: (surum) => `バージョン${surum}`,

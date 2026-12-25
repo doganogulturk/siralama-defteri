@@ -95,6 +95,19 @@ export const tr = {
     nasil: 'Nasıl çalışır?',
     nasilAlt: 'Tanıtımı yeniden izle',
   },
+  /** Profil'deki "Diğer uygulamalarım" (lib/diger-uygulamalar.ts). `sahne`: sahnelerin içindeki sözcükler. */
+  digerUygulamalar: {
+    baslik: 'Diğer uygulamalarım',
+    alt: 'Hepsi ücretsiz, hiçbirinde reklam yok.',
+    magazadaAc: (ad: string) => `${ad}: App Store'da aç`,
+    sloganlar: {
+      harita: 'Haritada il, ülke, bayrak bul',
+      sence: 'Tahminli bilgi yarışması',
+      mangala: 'Türk zeka ve strateji oyunu',
+      ringful: 'Günlük ve yıllık hedef takibi',
+    },
+    sahne: { harita: 'Konya nerede?', su: 'Su', bardak: 'bardak', spor: 'Spor' },
+  },
   hakkinda: {
     baslik: 'Hakkında',
     surum: (surum: string) => `Sürüm ${surum}`,

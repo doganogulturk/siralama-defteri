@@ -92,6 +92,18 @@ export const de: Mesajlar = {
     nasil: 'Wie funktioniert’s?',
     nasilAlt: 'Einführung noch einmal ansehen',
   },
+  digerUygulamalar: {
+    baslik: 'Meine anderen Apps',
+    alt: 'Alle kostenlos und ohne Werbung.',
+    magazadaAc: (ad) => `${ad}: im App Store öffnen`,
+    sloganlar: {
+      harita: 'Erdkunde-Quiz auf der Karte',
+      sence: 'Schätzquiz mit Zahlen',
+      mangala: 'Türkisches Brettspiel für zwei',
+      ringful: 'Tages- und Jahresziele im Blick',
+    },
+    sahne: { harita: 'Wo liegt Texas?', su: 'Wasser', bardak: 'Gläser', spor: 'Training' },
+  },
   hakkinda: {
     baslik: 'Über',
     surum: (surum) => `Version ${surum}`,

@@ -7,6 +7,7 @@ import MetinCubugu from '@/components/MetinCubugu';
 import DilSecici from '@/components/DilSecici';
 import TemaSecici from '@/components/TemaSecici';
 import OlcumSecici from '@/components/OlcumSecici';
+import DigerUygulamalar from '@/components/DigerUygulamalar';
 import { Avatar, hesapBilgisi } from '@/components/Hesap';
 import { useAuth } from '@/hooks/useAuth';
 import { signOut } from '@/lib/auth';
@@ -20,8 +21,8 @@ const Ok = (
 );
 
 /**
- * Profil: kim olarak giriş yapıldığı, dil ve tema seçimi, Hakkında ve tanıtım, yasal sayfalar ve çıkış. Profil
- * fotoğrafı (`Hesap`) buraya getiriyor. Oturum istiyor (uygulama grubunda); `AuthGate` burada hesap
+ * Profil: kim olarak giriş yapıldığı, dil ve tema seçimi, Hakkında ve tanıtım, diğer uygulamalarım, yasal sayfalar ve
+ * çıkış. Profil fotoğrafı (`Hesap`) buraya getiriyor. Oturum istiyor (uygulama grubunda); `AuthGate` burada hesap
  * bloğunu çizmiyor, sayfa kendisi gösteriyor. Verileri silme burada değil, Hesap Silme sayfasının en
  * altında: menüde görünmesi insanı silmeye yöneltirdi.
  */
@@ -94,6 +95,8 @@ export default function ProfilSayfasi() {
             {Ok}
           </Link>
         </nav>
+
+        <DigerUygulamalar />
 
         <button type="button" className="profil-cikis" onClick={() => { void cikisYap(); }}>
           {mesajlar.hesap.cikis}

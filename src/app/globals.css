@@ -2529,6 +2529,125 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 }
 .profil-cikis:hover { background: var(--accent-soft); }
 
+/* Profil'deki "Diğer uygulamalarım" (components/DigerUygulamalar.tsx); kartı .profil-satirlar. */
+.diger-bas { padding: 16px 16px 0; }
+.metin-sayfa .diger-bas h2 { margin: 0; font-family: var(--sans); font-size: 0.98rem; font-weight: 600; line-height: 1.3; }
+.diger-bas p { margin-top: 2px; font-size: 0.84rem; color: var(--mute); }
+/* Tek uygulama olunca (Korece) simge satırı yok. */
+.diger-bas + .diger-serit { margin-top: 12px; }
+.diger-simgeler { display: flex; justify-content: space-around; padding: 12px 12px 10px; }
+.diger-simge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: 80px;
+  min-width: 0;
+  padding: 5px 0 3px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+.diger-simge img { display: block; width: 52px; height: 52px; border-radius: 12px; transition: box-shadow var(--t) var(--ease); }
+.diger-simge[aria-pressed='true'] { color: var(--ink); }
+.diger-simge[aria-pressed='true'] img { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
+.diger-simge:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; border-radius: 12px; }
+/* Sahne şeridi: yana kaydırınca bir sonraki uygulamada durur. */
+.diger-serit {
+  display: flex;
+  height: 148px;
+  margin: 0 16px;
+  border-radius: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.diger-serit::-webkit-scrollbar { display: none; }
+.diger-yuva { flex: 0 0 100%; height: 100%; overflow: hidden; scroll-snap-align: start; }
+.diger-bilgi { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 92px; padding: 14px 16px; }
+.diger-bilgi p { min-width: 0; margin: 0; }
+.diger-bilgi strong { display: block; font-size: 1rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.diger-bilgi small { display: block; font-size: 0.875rem; line-height: 1.43; color: var(--mute); text-wrap: balance; }
+.diger-bilgi a { flex: none; display: block; border-radius: 8px; }
+.diger-bilgi a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Apple'ın rozeti: en az 40 piksel yüksek, çizimi değiştirilmez. */
+.diger-bilgi a img { display: block; height: 40px; width: auto; }
+
+/* Sahneler: her uygulama kendi renkleriyle; temadan etkilenmez. */
+.diger-harita { position: relative; height: 100%; background: linear-gradient(#1b6f93, #0f4d70); }
+.diger-harita img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.diger-harita span {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #0b3a5b;
+  color: #fff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 20px;
+}
+.diger-sence { height: 100%; padding: 14px; background: #6c4cf1; color: #1e1b3a; font-family: ui-rounded, var(--sans); }
+.diger-sence > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 4px 16px 8px;
+  border: 2px solid #1e1b3a;
+  border-radius: 14px;
+  background: #fff;
+}
+.diger-sence p { margin: 0; font-size: 1.125rem; font-weight: 800; line-height: 24px; text-align: center; text-wrap: balance; color: #1e1b3a; }
+.diger-sence i { position: relative; display: block; height: 14px; border: 2px solid #1e1b3a; border-radius: 99px; background: #f3eee2; }
+.diger-sence i::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 62%;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #1e1b3a;
+  border-radius: 50%;
+  background: #ffb020;
+  transform: translate(-50%, -50%);
+}
+.diger-mangala { display: flex; justify-content: center; gap: 6px; height: 100%; padding: 0 12px; background: linear-gradient(#a86c3a, #80491f); color: #fbe9cf; font-size: 13px; font-weight: 700; line-height: 1; }
+.diger-mangala > div { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 0; max-width: 56px; padding-bottom: 8px; }
+.diger-kuyu { display: flex; flex: 1; align-items: flex-end; justify-content: center; width: 100%; min-height: 0; padding-bottom: 10px; border: 1px solid #c48a55; border-top: 0; border-radius: 0 0 99px 99px; background: linear-gradient(#3c210f, #6b3e1d); }
+.diger-kuyu.sirada { border-color: #8fe3bf; box-shadow: 0 0 0 1px #8fe3bf; }
+.diger-kuyu.hazine { border-radius: 0 0 10px 10px; }
+/* Taşlar alttan başlayarak ikişer dizilir. */
+.diger-kuyu div { display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 2px; width: 26px; max-width: 100%; }
+.diger-kuyu i { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.85) 0 14%, transparent 34%), var(--tas); }
+.diger-kuyu.hazine i { width: 10px; height: 6px; border-radius: 2px; background: #6fb39c; }
+.diger-ringful { display: flex; align-items: center; justify-content: center; gap: 12px; height: 100%; padding: 0 14px; background: #e7eaef; color: #1a2133; }
+.diger-ringful > svg { flex: none; width: 112px; height: 112px; }
+.diger-ringful > div { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; max-width: 224px; }
+.diger-hedef { display: flex; align-items: center; gap: 6px; height: 54px; padding: 0 8px 0 12px; border-radius: 17px; background: linear-gradient(90deg, var(--dolgu) var(--oran), #fbfcfd var(--oran)); }
+.diger-hedef p { flex: 1; min-width: 0; margin: 0; font-size: 13px; line-height: 18px; color: #4d5568; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.diger-hedef p b { display: block; color: #1a2133; font-weight: 700; }
+.diger-hedef p strong { font-size: 16px; font-weight: 800; color: #1a2133; }
+.diger-hedef > svg { flex: none; width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: var(--dugme); color: #fff; }
+@media (max-width: 359px) {
+  .diger-ringful > svg { width: 92px; height: 92px; }
+  .diger-hedef > svg { display: none; }
+}
+
 /* Hakkında sayfası (/hakkinda) */
 .hakkinda-bas { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 12px; text-align: center; }
 .hakkinda-simge { margin-bottom: 10px; }

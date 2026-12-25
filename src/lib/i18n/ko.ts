@@ -39,6 +39,8 @@ export const ko: Mesajlar = {
   tanitim: {
     oyna: '플레이',
     hemenOyna: '바로 플레이 →',
+    girisSatiri: ['나만의 목록을 만들려면 ', '로그인'],
+    oyunSatiri: '가입 없이',
     adimlar: '소개 단계',
     adim: '단계',
     adimEtiketi: (no, etiket) => `${no}단계: ${etiket}`,

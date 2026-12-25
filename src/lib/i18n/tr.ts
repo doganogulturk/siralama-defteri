@@ -29,6 +29,10 @@ export const tr = {
   tanitim: {
     oyna: 'Oyna',
     hemenOyna: 'Hemen oyna →',
+    /** Ana düğmenin altında giriş satırı: soluk kısım, kalın kısım. */
+    girisSatiri: ['Kendi listelerini kurmak için ', 'giriş yap'] as [string, string],
+    /** Giriş düğmeleri açıkken onların altında; ardından `hemenOyna` geliyor. */
+    oyunSatiri: 'Giriş gerekmez:',
     adimlar: 'Tanıtım adımları',
     adim: 'adım',
     adimEtiketi: (no: number, etiket: string) => `${no}. adım: ${etiket}`,

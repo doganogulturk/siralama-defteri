@@ -41,6 +41,5 @@ AVEC TES AMIS
 Pas besoin de compte pour jouer. Pour créer tes listes, connecte-toi avec Apple ou Google. Tu peux supprimer ton compte et toutes tes données dans l’app à tout moment.
 
 ## Yenilikler
-• L’app est maintenant disponible en français.
-• Nouvelles listes : garnitures de pizza, parfums de glace, genres de films, super-pouvoirs et plus encore.
-• Depuis la page « À propos », tu peux noter l’app sur l’App Store.
+• Première visite ? Le premier écran mène droit au jeu. Connecte-toi seulement si tu veux tes propres listes.
+• Nouveau dans le profil : Mes autres applis.

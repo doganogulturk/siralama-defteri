@@ -29,6 +29,8 @@ export const it: Mesajlar = {
   tanitim: {
     oyna: 'Gioca',
     hemenOyna: 'Gioca ora →',
+    girisSatiri: ['Vuoi le tue liste? ', 'Accedi'],
+    oyunSatiri: 'Senza registrazione:',
     adimlar: 'Passi dell’introduzione',
     adim: 'passo',
     adimEtiketi: (no, etiket) => `Passo ${no}: ${etiket}`,

@@ -9,8 +9,10 @@ import { messages, simdikiDil } from '@/lib/i18n';
 /*
  * Oturumsuz açılış: tek ekranlık, kaydırılabilir tanıtım. Beş adım yatayda yan yana
  * (scroll-snap — parmakla kaydırma tarayıcının kendisi), altta noktalar ve hep görünen
- * giriş düğmesi. Adımlar kendiliğinden ilerliyor; kullanıcı dokununca duruyor.
- * Sahneler genel ikon değil, uygulamanın kendi arayüzünden küçük, hareketli parçalar:
+ * düğme. Ziyaretçide (`oyunOnde`) oyun adımları önce, düğme "Hemen oyna", giriş altındaki
+ * satırda. Adımlar kendiliğinden ilerliyor; kullanıcı dokununca duruyor.
+ * Sahneler genel ikon değil, uygulamanın kendi arayüzünden küçük, hareketli parçalar
+ * (numaralar sözlükteki sıra; ekrandaki sıra `DEFTER_ONDE` / `OYUN_ONDE`):
  *   1. defter — sırayla öne geçen örnek listeler;
  *   2. Bugün — Günün İşlemleri'nin tanıtım kartı (Doğru Sıra'nın iki hamlesi);
  *   3. Kör Sıralama — oyunun tanıtım kartı ("ister 1'den 10'a…");
@@ -150,30 +152,46 @@ const SAHNELER = [GirisDestesi, BugunSahnesi, KorSahnesi, KorTierSahnesi, Karsil
 const ADIM_SAYISI = SAHNELER.length;
 /** Oyun adımlarında "Hemen oyna": oyunlar giriş istemiyor; Kör Sıralama ve Kör Tier kendi modunu açıyor. */
 const OYUN_ADRESLERI: (string | null)[] = [null, '/oyna', '/oyna?mod=kor', '/oyna?mod=kor-tier', null];
-
-function adimlar() {
-  return messages().tanitim.adimMetinleri.map((a, i) => ({
-    etiket: a.etiket,
-    baslik: <>{a.baslik[0]}<em>{a.baslik[1]}</em>{a.baslik[2]}</>,
-    metin: a.metin,
-    sahne: SAHNELER[i],
-  }));
-}
-
 /** Adımın ekranda kalma süresi; oyun kartlarının iki hamlesi 8 saniyede bitiyor. */
 const SURELER_MS = [5200, 8400, 8400, 8400, 5200];
+
+/** Adımların ekrandaki sırası: sözlüğün sırası, ya da oyunlar önde (Kör Sıralama, Kör Tier, Bugün, defter, paylaş). */
+const DEFTER_ONDE = [0, 1, 2, 3, 4];
+const OYUN_ONDE = [2, 3, 1, 0, 4];
+
+function adimlar(sira: number[]) {
+  const metinler = messages().tanitim.adimMetinleri;
+  return sira.map(i => ({
+    etiket: metinler[i].etiket,
+    baslik: <>{metinler[i].baslik[0]}<em>{metinler[i].baslik[1]}</em>{metinler[i].baslik[2]}</>,
+    metin: metinler[i].metin,
+    sahne: SAHNELER[i],
+    oyun: OYUN_ADRESLERI[i],
+    sure: SURELER_MS[i],
+  }));
+}
 
 /**
  * `girisDugmesi` yoksa (giriş yapmış kullanıcı Profil → "Nasıl çalışır?" ile açtı) altta
  * giriş yerine listelerine dönüş.
+ *
+ * `oyunOnde` (ilk açılış ve `/tanitim`): oyun adımları önce, ana düğme "Hemen oyna" ve öndeki
+ * adımın oyununu açıyor; giriş altındaki satırda, dokununca düğmeler onun yerine geliyor.
+ * Verilmezse (oturumsuz açılan bir liste bağlantısı) defter önce ve giriş açık: o sayfa giriş istiyor.
+ * `onOyna`: oyuna geçerken (ilk açılışta tanıtım bir daha gösterilmesin diye).
  */
-export default function Tanitim({ girisDugmesi }: { girisDugmesi?: React.ReactNode }) {
+export default function Tanitim({ girisDugmesi, oyunOnde = false, onOyna }: {
+  girisDugmesi?: React.ReactNode; oyunOnde?: boolean; onOyna?: () => void;
+}) {
   const iz = useRef<HTMLDivElement>(null);
   const [aktif, setAktif] = useState(0);
+  const [girisAcik, setGirisAcik] = useState(!oyunOnde);
   /** Kullanıcı dokunduysa kendiliğinden ilerleme duruyor: elindekini kaydırmasın. */
   const [elle, setElle] = useState(false);
   const m = messages();
-  const ADIMLAR = adimlar();
+  const ADIMLAR = adimlar(oyunOnde ? OYUN_ONDE : DEFTER_ONDE);
+  const sure = ADIMLAR[aktif].sure;
+  const oyunAdresi = ADIMLAR[aktif].oyun ?? '/oyna?mod=kor';
 
   const git = (i: number) => {
     const el = iz.current;
@@ -199,15 +217,16 @@ export default function Tanitim({ girisDugmesi }: { girisDugmesi?: React.ReactNo
 
   useEffect(() => {
     if (elle || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = window.setTimeout(() => git((aktif + 1) % ADIM_SAYISI), SURELER_MS[aktif]);
+    const t = window.setTimeout(() => git((aktif + 1) % ADIM_SAYISI), sure);
     return () => window.clearTimeout(t);
-  }, [aktif, elle]);
+  }, [aktif, elle, sure]);
 
   return (
-    <div className="tn">
+    <div className={`tn${girisDugmesi && girisAcik ? ' is-giris' : ''}`}>
       <header className="tn-bar">
         <Marka />
-        <Link href="/oyna" className="tn-oyna">{m.tanitim.oyna}</Link>
+        {/* Ziyaretçide oyun altta: ana düğme ya da girişin altındaki satır. */}
+        {!girisDugmesi && <Link href="/oyna" className="tn-oyna">{m.tanitim.oyna}</Link>}
       </header>
 
       <div
@@ -233,7 +252,7 @@ export default function Tanitim({ girisDugmesi }: { girisDugmesi?: React.ReactNo
               <p className="tn-etiket-ust">{i + 1} / {ADIMLAR.length} · {a.etiket}</p>
               <h1 className="tn-baslik">{a.baslik}</h1>
               <p className="tn-metin">{a.metin}</p>
-              {OYUN_ADRESLERI[i] && <Link href={OYUN_ADRESLERI[i]} className="tn-kor-dugme">{m.tanitim.hemenOyna}</Link>}
+              {!girisDugmesi && a.oyun && <Link href={a.oyun} className="tn-kor-dugme">{m.tanitim.hemenOyna}</Link>}
             </div>
           </section>
         ))}
@@ -253,13 +272,23 @@ export default function Tanitim({ girisDugmesi }: { girisDugmesi?: React.ReactNo
             />
           ))}
         </div>
-        {girisDugmesi ? (
+        {girisDugmesi && !girisAcik ? (
+          <>
+            <Link href={oyunAdresi} className="btn-primary tn-hemen" onClick={onOyna}>{m.tanitim.hemenOyna}</Link>
+            <button type="button" className="tn-satir" onClick={() => { setElle(true); setGirisAcik(true); }}>
+              {m.tanitim.girisSatiri[0]}<b>{m.tanitim.girisSatiri[1]}</b>
+            </button>
+          </>
+        ) : girisDugmesi ? (
           <>
             {girisDugmesi}
             <p className="gate-yasal">
               {m.giris.yasalOnay[0]}<a href="/kullanim-kosullari">{m.giris.kosullar}</a>{m.giris.yasalOnay[1]}
               <a href="/gizlilik">{m.giris.gizlilik}</a>{m.giris.yasalOnay[2]}
             </p>
+            <Link href={oyunAdresi} className="tn-satir" onClick={onOyna}>
+              {m.tanitim.oyunSatiri} <b>{m.tanitim.hemenOyna}</b>
+            </Link>
           </>
         ) : (
           <Link href="/" className="gate-btn tn-don">{m.liste.listelerimeDon}</Link>

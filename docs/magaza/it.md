@@ -41,6 +41,5 @@ CON GLI AMICI
 Per giocare non serve registrarsi. Per creare le tue liste accedi con Apple o Google. Puoi eliminare il tuo account e tutti i tuoi dati dall’app in qualsiasi momento.
 
 ## Yenilikler
-• L’app ora è disponibile in italiano.
-• Nuove liste: ingredienti per la pizza, gusti di gelato, generi di film, superpoteri e altro ancora.
-• Dalla pagina Informazioni puoi valutare l’app sull’App Store.
+• Prima volta qui? La prima schermata ti porta subito al gioco. Accedi solo se vuoi le tue liste.
+• Novità nel profilo: Le mie altre app.

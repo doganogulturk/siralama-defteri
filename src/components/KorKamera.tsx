@@ -435,14 +435,14 @@ function useFotolar(kayitlar: KameraKaydi[]) {
 
 /* ── Çizim ───────────────────────────────────────────── */
 
-interface YaziTipleri { sans: string; serif: string }
+interface YaziTipleri { sans: string; baslik: string }
 
 /** Sayfanın yazı tipleri (next/font'un ürettiği adlar) CSS değişkenlerinden. */
 function yaziTipleri(): YaziTipleri {
   const s = getComputedStyle(document.body);
   return {
     sans: s.getPropertyValue('--sans').trim() || 'system-ui, sans-serif',
-    serif: s.getPropertyValue('--serif').trim() || 'Georgia, serif',
+    baslik: s.getPropertyValue('--baslik').trim() || 'system-ui, sans-serif',
   };
 }
 
@@ -572,7 +572,7 @@ function ciz(ctx: CanvasRenderingContext2D, simdi: number, o: {
     ctx.fillStyle = yEtiket ? '#1a1512' : '#fff';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `400 34px ${yazi.serif}`;
+    ctx.font = `800 30px ${yazi.baslik}`;
     ctx.fillText(yEtiket?.metin ?? String(i + 1), k.x + 26, k.y + k.h / 2 + 2);
 
     if (dolu) {
@@ -584,6 +584,7 @@ function ciz(ctx: CanvasRenderingContext2D, simdi: number, o: {
         fotoCiz(ctx, img, { x, y: k.y + 7, w: s, h: s }, 10);
         x += s + 10;
       }
+      ctx.fillStyle = '#fff'; // kademe harfi koyu yazılıyor, ad değil
       ctx.textAlign = 'left';
       const ad = sigdir(kayit.ad, k.x + k.w - x - 12, [26, 23, 20], (m, b) => { ctx.font = `600 ${b}px ${yazi.sans}`; return ctx.measureText(m).width; });
       ctx.font = `600 ${ad.boyut}px ${yazi.sans}`;
@@ -615,7 +616,7 @@ function ciz(ctx: CanvasRenderingContext2D, simdi: number, o: {
       const p = ((SAYAC_MS - gecen) % 1000) / 1000;
       ctx.save();
       ctx.globalAlpha = Math.min(1, p * 2.5);
-      ctx.font = `400 ${200 + 60 * (1 - p)}px ${yazi.serif}`;
+      ctx.font = `800 ${200 + 60 * (1 - p)}px ${yazi.baslik}`;
       ctx.fillStyle = '#fff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -669,8 +670,8 @@ function ciz(ctx: CanvasRenderingContext2D, simdi: number, o: {
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const soru = sigdir(t.nasilSiralardin, KART.w - 48, [56, 48, 40], (m, b) => { ctx.font = `400 ${b}px ${yazi.serif}`; return ctx.measureText(m).width; });
-    ctx.font = `400 ${soru.boyut}px ${yazi.serif}`;
+    const soru = sigdir(t.nasilSiralardin, KART.w - 48, [56, 48, 40, 34, 29], (m, b) => { ctx.font = `800 ${b}px ${yazi.baslik}`; return ctx.measureText(m).width; });
+    ctx.font = `800 ${soru.boyut}px ${yazi.baslik}`;
     ctx.fillText(soru.metin, W / 2, KART.y + 68);
     const adres = sigdir(anlik.adres, KART.w - 48, [24, 20, 17], (m, b) => { ctx.font = `600 ${b}px ${yazi.sans}`; return ctx.measureText(m).width; });
     ctx.font = `600 ${adres.boyut}px ${yazi.sans}`;
@@ -679,7 +680,7 @@ function ciz(ctx: CanvasRenderingContext2D, simdi: number, o: {
   }
 }
 
-/** Kart: beyaz zemin, üstte küçük satır, ortada iri serif ad; varsa solda fotoğraf. */
+/** Kart: beyaz zemin, üstte küçük satır, ortada iri ad; varsa solda fotoğraf. */
 function kartCiz(
   ctx: CanvasRenderingContext2D, k: Kutu, saydamlik: number, olcek: number, renk: string, yazi: YaziTipleri,
   metin: { ust?: string; ad: string; alt?: string },
@@ -724,8 +725,8 @@ function kartCiz(
 
   if (ucus > 0) {
     const ad = sigdir(metin.ad, Math.max(40, genislik), [68, 52, 40, 30, 24].map(b => b * (1 - ucus * 0.55)),
-      (m, b) => { ctx.font = `400 ${b}px ${yazi.serif}`; return ctx.measureText(m).width; });
-    ctx.font = `400 ${ad.boyut}px ${yazi.serif}`;
+      (m, b) => { ctx.font = `800 ${b}px ${yazi.baslik}`; return ctx.measureText(m).width; });
+    ctx.font = `800 ${ad.boyut}px ${yazi.baslik}`;
     ctx.textBaseline = 'middle';
     ctx.fillText(ad.metin, tx, k.y + k.h / 2 + 2);
     ctx.restore();
@@ -739,9 +740,9 @@ function kartCiz(
     ctx.fillText(metin.ust.toLocaleUpperCase(), tx, k.y + 46 * olcek);
   }
   ctx.fillStyle = '#161616';
-  const ad = sigdir(metin.ad, genislik, [76, 68, 60, 52, 44, 38].map(b => b * olcek),
-    (m, b) => { ctx.font = `400 ${b}px ${yazi.serif}`; return ctx.measureText(m).width; });
-  ctx.font = `400 ${ad.boyut}px ${yazi.serif}`;
+  const ad = sigdir(metin.ad, genislik, [76, 68, 60, 52, 44, 38, 33, 29].map(b => b * olcek),
+    (m, b) => { ctx.font = `800 ${b}px ${yazi.baslik}`; return ctx.measureText(m).width; });
+  ctx.font = `800 ${ad.boyut}px ${yazi.baslik}`;
   ctx.fillText(ad.metin, tx, k.y + (metin.alt ? 112 : 124) * olcek);
   if (metin.alt) {
     ctx.fillStyle = '#555';

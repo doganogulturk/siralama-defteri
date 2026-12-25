@@ -17,6 +17,58 @@ export interface Surum {
  */
 export const SURUMLER: Surum[] = [
   {
+    surum: '1.5.1',
+    tarih: {
+      tr: 'Aralık 2026',
+      en: 'December 2026',
+      de: 'Dezember 2026',
+      es: 'Diciembre de 2026',
+      fr: 'Décembre 2026',
+      it: 'Dicembre 2026',
+      pt: 'Dezembro de 2026',
+      ja: '2026年12月',
+      ko: '2026년 12월',
+    },
+    maddeler: {
+      tr: [
+        'Uygulamayı ilk kez açanlar doğrudan oyunla başlıyor; giriş yalnızca kendi listelerini kurmak isteyene.',
+        'Profil\'in altında yeni bölüm: Diğer uygulamalarım.',
+      ],
+      en: [
+        'New here? The first screen now takes you straight to a game. Sign in only when you want your own lists.',
+        'New in Profile: More apps by me.',
+      ],
+      de: [
+        'Neu hier? Der erste Bildschirm führt jetzt direkt ins Spiel. Anmelden musst du dich nur für eigene Listen.',
+        'Neu im Profil: Meine anderen Apps.',
+      ],
+      es: [
+        '¿Es tu primera vez? La primera pantalla te lleva directo a jugar. Inicia sesión solo si quieres tus propias listas.',
+        'Nuevo en el perfil: Mis otras apps.',
+      ],
+      fr: [
+        'Première visite ? Le premier écran mène droit au jeu. Connecte-toi seulement si tu veux tes propres listes.',
+        'Nouveau dans le profil : Mes autres applis.',
+      ],
+      it: [
+        'Prima volta qui? La prima schermata ti porta subito al gioco. Accedi solo se vuoi le tue liste.',
+        'Novità nel profilo: Le mie altre app.',
+      ],
+      pt: [
+        'Primeira vez aqui? A primeira tela leva direto ao jogo. Entre só se quiser suas próprias listas.',
+        'Novidade no perfil: Meus outros apps.',
+      ],
+      ja: [
+        '初めての方は、最初の画面からすぐに遊べます。ログインは自分のリストを作るときだけ。',
+        'プロフィールに「ほかのアプリ」を追加しました。',
+      ],
+      ko: [
+        '처음이라면 첫 화면에서 바로 게임을 시작할 수 있어요. 로그인은 나만의 목록을 만들 때만 필요해요.',
+        '프로필에 ‘제가 만든 다른 앱’을 추가했어요.',
+      ],
+    },
+  },
+  {
     surum: '1.5',
     tarih: {
       tr: 'Aralık 2026',

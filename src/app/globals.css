@@ -3781,7 +3781,7 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 
 /* ═══════════════════════════════════════════════════════
    TANITIM — oturumsuz açılış (Tanitim.tsx)
-   Tek ekran: üst çubuk · yatay kaydırılan dört adım · altta noktalar ve giriş.
+   Tek ekran: üst çubuk · yatay kaydırılan beş adım · altta noktalar, "Hemen oyna" ve giriş.
    Sahnelerin hareketi yalnızca görünen adımda (`is-aktif`) oynuyor.
 ═══════════════════════════════════════════════════════ */
 .tn {
@@ -3789,14 +3789,19 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
   isolation: isolate;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  height: calc(100dvh - var(--guvenli-ust));
+  /* Gövdenin güvenli alan payını geri alıp içeride veriyor: arkadaki ışık durum çubuğunun altına da uzansın. */
+  height: 100dvh;
+  margin-top: calc(-1 * var(--guvenli-ust));
+  padding-top: var(--guvenli-ust);
   overflow: hidden;
 }
+/* Tanıtım aşağı kaymıyor; saatin arkasındaki düz şerit gerekmiyor (ışığı keskin bir çizgiyle kesiyordu). */
+html:has(.tn)::before { background: none; }
 .tn::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: -18vh;
+  top: calc(var(--guvenli-ust) - 18vh);
   left: 50%;
   width: min(1100px, 150vw);
   height: 80vh;
@@ -3854,6 +3859,8 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 .tn-sahne {
   display: grid;
   place-items: center;
+  /* Sahne kabından uzunsa (küçültme yalnızca görünüşte) taşma iki yana eşit dağılsın, yazıya binmesin. */
+  align-content: center;
   height: min(34dvh, 280px);
   margin-bottom: 8px;
 }
@@ -3891,6 +3898,25 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
 }
 .tn-alt .gate-btn { min-height: 50px; margin-top: 0; }
 .tn-alt .gate-yasal { margin-top: 0; }
+/* Ziyaretçide ana düğme oyun (oyunların "Başla"sıyla aynı parlak turuncu); altında giriş satırı.
+   Giriş açılınca düğmeler onun yerine geliyor, oyun da satıra iniyor. */
+.tn-alt .tn-hemen { min-height: 54px; background: var(--parlak); color: #fff; box-shadow: var(--parlak-golge); font-size: 1.05rem; font-weight: 800; }
+.tn-satir {
+  align-self: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.3em;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--mute);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+}
+.tn-satir b { color: var(--accent-ink); font-weight: 700; }
 .tn-noktalar { display: flex; justify-content: center; gap: 6px; padding: 4px 0 6px; }
 .tn-noktalar button {
   width: 8px;
@@ -3913,7 +3939,40 @@ button.detail-komsu:hover { background: var(--tint); color: var(--ink); }
   .tn-baslik { font-size: 2.2rem; }
   .tn-metin { font-size: 0.92rem; }
 }
+/* Alçak ekranda giriş düğmeleri açıkken sahne iyice küçük; en küçük telefonda (320×568) hiç yok. */
+@media (max-height: 680px) {
+  .tn.is-giris .tn-sahne { height: 130px; }
+  .tn.is-giris .tn-sahne > * { scale: 0.54; }
+}
+@media (max-height: 620px) {
+  .tn-sahne { height: 24dvh; }
+  .tn-sahne > * { scale: 0.6; }
+  .tn-sahne .gate-deste { scale: 0.55; }
+  .tn.is-giris .tn-sahne { display: none; }
+}
 .tn-sahne .gate-deste { margin: 0; }
+/* Yan tutulan telefon: sahne solda, metin sağda; altta ana düğme ve giriş satırı (ya da iki giriş düğmesi) yan yana. */
+@media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+  .tn-bar, .tn-alt { max-width: 760px; }
+  .tn-bar { padding-top: 8px; }
+  .tn-adim {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 28px;
+    padding: 0 max(24px, calc((100% - 712px) / 2));
+  }
+  .tn.is-giris .tn-adim { grid-template-columns: minmax(0, 1fr); }
+  .tn-sahne { height: 190px; margin: 0; }
+  .tn-sahne > *, .tn-sahne .gate-deste { scale: 0.72; }
+  .tn-yazi { display: flex; flex-direction: column; gap: 6px; }
+  .tn-baslik { font-size: 1.9rem; }
+  .tn-alt { flex-flow: row wrap; align-items: center; justify-content: center; gap: 4px 20px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .tn-noktalar, .tn-alt .giris-dugmeleri { flex: 1 0 100%; }
+  .tn-alt .giris-dugmeleri { flex-direction: row; margin-top: 0; }
+  .tn-alt .giris-dugmeleri .gate-btn { flex: 1; min-height: 46px; }
+  .tn-alt .tn-hemen { flex: 0 1 320px; min-height: 48px; }
+}
 /* Geniş ve alçak ekran (iPad yatay, masaüstü): sahne solda, metin sağda; üst üste sığmıyor. */
 @media (min-width: 900px) and (max-height: 900px) and (orientation: landscape) {
   .tn-adim {

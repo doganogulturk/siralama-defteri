@@ -34,6 +34,8 @@ export const en: Mesajlar = {
   tanitim: {
     oyna: 'Play',
     hemenOyna: 'Play now →',
+    girisSatiri: ['Want your own lists? ', 'Sign in'],
+    oyunSatiri: 'No sign-in needed:',
     adimlar: 'Intro steps',
     adim: 'step',
     adimEtiketi: (no: number, etiket: string) => `Step ${no}: ${etiket}`,

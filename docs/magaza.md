@@ -87,6 +87,28 @@ WITH FRIENDS
 
 Games need no sign-in. To build your own notebook, sign in with Apple or Google. You can delete your account and all your data from inside the app at any time.
 
+## 1.5.1 güncellemesi *(yapı 1, 25 Aralık 2026 15.06'da incelemeye gönderildi; onaylanınca kendiliğinden yayınlanır)*
+
+İlk açılışta oyun önde ([özellikler](ozellikler.md) → Açılış) ve Profil'de "Diğer uygulamalarım". Yapı 1. Ad, alt başlık ve anahtar kelimeler değişmiyor ki 1.5'in etkisi ölçülebilsin. Yayınlandıktan sonra mağazanın ana dili yeniden denenecek (aşağıda, 1.5 → Ana dil). Yedi dilin yenilikleri `docs/magaza/<yerelleştirme>.md` dosyalarında; İspanyolca iki yerelleştirmede aynı.
+
+**Yenilikler (Türkçe):**
+```
+• Uygulamayı ilk kez açanlar doğrudan oyunla başlıyor; giriş yalnızca kendi listelerini kurmak isteyene.
+• Profil'in altında yeni bölüm: Diğer uygulamalarım.
+```
+
+**What's New (English, U.S. ve U.K.):**
+```
+• New here? The first screen now takes you straight to a game. Sign in only when you want your own lists.
+• New in Profile: More apps by me.
+```
+
+**Ekran görüntüleri (iPhone, dokuz dil):** her dile sekizinci görsel eklendi: kameralı Kör Sıralama ("Kamerayla oyna, videonu paylaş"). Öbür yedi görsel 1.5'tekiyle aynı, yalnızca sıraları kaydı. Aramada ilk üç görsel göründüğü için kameralı oyun ilk üçte: Türkçede üçüncü (ana ekran, podyum, kamera), öbür dillerde ikinci (Kör Sıralama, kamera, Tier). 25 Aralık 2026'da on bir yerelleştirmede yüklendi: yalnızca kamera görseli eklenip sürüklenerek yerine kondu, öbür yedisine dokunulmadı. Kaynak `build/magaza/slayt/<dil>/`. İspanyolca iki yerelleştirmede, İngilizce U.S. ve U.K.'de aynı.
+
+Nasıl çekildi: `EKRAN=08-kamera node scripts/magaza/cek.mjs tr,en,…` uygulamanın gerçek kamera ekranını açıyor, kameranın yerine `scripts/magaza/kamera-karakter.svg` veriyor. Görseldeki kişi çizim: mağaza görsellerinde gerçek kişi yok. Türkçenin öbür ham ekranları 1.4'te simülatörden çekildiği için `EKRAN` verilmeden `tr` çekilmemeli, üstlerine yazar.
+
+**iPad görselleri değişmedi** (İngilizce altı görsel, kameralı oyun yok).
+
 ## 1.5 güncellemesi *(22 Aralık 2026 15.35'te incelemeye gönderildi)*
 
 Bulunabilirlik ve dil sürümü (1.4.1 olarak hazırlananlar da bunun içinde): ad, alt başlık, anahtar kelimeler ve tanıtım metni; İngilizcede açıklamanın sırası. Yedi yeni dil: Almanca, İspanyolca, Fransızca, İtalyanca, Portekizce (Brezilya), Japonca, Korece; altı yeni hazır liste. App Store puan isteği (`lib/degerlendirme.ts`) ve Hakkında'da "Uygulamayı değerlendir"; sitede App Store bandı. Türkçe açıklama ve Türkçe ekran görüntüleri değişmiyor.

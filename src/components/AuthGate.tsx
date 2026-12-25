@@ -73,9 +73,10 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
 
   if (!user) {
     // Ana sayfada oyunlar (giriş istemiyorlar) ve kendi defterini kurma çağrısı — ilk açılışta
-    // önce tanıtım; uygulamanın başka bir sayfasında (bir liste bağlantısı) tanıtım ve giriş.
+    // önce tanıtım, oyunlar önde; başka bir sayfada (bir liste bağlantısı) giriş önde.
     if (yol === '/' && !ilkAcilis) return <OynaMerkezi misafir={<GirisDugmesi />} />;
-    return <Tanitim girisDugmesi={<GirisDugmesi />} />;
+    // Oyuna geçince ilk açılış bitti: geri dönen tanıtımı yeniden değil, ana sayfadaki oyunları görsün.
+    return <Tanitim girisDugmesi={<GirisDugmesi />} oyunOnde={yol === '/'} onOyna={() => { ilkAcilisKarari = false; }} />;
   }
 
   return (

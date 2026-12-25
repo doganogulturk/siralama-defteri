@@ -68,6 +68,8 @@ export async function tarayiciAc() {
         const { data } = await g('Page.captureScreenshot', { format: 'png' });
         writeFileSync(dosya, Buffer.from(data, 'base64'));
       },
+      /** Sekmeyi öne getirir: arkadaki sekmede video ve çizim döngüsü duruyor. */
+      one: () => g('Page.bringToFront'),
       kapat: () => gonder('Target.disposeBrowserContext', { browserContextId }),
     };
   }

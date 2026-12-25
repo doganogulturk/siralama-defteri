@@ -32,6 +32,8 @@ export const ja: Mesajlar = {
   tanitim: {
     oyna: '遊ぶ',
     hemenOyna: '今すぐ遊ぶ →',
+    girisSatiri: ['自分のリストを作るなら', 'ログイン'],
+    oyunSatiri: '登録なしで',
     adimlar: '紹介のステップ',
     adim: 'ステップ',
     adimEtiketi: (no, etiket) => `ステップ${no}：${etiket}`,

@@ -41,6 +41,5 @@ MIT FREUNDEN
 Für die Spiele brauchst du keine Anmeldung. Für eigene Listen meldest du dich mit Apple oder Google an. Dein Konto und alle deine Daten kannst du jederzeit in der App löschen.
 
 ## Yenilikler
-• Die App gibt es jetzt auf Deutsch.
-• Neue Listen: Pizzabeläge, Eissorten, Filmgenres, Superkräfte und mehr.
-• Auf der Seite „Über“ kannst du die App im App Store bewerten.
+• Neu hier? Der erste Bildschirm führt jetzt direkt ins Spiel. Anmelden musst du dich nur für eigene Listen.
+• Neu im Profil: Meine anderen Apps.

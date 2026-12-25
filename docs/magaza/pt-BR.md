@@ -41,6 +41,5 @@ COM OS AMIGOS
 Para jogar não é preciso criar conta. Para montar suas listas, entre com Apple ou Google. Você pode excluir sua conta e todos os seus dados pelo app quando quiser.
 
 ## Yenilikler
-• O app agora está disponível em português.
-• Novas listas: ingredientes de pizza, sabores de sorvete, gêneros de filmes, superpoderes e mais.
-• Na página Sobre, você pode avaliar o app na App Store.
+• Primeira vez aqui? A primeira tela leva direto ao jogo. Entre só se quiser suas próprias listas.
+• Novidade no perfil: Meus outros apps.

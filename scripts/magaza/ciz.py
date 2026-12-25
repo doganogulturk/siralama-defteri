@@ -5,7 +5,7 @@ Boyut 6,3 inç (iPhone 18 Pro): 1206x2622. Tasarım 1320x2868 ızgarasında yap�
 
 Kullanım: python3 scripts/magaza/ciz.py [dil ...]
   build/magaza/ham/<dil>/<ekran>.png  ->  build/magaza/slayt/<dil>/<ekran>.png  (+ build/magaza/slayt/<dil>-pafta.png)
-Ham ekranlar `node scripts/magaza/cek.mjs` ile çekilir (Türkçeninkiler 1.4'te simülatörden alındı; docs/magaza.md).
+Ham ekranlar `node scripts/magaza/cek.mjs` ile çekilir (Türkçeninkiler 1.4'te simülatörden alındı, kameralı oyun hariç; docs/magaza.md).
 Slaytın adındaki sayı mağazadaki sırasıdır.
 """
 import html
